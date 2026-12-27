@@ -20,3 +20,6 @@ __pycache__/
 # Private editorial working files and credentials (never published).
 /content/.production/
 /scripts/editorial/.env
+
+# Local caches: arXiv full texts (scripts/arxiv_papers.py text).
+/.cache/
