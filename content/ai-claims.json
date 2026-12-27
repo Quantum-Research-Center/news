@@ -1,6 +1,142 @@
 {
-  "reviewed_on": "2026-12-25",
+  "reviewed_on": "2026-12-27",
   "claims": [
+    {
+      "id": "openai-bsd-full-formula",
+      "date": "2026-12-25",
+      "field": "Mathematics (arithmetic geometry)",
+      "problem": "Birch and Swinnerton-Dyer conjecture with the exact leading coefficient, for abelian varieties over number fields",
+      "known_since": "Birch and Swinnerton-Dyer proposed the rank relation and the formula for elliptic curves in the 1960s, and Tate stated both for abelian varieties. The exact formula was open in general.",
+      "claimant": "OpenAI",
+      "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
+      "claim": "OpenAI claims that \\(L(A/K,s)\\) vanishes at \\(s=1\\) to order exactly the rank of \\(A(K)\\), and that its leading coefficient equals the predicted product of period, regulator, Tate–Shafarevich order and local factors.",
+      "verification": "formal",
+      "summary": "The papers cover every elliptic curve over the rationals and every abelian variety over a number field. The Lean proofs are OpenAI’s own. We found no independent check of them by 27 December, and no expert review. Continuation to the whole plane and the functional equation remain open for general abelian varieties.",
+      "sources": [
+        {
+          "label": "OpenAI manuscript and scope, 25 December",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/README.md"
+        },
+        {
+          "label": "OpenAI manuscript for elliptic curves over the rationals",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/README.md"
+        },
+        {
+          "label": "OpenAI’s guide to the formal statements",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/387.md"
+        }
+      ],
+      "register": [
+        "birch-swinnerton-dyer"
+      ],
+      "article": "openai-birch-swinnerton-dyer-full-formula"
+    },
+    {
+      "id": "openai-equivariant-bsd-order",
+      "date": "2026-12-25",
+      "field": "Mathematics (arithmetic geometry)",
+      "problem": "Birch and Swinnerton-Dyer rank conjecture for Artin twists of abelian varieties",
+      "known_since": "The conjecture refines the rank statement by the symmetries of a Galois extension. OpenAI’s paper traces the idea to Deligne and Gross.",
+      "claimant": "OpenAI",
+      "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
+      "claim": "For each irreducible representation \\(\\tau\\) of a finite Galois group, OpenAI claims that the twisted \\(L\\)-function vanishes at \\(s=1\\) to order the multiplicity of \\(\\tau\\) in the group of points.",
+      "verification": "formal",
+      "summary": "OpenAI’s Lean statement covers the order of vanishing and not the twisted leading coefficient. The paper gives the size of that coefficient but no general formula for its phase, and leaves the integral equivariant Tamagawa number conjecture open. We found no independent check by 27 December.",
+      "sources": [
+        {
+          "label": "OpenAI manuscript and scope, 25 December",
+          "url": "https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/README.md"
+        },
+        {
+          "label": "OpenAI’s guide to the formal statements",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/387.md"
+        }
+      ],
+      "article": "openai-birch-swinnerton-dyer-full-formula"
+    },
+    {
+      "id": "openai-sato-tate-abelian-varieties",
+      "date": "2026-12-25",
+      "field": "Mathematics (number theory)",
+      "problem": "Sato–Tate conjecture for abelian varieties over number fields",
+      "known_since": "Sato and Tate described the expected distribution of point counts for elliptic curves in the 1960s. Proofs existed for elliptic curves over totally real and CM fields, but not for all abelian varieties.",
+      "claimant": "OpenAI",
+      "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
+      "claim": "OpenAI claims that the normalized Frobenius classes of every abelian variety over a number field are equidistributed in its Sato–Tate group.",
+      "verification": "formal",
+      "summary": "The law describes how solution counts modulo primes fluctuate around their average. OpenAI derives it from the same cancellation estimate that it uses for the sign in the Birch and Swinnerton-Dyer formula. The Lean proof is OpenAI’s own, and we found no independent check by 27 December.",
+      "sources": [
+        {
+          "label": "OpenAI manuscript and scope, 25 December",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/README.md"
+        },
+        {
+          "label": "OpenAI’s guide to the formal statements",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/387.md"
+        }
+      ],
+      "article": "openai-birch-swinnerton-dyer-full-formula"
+    },
+    {
+      "id": "openai-kato-main-conjecture",
+      "date": "2026-12-25",
+      "field": "Mathematics (number theory)",
+      "problem": "Kato’s cyclotomic main conjecture for elliptic curves over the rationals",
+      "known_since": "Kato’s conjecture relates special cohomology classes of an elliptic curve to the size of its Selmer groups along a tower of cyclotomic fields. Earlier proofs needed extra hypotheses on the curve or the prime.",
+      "claimant": "OpenAI",
+      "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
+      "claim": "OpenAI claims the conjecture for every elliptic curve over the rationals at every height-one prime not containing 2.",
+      "verification": "partly-formal",
+      "summary": "Lean covers a length formula for classes characterized by their periods. OpenAI says that identifying them with Kato’s original classes uses comparison results outside Lean. We found no independent check by 27 December.",
+      "sources": [
+        {
+          "label": "OpenAI manuscript and scope, 25 December",
+          "url": "https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/README.md"
+        },
+        {
+          "label": "OpenAI’s guide to the formal statements",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/387.md"
+        }
+      ]
+    },
+    {
+      "id": "obfuscation-quantum-channels-mantri",
+      "date": "2026-12-24",
+      "field": "Quantum cryptography",
+      "problem": "Classical obfuscation of arbitrary quantum channels",
+      "known_since": "Earlier obfuscators for general quantum circuits output a quantum state. Several papers since 2023 left open whether a purely classical program could do the job for every quantum channel.",
+      "claimant": "Atul Mantri",
+      "ai": "The author says GPT-6.2 Astra “contributed substantially to the main mathematical ideas”, including the gate-teleportation construction. GPT-6.3 Astra and Claude Fable 5.2 helped to find errors and extend the results.",
+      "claim": "Construction claimed: non-interactive classical obfuscation of all quantum channels in the classical oracle model, assuming post-quantum one-way functions",
+      "verification": "unverified",
+      "summary": "Obfuscation hides how a program works while letting anyone run it. The security proof treats part of the obfuscated program as an ideal classical oracle, and the paper also shows that this kind of security cannot be reached for all circuits without such an oracle. No independent or formal check is reported.",
+      "sources": [
+        {
+          "label": "arXiv:2612.41419",
+          "url": "https://arxiv.org/abs/2612.41419"
+        }
+      ],
+      "paper": "2612.41419"
+    },
+    {
+      "id": "local-hamiltonian-qubit-line-qma",
+      "date": "2026-12-23",
+      "field": "Quantum complexity",
+      "problem": "QMA-completeness of the Local Hamiltonian problem for qubits on a line",
+      "known_since": "Aharonov, Gottesman, Irani and Kempe proved hardness on a line for particles with many levels in 2009. Hallgren, Nagaj and Narayanaswami reached eight levels in 2013. The qubit case stayed open.",
+      "claimant": "Sevag Gharibian, Georgios Karaiskos and Dorian Rudolph",
+      "ai": "The authors say the constructions and proofs “were generated by AI systems, primarily OpenAI’s GPT-6 Astra and GPT-6.2 Astra”. GPT-6.3 Astra and Gemini 4 models were used mainly for checking.",
+      "claim": "Proof claimed: estimating the ground-state energy of nearest-neighbour qubit chains is QMA-complete, already for XYZ interactions with local fields",
+      "verification": "partly-formal",
+      "summary": "QMA is the quantum analogue of NP, so the result says that even the simplest one-dimensional spin chains can encode hard quantum problems. The authors formalized in Lean only the further reduction to chains with fixed, uniform couplings. The main hardness proof is not machine-checked.",
+      "sources": [
+        {
+          "label": "arXiv:2612.40049",
+          "url": "https://arxiv.org/abs/2612.40049"
+        }
+      ],
+      "paper": "2612.40049"
+    },
     {
       "id": "openai-astra-lattice-standard-model",
       "date": "2026-11-15",
@@ -81,7 +217,7 @@
       "ai": "OpenAI credits an unnamed internal model with the manuscripts and supporting proofs.",
       "claim": "OpenAI claims that the rank of \\(E(\\mathbb Q)\\) equals the order of vanishing of \\(L(E,s)\\) at \\(s=1\\) for every elliptic curve over the rationals.",
       "verification": "formal",
-      "summary": "The rank counts independent rational points of infinite order. OpenAI’s manuscript claims that the first nonzero term of the expansion occurs at exactly that order, leaving its coefficient undetermined in general. Andrew Sutherland reports that all eight checks of the Lean rank statement passed.",
+      "summary": "The rank counts independent rational points of infinite order. OpenAI’s manuscript claims that the first nonzero term of the expansion occurs at exactly that order, leaving its coefficient undetermined in general. A second release, dated 25 December, claims the coefficient too. Andrew Sutherland reports that all eight checks of the Lean rank statement passed.",
       "sources": [
         {
           "label": "OpenAI manuscript and scope, 19 December",
@@ -110,7 +246,7 @@
       "ai": "OpenAI credits an unnamed internal model with the manuscripts and supporting proofs.",
       "claim": "OpenAI claims finiteness for every abelian variety over every number field.",
       "verification": "formal",
-      "summary": "For any fixed bound on the order, only finitely many classes have order below it. OpenAI claims a bound on the orders themselves. Sutherland reports successful independent Lean checks for the general statement and the separate elliptic-curve case over the rationals.",
+      "summary": "For any fixed bound on the order, only finitely many classes have order below it. OpenAI claims a bound on the orders themselves. Sutherland reports successful independent Lean checks for the general statement and the separate elliptic-curve case over the rationals. On 25 December OpenAI corrected one sentence in the manuscript’s proof and left the theorem unchanged.",
       "sources": [
         {
           "label": "OpenAI manuscript and scope, 19 December",

@@ -1,17 +1,18 @@
 {
-  "reviewed_on": "2026-12-21",
+  "reviewed_on": "2026-12-27",
   "problems": [
     {
       "id": "birch-swinnerton-dyer",
       "field": "Mathematics",
       "problem": "Birch–Swinnerton-Dyer conjecture",
-      "question": "Does the behavior of an elliptic curve’s L-function determine the rank of its rational points?",
-      "scope": "For elliptic curves over the rationals, OpenAI claims that the number of independent rational points of infinite order equals the order of vanishing at one. Andrew Sutherland reports that independent checks of the formal rank statement passed. The general leading coefficient over the rationals remains unresolved in this work. The full formula in the release concerns abelian varieties over global function fields.",
+      "question": "Does the behavior of an elliptic curve’s L-function determine the rank of its rational points, and does its leading coefficient have the predicted value?",
+      "scope": "On 19 December OpenAI claimed the rank statement for elliptic curves over the rationals, which is the Millennium Prize problem. Andrew Sutherland reports that independent checks of that Lean proof passed. Papers dated 25 December claim the exact leading coefficient as well, for every abelian variety over a number field. OpenAI supplies Lean proofs, but we found no independent check of the new files by 27 December.",
       "category": "claimed",
-      "status": "Rank equality claimed and checked in Lean",
-      "source": "https://github.com/openai/math/blob/main/lean/docs/386.md",
+      "status": "Rank equality independently checked in Lean; full formula claimed with OpenAI’s own Lean proof",
+      "source": "https://github.com/openai/math/blob/main/lean/docs/387.md",
       "claimant": "OpenAI",
-      "announced": "2026-12-19"
+      "announced": "2026-12-19",
+      "article": "openai-birch-swinnerton-dyer-full-formula"
     },
     {
       "id": "schanuel",

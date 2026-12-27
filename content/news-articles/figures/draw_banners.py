@@ -1420,7 +1420,51 @@ def champions_phase_two():
     return svg(''.join(out))
 
 
+def birch_swinnerton_dyer():
+    """The curve y^2+y = x^3+x^2-2x with a chord, a double zero at the centre, and a lattice cell."""
+    out = [grid(0, 0, W, H, 40)]
+    # The curve: Y = y + 1/2 satisfies Y^2 = f(x); an oval and an open branch.
+    ox, oy, sc = 235, 200, 62
+    f = lambda x: x ** 3 + x ** 2 - 2 * x + 0.25
+    xs = [-2.2 + i * 0.001 for i in range(4401)]
+    runs, run = [], []
+    for x in xs:
+        if f(x) >= 0:
+            run.append(x)
+        elif run:
+            runs.append(run)
+            run = []
+    runs.append(run)
+    for k, run in enumerate(runs):
+        top = [(ox + sc * x, oy - sc * math.sqrt(f(x))) for x in run]
+        low = [(ox + sc * x, oy + sc * math.sqrt(f(x))) for x in run]
+        out.append(path(top[::-1] + low, 'fig-line-1', close=(k == 0)))
+    chord = oy - sc * 0.5
+    out.append(line(60, chord, 420, chord, 'fig-ref'))
+    for x in (-2, 0, 1):
+        out.append(circle(ox + sc * x, chord, 8, 'fig-fill-2'))
+    # An L-function touching zero to second order.
+    cx, base = 610, 290
+    out.append(line(470, base, 760, base, 'fig-axis'))
+    out.append(line(cx, 50, cx, 340, 'fig-measure'))
+    out.append(path([(cx + t, base - 0.0125 * t * t * (1 + t / 900)) for t in range(-125, 131, 2)], 'fig-line-2'))
+    out.append(circle(cx, base, 9, 'fig-fill-1'))
+    # The lattice of solutions; the shaded cell stands for the regulator.
+    u, v, x0, y0 = (78, -18), (30, -74), 890, 310
+    cell = [(x0 + a * u[0] + b * v[0], y0 + a * u[1] + b * v[1]) for a, b in ((1, 1), (2, 1), (2, 2), (1, 2))]
+    out.append(path(cell, 'fig-wash-2', close=True))
+    for a in range(-2, 6):
+        for b in range(-2, 6):
+            x, y = x0 + a * u[0] + b * v[0], y0 + a * u[1] + b * v[1]
+            if 820 < x < 1150 and 40 < y < 360:
+                out.append(circle(x, y, 5, 'fig-fill-muted'))
+    for tip in (cell[1], cell[3]):
+        out.append(arrow(cell[0][0], cell[0][1], tip[0], tip[1], 'fig-line-1'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'openai-birch-swinnerton-dyer-full-formula': birch_swinnerton_dyer,
     'canada-quantum-champions-phase-two': champions_phase_two,
     'ibm-silicon-spin-error-correction': silicon_rails,
     'silicon-nuclear-spin-phase-locking': silicon_precession,

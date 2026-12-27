@@ -1,0 +1,199 @@
+{
+  "slug": "openai-birch-swinnerton-dyer-full-formula",
+  "title": "OpenAI claims the full Birch and Swinnerton-Dyer formula, beyond the prize problem",
+  "summary": "Eight manuscripts dated 25 December claim the exact formula for every elliptic curve over the rationals and every abelian variety over a number field. OpenAI has posted Lean proofs. We found no independent check of them so far.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: a cubic curve made of an oval and an open branch, crossed by a horizontal line through three marked points; a smooth curve that touches a horizontal axis at one point without crossing it; and a lattice of dots with one parallelogram cell shaded."
+  },
+  "key_points": [
+    "OpenAI claims that the first nonzero coefficient of the L-function at the central point has exactly the value Birch and Swinnerton-Dyer predicted, for every abelian variety over a number field.",
+    "The claim goes further than OpenAI's release of 19 December, which gave the rank statement for elliptic curves over the rationals. That statement is the Millennium Prize problem.",
+    "OpenAI supplies Lean proofs of the main statements. The independent checks published so far cover the 19 December files. We found none for the new ones on 27 December.",
+    "The papers leave open the continuation of these L-functions to the whole complex plane, the phases of twisted coefficients and the integral equivariant form of the conjecture."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-27",
+  "status": "published",
+  "topic": "discoveries",
+  "format": "News",
+  "sections": [
+    {
+      "kicker": "The news",
+      "heading": "What OpenAI released",
+      "paragraphs": [
+        "OpenAI has added eight manuscripts, dated 25 December 2026 and 2,478 pages long in total, to its public repository of AI-generated mathematics. The files became public on 27 December. They claim a proof of the Birch and Swinnerton-Dyer conjecture in its full form, which predicts an exact number as well as a rank. The author is given as “OpenAI”, and the repository says its papers were produced by an unnamed internal model.",
+        "Six days before the date on the new papers, on 19 December, OpenAI claimed the rank part of the conjecture for elliptic curves over the rational numbers. That part is the Millennium Prize problem. The new papers claim the remaining part, the exact coefficient, for those curves. They then claim both parts for abelian varieties, the higher-dimensional relatives of elliptic curves, over every number field."
+      ],
+      "stats": [
+        {
+          "value": "8",
+          "label": "manuscripts dated 25 December"
+        },
+        {
+          "value": "2,478",
+          "label": "pages in total"
+        },
+        {
+          "value": "0",
+          "label": "independent checks found so far"
+        }
+      ],
+      "source_refs": [
+        1,
+        2,
+        3,
+        8
+      ]
+    },
+    {
+      "heading": "What does the conjecture say?",
+      "paragraphs": [
+        "An elliptic curve \\(E\\) over the rationals is a cubic equation such as \\(y^2+y=x^3+x^2-2x\\). Its rational solutions form a group. The rank \\(r\\) is the number of independent solutions of infinite order, so it measures how many starting points are needed to generate the infinite part of the group. This curve has rank 2, and \\((0,0)\\) and \\((1,0)\\) are two independent solutions.",
+        "The other side of the conjecture comes from counting. For each prime \\(p\\), count the solutions modulo \\(p\\), and combine all the counts into one function \\(L(E,s)\\) of a complex variable \\(s\\). In the 1960s Birch and Swinnerton-Dyer proposed that this function knows the rank: it vanishes at \\(s=1\\) to order exactly \\(r\\). Near that point it then behaves like a constant times \\((s-1)^r\\).",
+        "The full conjecture also predicts the constant: \\[ \\frac{L^{(r)}(E,1)}{r!}=\\frac{\\Omega\\cdot R\\cdot \\#Ш\\cdot\\prod_p c_p}{(\\#E(\\mathbb Q)_{\\mathrm{tors}})^2}. \\] Here \\(\\Omega\\) is the period, an integral over the real points of the curve. The regulator \\(R\\) measures the size of the independent solutions. The Tamagawa numbers \\(c_p\\) are whole numbers that correct for primes where the curve degenerates, and the denominator counts the solutions of finite order. The Tate–Shafarevich group Ш measures how often an equation can be solved in the real numbers and modulo every prime power while having no rational solution. OpenAI claimed on 19 December that this group is always finite, which the formula needs in order to make sense."
+      ],
+      "source_refs": [
+        2,
+        3,
+        7
+      ]
+    },
+    {
+      "heading": "A check you can do on one curve",
+      "paragraphs": [
+        "The curve \\(y^2+y=x^3+x^2-2x\\) has conductor 389 and is a standard example of rank 2. For it, Ш is taken to be trivial, and the torsion and Tamagawa factors are all 1. The formula then reduces to a period times a regulator.",
+        "We computed the left side by counting solutions modulo primes and summing the resulting series, and obtained \\(L''(E,1)/2\\approx0.75931650\\). We computed the period as \\(4.98042512\\) and took the published regulator \\(0.15246018\\). Their product is \\(0.75931651\\), so the two sides agree to about eight digits.",
+        "Agreement of this kind has been seen for many curves and is a main reason why the conjecture is believed. It illustrates the formula and says nothing about whether the new proof is right. The difficulty is to prove equality for every curve at once, including curves of high rank, for which no general method was known."
+      ],
+      "source_refs": [
+        3,
+        9
+      ]
+    },
+    {
+      "heading": "How is the proof said to work?",
+      "paragraphs": [
+        "For an elliptic curve \\(E\\) of rank \\(r\\) over the rationals, the paper compares \\(E\\) with two of its quadratic twists. A twist is a closely related curve with the same shape over the complex numbers but different rational solutions. One twist, \\(T_0\\), has rank 0 and the other, \\(T_1\\), has rank 1. The paper treats the formula for these low-rank curves separately. In the quotient \\[ \\frac{L(E,s)\\,L(T_0,s)^{r-1}}{L(T_1,s)^{r}} \\] the zeros at \\(s=1\\) cancel: the top vanishes to order \\(r\\), and so does the bottom. The value left at \\(s=1\\) is a finite number that contains the unknown coefficient.",
+        "To compute that number, the manuscripts build a theory they call synthetic arithmetic cohomology. It assigns volumes to arithmetic objects, and the quotient above becomes a ratio of two volumes. Periods, regulators and the orders of the Tate–Shafarevich groups enter through those volumes.",
+        "For a general abelian variety \\(A\\) the volumes give the order of vanishing and the size of the coefficient, but not its sign. The last paper supplies the sign. It claims strong cancellation among the point counts at different primes, and from this that \\(L(A,s)\\) extends to the region \\(\\operatorname{Re}s>1\\) and has no zeros there. On the real axis to the right of 1 the function is real and tends to 1 for large \\(s\\). A continuous real function that is never zero cannot change sign, so it stays positive all the way down to 1, and the leading coefficient is positive too."
+      ],
+      "source_refs": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "kicker": "Status",
+      "heading": "What has been checked, and by whom",
+      "paragraphs": [
+        "OpenAI published formal proofs in Lean, a program that checks each logical step. A Lean proof can be trusted only as far as the statement given to it matches the statement in the paper, so the exact scope matters. The table follows OpenAI's own scope note.",
+        "Andrew Sutherland at MIT has rebuilt and checked OpenAI's Lean files for the 19 December results, including the rank statement over the rationals and the finiteness of the Tate–Shafarevich group. All his checks passed. His page did not cover the 25 December files when we looked on 27 December, and the press report we read had found no independent check either.",
+        "We found no published expert review of the new manuscripts. Quanta Magazine reported on 21 December that specialists had not yet had time to work through the proof of the rank statement, which the new papers build on. The Clay Mathematics Institute's page still describes the problem as a conjecture."
+      ],
+      "table": {
+        "columns": [
+          "Claim in the papers",
+          "Covered by OpenAI's Lean files"
+        ],
+        "rows": [
+          [
+            "Rank and exact formula, abelian varieties over number fields",
+            "Yes"
+          ],
+          [
+            "Exact formula, elliptic curves over the rationals",
+            "Yes, in two formulations"
+          ],
+          [
+            "Order of vanishing for twists by Galois representations",
+            "Yes"
+          ],
+          [
+            "Leading coefficient of those twists",
+            "No"
+          ],
+          [
+            "Sato–Tate law for abelian varieties",
+            "Yes"
+          ],
+          [
+            "Kato's main conjecture, away from the prime 2",
+            "In part: the link to Kato's original classes is outside Lean"
+          ]
+        ]
+      },
+      "source_refs": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "heading": "What stays open",
+      "paragraphs": [
+        "The papers do not claim everything that is expected of these functions. For a general abelian variety they extend \\(L(A,s)\\) only to \\(\\operatorname{Re}s>1\\) and a small disk around 1. Continuation to the whole complex plane, and the symmetry known as the functional equation, remain unproved in general. For elliptic curves over the rationals both have been known since the modularity theorem.",
+        "For twists by Galois representations, the papers give the order and the absolute value of the coefficient, but no general formula for its phase. A finer version of the conjecture, the integral equivariant Tamagawa number conjecture, also stays open.",
+        "The result has no direct bearing on deployed cryptography. Elliptic-curve cryptography uses curves over finite fields and rests on the difficulty of the discrete logarithm there. Shor's quantum algorithm for that problem does not depend on this conjecture."
+      ],
+      "asks": [
+        "Will an independent group rebuild the new Lean files, and do the formal statements match the papers?",
+        "Can number theorists give a readable account of the volume comparison?",
+        "Does the cancellation claimed for point counts hold up in expert review?"
+      ],
+      "source_refs": [
+        2,
+        4
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenAI math repository: history entry for 25 December 2026",
+      "url": "https://github.com/openai/math/blob/main/history.md"
+    },
+    {
+      "title": "OpenAI: The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields (manuscript)",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf"
+    },
+    {
+      "title": "OpenAI: The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over Q (manuscript)",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf"
+    },
+    {
+      "title": "OpenAI: Artin twists and the equivariant Birch and Swinnerton-Dyer conjecture (manuscript)",
+      "url": "https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf"
+    },
+    {
+      "title": "OpenAI: Synthetic arithmetic cohomology IV. L-functions of abelian varieties (manuscript)",
+      "url": "https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf"
+    },
+    {
+      "title": "OpenAI: scope of the Lean formalization for the 25 December papers",
+      "url": "https://github.com/openai/math/blob/main/lean/docs/387.md"
+    },
+    {
+      "title": "Andrew Sutherland, MIT: independent checks of the 19 December Lean proofs",
+      "url": "https://math.mit.edu/~drew/openai-bsd/"
+    },
+    {
+      "title": "Quanta Magazine, 21 December 2026: OpenAI claims another Millennium Prize Problem",
+      "url": "https://www.quantamagazine.org/updates/transformation/openai-claims-another-millennium-prize-problem/"
+    },
+    {
+      "title": "OfficeChai, 27 December 2026: report on the full Birch and Swinnerton-Dyer claim",
+      "url": "https://officechai.com/ai/openai-now-claims-the-full-birch-and-swinnerton-dyer-conjecture-days-after-claiming-the-1-million-rank-version/"
+    },
+    {
+      "title": "Clay Mathematics Institute: Birch and Swinnerton-Dyer conjecture",
+      "url": "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/"
+    }
+  ],
+  "related_articles": [
+    "openai-abc-schanuel-extended-riemann",
+    "riemann-hypothesis-lean-proof"
+  ]
+}
