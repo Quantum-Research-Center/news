@@ -328,7 +328,7 @@ def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
             place = places.get(pid) or fields[pid]
             field = fields.get(pid if pid in fields else place.get('field'))
             colour = f'var({field["colour"]})' if field else 'var(--muted)'
-            links += (f'<a href="{relative("quantum-map/places/" + pid + ".html", source)}"><span class="dot" style="background:{colour}"></span>'
+            links += (f'<a href="{relative("map/places/" + pid + ".html", source)}"><span class="dot" style="background:{colour}"></span>'
                       f'{esc(place["name"])}</a>')
         return f'<p class="project-places"><span class="project-places-head">Concerns</span> {links}</p>' if links else ''
 

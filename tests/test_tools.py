@@ -69,10 +69,10 @@ class MapMoves(unittest.TestCase):
         moves = paper_news.map_moves(ROOT, data['papers'])
         (mid, name, said, places, _), = [x for x in moves[(paper, k)] if x[1] == move['name']]
         self.assertEqual((mid, said), (move['id'], step))
-        self.assertIn(f'../../../quantum-map/places/{move["uses"][0][0]}.html', [h for h, _, _ in places])
+        self.assertIn(f'../../../map/places/{move["uses"][0][0]}.html', [h for h, _, _ in places])
         page = paper_news.paper_page(next(p for p in data['papers'] if p['id'] == paper), None, None, moves)
         self.assertIn('Same move on the map', page)
-        self.assertIn(f'/index.html#move={move["id"]}', page)
+        self.assertIn(f'/map/index.html#move={move["id"]}', page)
 
 
 

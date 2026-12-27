@@ -24,7 +24,7 @@ def site_navigation(source, cls='site-nav', extra=''):
 def site_crumbs(source, title, middle=()):
     """Map › News › the lists the page sits under › any further steps given as (site path, label) › the page."""
     rel = lambda target: posixpath.relpath(target, posixpath.dirname(source) or '.')
-    items = [(rel('index.html'), 'Map')] + ([] if source == 'news/index.html' else [(rel('news/index.html'), 'News')])
+    items = [(rel('map/index.html'), 'Map')] + ([] if source == 'news/index.html' else [(rel('news/index.html'), 'News')])
     parts = source.split('/')
     for i in range(2, len(parts)):
         index = '/'.join(parts[:i]) + '/index.html'

@@ -94,7 +94,7 @@ def description_html(p):
     return ''.join(f'<p>{esc(x)}</p>' for x in p.get('description', []))
 
 def map_moves(root, papers):
-    """Proof moves of the quantum map (the site's quantum-map/moves.json, frame.py) that a paper's method shares with
+    """Proof moves of the quantum map (the map repository's moves.json, frame.py) that a paper's method shares with
     places on the map: (paper id, method number) -> [(move id, move name, step in this paper, [(href, place name,
     conclusion)], [(href, other paper's title, conclusion)])], with hrefs relative to the paper's page."""
     import frame
@@ -105,7 +105,7 @@ def map_moves(root, papers):
     titles = {q['id']: q['title'] for q in papers if q.get('status') == 'approved'}
     out = {}
     for a in moves:
-        uses = [('../../../quantum-map/places/'+pid+'.html', places[pid]['name'], c) for pid, c, _ in a.get('uses', []) if pid in places]
+        uses = [('../../../map/places/'+pid+'.html', places[pid]['name'], c) for pid, c, _ in a.get('uses', []) if pid in places]
         cites = [(q, k, c, st) for q, _, c, st, k in a.get('papers', [])]  # the site lists [id, title, conclusion, step, method]
         for pid, k, _, step in cites:
             others = [('../'+o.replace('/', '-')+'/index.html', titles[o], c) for o, _, c, _ in cites if o != pid and o in titles]
@@ -116,7 +116,7 @@ def map_moves(root, papers):
 def moves_html(moves):
     out = ''
     for mid, name, step, uses, others in moves:
-        out += (f'<div class="paper-reuse"><p class="paper-reuse-label">Same move on the map</p><p><strong><a href="../../../index.html#move={esc(mid)}">{esc(name)}</a>.</strong> {esc(step)}</p><ul>'
+        out += (f'<div class="paper-reuse"><p class="paper-reuse-label">Same move on the map</p><p><strong><a href="../../../map/index.html#move={esc(mid)}">{esc(name)}</a>.</strong> {esc(step)}</p><ul>'
                 + ''.join(f'<li><a href="{esc(href)}">{esc(label)}</a>: {esc(said)}</li>' for href, label, said in uses + others) + '</ul></div>')
     return out
 
