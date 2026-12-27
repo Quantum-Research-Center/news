@@ -88,7 +88,7 @@ def entry(item, source, heading='h3'):
     if item.get('article'):
         links += f'<a href="{relative("news/articles/" + item["article"] + "/index.html", source)}">Background article</a>'
     for reg in item.get('register', []):
-        links += f'<a href="{relative("ai-problem-claims/index.html", source)}#{esc(reg)}">Problem register</a>'
+        links += f'<a href="{relative("news/ai-problem-claims/index.html", source)}#{esc(reg)}">Problem register</a>'
         break
     return f'''<li class="ai-claim" id="{esc(item['id'])}">
 <p class="ai-claim-meta"><time datetime="{item['date']}">{long_date(item['date'])}</time><span>{esc(item['field'])}</span></p>
@@ -123,7 +123,7 @@ def render_feed_page(root, articles, papers, shell, stream_nav):
     body = ('<header class="editorial-intro compact"><p class="eyebrow">News</p><h1>AI Claims</h1>'
             f'<p>{esc(INTRO)}</p></header>' + stream_nav(source, 'ai-claims'))
     body += ('<details class="ai-claim-key"><summary>What the verification labels mean</summary>' + legend()
-             + f'<p class="problem-review">For the major named problems, the <a href="{relative("ai-problem-claims/index.html", source)}">problem register</a> tracks each claim with its scope. Entries are reviewed as new reviews, formalizations and corrections appear; sources reviewed <time datetime="{data["reviewed_on"]}">{long_date(data["reviewed_on"])}</time>.</p></details>')
+             + f'<p class="problem-review">For the major named problems, the <a href="{relative("news/ai-problem-claims/index.html", source)}">problem register</a> tracks each claim with its scope. Entries are reviewed as new reviews, formalizations and corrections appear; sources reviewed <time datetime="{data["reviewed_on"]}">{long_date(data["reviewed_on"])}</time>.</p></details>')
     for month, items in months.items():
         title = date.fromisoformat(month + '-01').strftime('%B %Y')
         body += (f'<section class="ai-claims-month" aria-labelledby="month-{month}"><h2 id="month-{month}">{title}</h2>'
