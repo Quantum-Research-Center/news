@@ -128,6 +128,12 @@ class NewsPublishingTests(unittest.TestCase):
                 page = output[news_articles.article_path(article)]
                 self.assertIn('<figure class="article-figure article-banner"><svg role="img" aria-label="', page)
         self.assertIn('card-banner', output['news/articles/index.html'])
+        front = output['news/index.html']
+        self.assertEqual(front.count('<section class="feature"'), 1)
+        for item in front.split('<li class="news-item">')[1:]:  # every article in the stream has its banner; papers have none
+            path = item.split('<h3><a href="', 1)[1].split('"', 1)[0]
+            article = next((a for a in self.articles if path == f'articles/{a["slug"]}/index.html'), {})
+            self.assertEqual('card-banner' in item, bool(article.get('banner')), path)
         for banner in ('x', {'file': 'banner.png', 'alt': 'a'}, {'file': 'banner.svg', 'alt': ' '}):
             broken = copy.deepcopy(self.articles)
             broken[0]['banner'] = banner

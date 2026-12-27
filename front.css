@@ -1,8 +1,11 @@
-/* The news front page: articles and papers in one stream, newest first. Plain: no boxes or shadows; colour only on the
+/* The news front page: the featured article, then articles (under their banners) and papers in one stream, newest first. Plain: no boxes or shadows; colour only on the
    field dots of each item's places. */
 .news-stream{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(20rem,1fr));gap:22px 34px}
 .news-item h3{margin:2px 0 4px;font-size:1.06rem;line-height:1.35}
+/* The whole width of the drawing, not the 4:3 crop of the article list. */
+.editorial .editorial-main>.feature>.card-banner>svg{aspect-ratio:5/2}
+.news-item>.card-banner{margin:0 0 14px}
 .news-item .story-summary{margin:0 0 6px}
-.news-item .project-places{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font:13.5px/1.5 var(--sans)}
+:is(.news-item,.lead-story) .project-places{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font:13.5px/1.5 var(--sans)}
 .news-month{margin-top:30px}
 @media (max-width:760px){.news-stream{grid-template-columns:1fr}}

@@ -3,7 +3,8 @@
 The news of the [Quantum Research Center](https://quantumresearch.center), served at
 [quantumresearch.center/news/](https://quantumresearch.center/news/), the address news has always had.
 
-The front page lists articles and selected research papers together, newest first, month by month. Each item names the
+The front page opens with the featured article beside its banner, then lists the other articles, each under its banner, and
+selected research papers together, newest first, month by month. Each item names the
 places of the quantum map it concerns. Behind it sit:
 
 - **articles**, each resting on a named paper or announcement;
