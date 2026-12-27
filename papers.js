@@ -20,8 +20,6 @@
     for (const card of cards) {
       card.hidden = !((topic === 'all' || card.dataset.topic === topic) && card.textContent.toLowerCase().includes(term));
       if (!card.hidden) count++;
-      const indexLink = document.querySelector(`.news-index a[href="#${card.id}"]`);
-      if (indexLink) indexLink.hidden = card.hidden;
     }
     document.getElementById('paper-count').textContent = `${count} papers shown · ${selected.size} selected across all areas`;
     approveButton.disabled = !editorToken || saving || ![...selected].some(id => !approved.has(id));

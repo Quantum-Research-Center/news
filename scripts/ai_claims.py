@@ -1,12 +1,12 @@
 """A dated feed of AI-attributed claims about known problems, verified or not."""
-import html
 import json
-import os
 import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import news_page
+from news_page import esc, long_date, relative
 from paper_news import tex_traps
 
 PAGE = 'news/ai-claims/index.html'
@@ -22,19 +22,6 @@ VERIFICATION = {
     'refuted': ('Refuted or withdrawn', 'An error was found, or the claimants withdrew the claim.'),
 }
 REQUIRED = ('field', 'problem', 'known_since', 'claimant', 'ai', 'claim', 'summary')
-
-
-def esc(value):
-    return html.escape(str(value), quote=True)
-
-
-def relative(target, source):
-    return os.path.relpath(target, Path(source).parent).replace(os.sep, '/')
-
-
-def long_date(value):
-    day = date.fromisoformat(value)
-    return f'{day.day} {day.strftime("%B %Y")}'
 
 
 def load_feed(root, articles, papers):
@@ -80,7 +67,7 @@ def load_feed(root, articles, papers):
     return data
 
 
-def entry(item, source, heading='h3'):
+def entry(item, source):
     label, meaning = VERIFICATION[item['verification']]
     links = ''.join(f'<a href="{esc(s["url"])}">{esc(s["label"])} ↗</a>' for s in item['sources'])
     if item.get('paper'):
@@ -90,15 +77,11 @@ def entry(item, source, heading='h3'):
     for reg in item.get('register', []):
         links += f'<a href="{relative("news/ai-problem-claims/index.html", source)}#{esc(reg)}">Problem register</a>'
         break
-    return f'''<li class="ai-claim" id="{esc(item['id'])}">
-<p class="ai-claim-meta"><time datetime="{item['date']}">{long_date(item['date'])}</time><span>{esc(item['field'])}</span></p>
-<{heading}><a href="{relative(PAGE, source)}#{esc(item['id'])}">{esc(item['problem'])}</a></{heading}>
-<p class="ai-claim-known">{esc(item['known_since'])}</p>
-<p class="ai-claim-status"><span class="ai-claim-badge ai-claim-{item['verification']}" title="{esc(meaning)}">{esc(label)}</span><span class="ai-claim-type">{esc(item['claim'])}</span></p>
-<dl class="ai-claim-who"><div><dt>Claimant</dt><dd>{esc(item['claimant'])}</dd></div><div><dt>AI</dt><dd>{esc(item['ai'])}</dd></div></dl>
-<p class="ai-claim-summary">{esc(item['summary'])}</p>
-<div class="problem-links">{links}</div>
-</li>'''
+    more = (f'<p class="ai-claim-status"><span class="ai-claim-badge ai-claim-{item["verification"]}" title="{esc(meaning)}">{esc(label)}</span>'
+            f'<span class="ai-claim-type">{esc(item["claim"])}</span></p><p class="ai-claim-known">{esc(item["known_since"])}</p>'
+            f'<dl class="ai-claim-who"><div><dt>Claimant</dt><dd>{esc(item["claimant"])}</dd></div><div><dt>AI</dt><dd>{esc(item["ai"])}</dd></div></dl>'
+            f'<p class="news-links">{links}</p>')
+    return news_page.item(item['field'], item['problem'], '#' + item['id'], item['summary'], item['date'], extra=more, attributes=f' id="{esc(item["id"])}"')
 
 
 def legend():
@@ -112,31 +95,13 @@ INTRO = ('Claims that an AI system found or substantially produced a solution to
          'it credits, and gives a verification status. An entry records a claim; it is not an endorsement.')
 
 
-def render_feed_page(root, articles, papers, shell, stream_nav):
+def render_feed_page(root, articles, papers, shell):
     data = load_feed(root, articles, papers)
     if not data['claims']:
         return
     source = PAGE
-    months = {}
-    for item in data['claims']:
-        months.setdefault(item['date'][:7], []).append(item)
-    body = ('<header class="editorial-intro compact"><p class="eyebrow">News</p><h1>AI Claims</h1>'
-            f'<p>{esc(INTRO)}</p></header>' + stream_nav(source, 'ai-claims'))
+    body = news_page.list_header(source, 'ai-claims', 'AI Claims', INTRO)
     body += ('<details class="ai-claim-key"><summary>What the verification labels mean</summary>' + legend()
              + f'<p class="problem-review">For the major named problems, the <a href="{relative("news/ai-problem-claims/index.html", source)}">problem register</a> tracks each claim with its scope. Entries are reviewed as new reviews, formalizations and corrections appear; sources reviewed <time datetime="{data["reviewed_on"]}">{long_date(data["reviewed_on"])}</time>.</p></details>')
-    for month, items in months.items():
-        title = date.fromisoformat(month + '-01').strftime('%B %Y')
-        body += (f'<section class="ai-claims-month" aria-labelledby="month-{month}"><h2 id="month-{month}">{title}</h2>'
-                 '<ol class="ai-claims-list">' + ''.join(entry(i, source) for i in items) + '</ol></section>')
+    body += news_page.by_month([(i['date'], entry(i, source)) for i in data['claims']])
     shell(source, 'AI Claims', 'Dated claims that AI systems solved or substantially solved known problems, with claimants, sources and verification status.', body)
-
-
-def render_feed_preview(root, articles, papers, source, count=4):
-    data = load_feed(root, articles, papers)
-    if not data['claims']:
-        return ''
-    items = ''.join(entry(i, source) for i in data['claims'][:count])
-    return (f'<section class="ai-claims-preview" aria-labelledby="ai-claims-title"><div class="section-top"><div><p class="eyebrow">Claims</p>'
-            f'<h2 id="ai-claims-title">AI claims on known problems</h2></div><a href="{relative(PAGE, source)}">All AI claims ↗</a></div>'
-            '<p class="section-intro">The newest claims that an AI system solved a known problem, with who claims it and how far it has been checked.</p>'
-            f'<ol class="ai-claims-list">{items}</ol></section>')

@@ -27,7 +27,8 @@ places of the quantum map it concerns. Behind it sit:
 | `scripts/news_editor.py` | a local page for reviewing and approving paper candidates |
 | `scripts/editorial_pipeline.py`, `scripts/editorial/` | the article pipeline, from a dossier to a published article |
 | `scripts/videos.py`, `scripts/templates/video/` | narrated article videos (output in `_video/`, never published) |
-| `frame.py`, `site_navigation.py`, `site_logo.py` | the site's frame round every page (see below) |
+| `scripts/news_page.py`, `front.css` | the one design of every page: the tabs, the heading, the month sections and the list items |
+| `frame.py` | the site's frame round every page (see below) |
 | `build.py` | writes every page, the feeds and `qrc.json`; `--publish _site` copies what is served |
 | `tests/` | `python3 -m unittest discover -s tests` |
 

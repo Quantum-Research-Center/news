@@ -35,7 +35,7 @@ class NewsPublishingTests(unittest.TestCase):
             if paper['status'] == 'approved':
                 self.assertIn(path, output)
                 self.assertTrue(path.startswith('news/papers/'))
-                self.assertIn('<a href="../index.html">Research Papers</a>', output[path])
+                self.assertIn('<a href="../index.html" aria-current="true">Research Papers</a>', output[path])
             else:
                 self.assertNotIn(path, output)
         for link in feed.findall('channel/item/link'):
@@ -55,6 +55,19 @@ class NewsPublishingTests(unittest.TestCase):
         months = [m for m in __import__('re').findall(r'id="month-(\d{4}-\d{2})"', front)]
         self.assertEqual(months, sorted(months, reverse=True))
         self.assertIn('url=index.html', output['news/list.html'])  # the old list address forwards to the front page
+
+    def test_every_page_has_the_one_design(self):
+        for name, page in self.render().items():
+            if not name.endswith('.html') or 'http-equiv="refresh"' in page:
+                continue
+            with self.subTest(page=name):
+                self.assertIn('<body class="editorial">', page)
+                self.assertIn('news/front.css', page)
+                self.assertNotIn('breadcrumb', page.lower())
+                if name not in build.UNLISTED:  # the editors' review page keeps its form
+                    self.assertEqual(page.count('<nav class="stream-nav"'), 1)
+                    for old in ('news-layout', 'paper-card', 'story-card', 'problem-claims-grid', 'ai-claims-list'):
+                        self.assertNotIn(old, page)
 
     def test_draft_never_leaks_into_public_outputs(self):
         draft = copy.deepcopy(self.articles[0])
@@ -130,7 +143,7 @@ class NewsPublishingTests(unittest.TestCase):
         self.assertIn('card-banner', output['news/articles/index.html'])
         front = output['news/index.html']
         self.assertEqual(front.count('<section class="feature"'), 1)
-        for item in front.split('<li class="news-item">')[1:]:  # every article in the stream has its banner; papers have none
+        for item in front.split('<li class="news-item"')[1:]:  # every article in the stream has its banner; papers have none
             path = item.split('<h3><a href="', 1)[1].split('"', 1)[0]
             article = next((a for a in self.articles if path == f'articles/{a["slug"]}/index.html'), {})
             self.assertEqual('card-banner' in item, bool(article.get('banner')), path)
@@ -183,7 +196,7 @@ class NewsPublishingTests(unittest.TestCase):
             (root / 'content/news.json').write_text('{"featured": null}')
             paper_news.save_papers(root, {'papers': []})
             output = {}
-            news_articles.render_editorial(root, output, self.book, build.site_logo, build.social_meta, build.json_ld)
+            news_articles.render_editorial(root, output, self.book, build.social_meta, build.json_ld)
             self.assertIn('No news yet', output['news/index.html'])
             self.assertNotIn('index.html', output)  # the site's landing page is the quantum map, not built here
             self.assertEqual(ET.fromstring(output['news/articles/feed.xml']).findall('channel/item'), [])

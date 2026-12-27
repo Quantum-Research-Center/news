@@ -11,7 +11,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(ROOT / 'scripts'))
 import ai_claims
-from news_articles import stream_nav
 from paper_news import load_papers
 
 
@@ -24,13 +23,13 @@ class AIClaimsFeedTests(unittest.TestCase):
     def page(self):
         pages = {}
         ai_claims.render_feed_page(ROOT, self.articles, self.papers,
-                                   lambda path, title, description, body: pages.__setitem__(path, body), stream_nav)
+                                   lambda path, title, description, body: pages.__setitem__(path, body))
         return BeautifulSoup(pages[ai_claims.PAGE], 'html.parser')
 
     def test_every_claim_shows_claimant_ai_status_and_source(self):
         soup = self.page()
         self.assertEqual(len(soup.select('h1')), 1)
-        cards = {c['id']: c for c in soup.select('.ai-claim')}
+        cards = {c['id']: c for c in soup.select('.news-item')}
         self.assertEqual(set(cards), {c['id'] for c in self.data['claims']})
         for item in self.data['claims']:
             text = cards[item['id']].get_text()
@@ -42,14 +41,8 @@ class AIClaimsFeedTests(unittest.TestCase):
         self.assertIn('not an endorsement', soup.get_text())
 
     def test_claims_are_newest_first_and_grouped_by_month(self):
-        dates = [li.find('time')['datetime'] for li in self.page().select('.ai-claim')]
+        dates = [li.find('time')['datetime'] for li in self.page().select('.news-item')]
         self.assertEqual(dates, sorted(dates, reverse=True))
-
-    def test_preview_links_to_feed_and_stream_nav_has_tab(self):
-        preview = BeautifulSoup(ai_claims.render_feed_preview(ROOT, self.articles, self.papers, 'news/index.html'), 'html.parser')
-        self.assertIsNotNone(preview.find('a', href='ai-claims/index.html'))
-        self.assertLessEqual(len(preview.select('.ai-claim')), 4)
-        self.assertIn('AI Claims', stream_nav('news/index.html'))
 
     def test_rejects_bad_entries(self):
         mutations = (

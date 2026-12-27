@@ -1,9 +1,7 @@
 (() => {
-  const entries = [...document.querySelectorAll('.paper-entry')];
-  const months = [...document.querySelectorAll('.news-month')];
+  const entries = [...document.querySelectorAll('#articles .news-item')];
   const search = document.getElementById('news-search');
   const topic = document.getElementById('news-topic');
-  const links = [...document.querySelectorAll('.news-index a')];
   const newsRoot = document.getElementById('articles').dataset.newsRoot;
   const earlier = document.getElementById('earlier-results');
   const earlierList = document.getElementById('earlier-list');
@@ -24,15 +22,6 @@
       entry.hidden = !(searchText.get(entry.dataset.paperId).includes(query) && (topic.value === 'all' || topic.value === entry.dataset.topic));
       if (!entry.hidden) count++;
     }
-    for (const month of months) {
-      month.hidden = !month.querySelector('.paper-entry:not([hidden])');
-      const link = links.find(link => link.hash === '#' + month.id);
-      if (link) link.hidden = month.hidden;
-    }
-    for (const link of links) {
-      const linkTopic = new URLSearchParams(link.search).get('topic') || (link.getAttribute('href') === 'index.html' ? 'all' : null);
-      if (linkTopic) { if (linkTopic === topic.value) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current'); }
-    }
     const others = index && (query || topic.value !== 'all') ? index.papers.filter(paper => !searchText.has(paper.id)
       && (topic.value === 'all' || topic.value === paper.topic) && paperText(paper).includes(query)) : [];
     showEarlier(others);
@@ -46,28 +35,30 @@
   }
 
   function showEarlier(papers) {
+    // The same item as scripts/news_page.py writes.
     earlierList.replaceChildren(...papers.slice(0, EARLIER_LIMIT).map(paper => {
-      const card = document.createElement('section');
-      card.className = 'paper-card paper-entry';
-      const heading = document.createElement('h3');
+      const entry = document.createElement('li');
+      entry.className = 'news-item';
+      const add = (tag, cls, text) => {
+        const element = document.createElement(tag);
+        if (cls) element.className = cls;
+        element.textContent = text;
+        entry.append(element);
+        return element;
+      };
+      const area = [...topic.options].find(option => option.value === paper.topic);
+      const day = new Date(paper.approved_on + 'T00:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+      add('p', 'story-label', `${area ? area.text : 'Paper'} · ${day}`);
       const link = document.createElement('a');
       link.href = newsRoot + paper.url;
       link.textContent = paper.title;
-      heading.append(link);
-      const authors = document.createElement('p');
-      authors.className = 'paper-authors';
-      authors.textContent = paper.authors;
-      const problem = document.createElement('p');
-      problem.textContent = paper.problem;
-      card.append(heading, authors, problem);
-      return card;
+      add('h3', '', '').append(link);
+      add('p', 'story-summary', paper.problem);
+      add('p', 'paper-authors', paper.authors);
+      return entry;
     }));
-    if (papers.length > EARLIER_LIMIT) {
-      const note = document.createElement('p');
-      note.className = 'paper-meta';
-      note.textContent = `Showing the first ${EARLIER_LIMIT} of ${papers.length} earlier matches. Refine the search to narrow them.`;
-      earlierList.append(note);
-    }
+    document.getElementById('earlier-note').textContent = papers.length > EARLIER_LIMIT
+      ? `Showing the first ${EARLIER_LIMIT} of ${papers.length} further matches. Refine the search to narrow them.` : '';
     earlier.hidden = !papers.length;
     if (papers.length && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([earlierList]).catch(() => {});
   }
@@ -104,7 +95,7 @@
       if (!response.ok) return;
       const link = document.createElement('a');
       link.href = newsRoot + 'papers.html'; link.textContent = 'Review & approve';
-      document.querySelector('.news-toolbar nav').append(link);
+      document.querySelector('.stream-nav').append(link);
     }).catch(() => {});
   }
 })();

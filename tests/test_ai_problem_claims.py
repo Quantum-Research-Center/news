@@ -19,7 +19,7 @@ class ProblemClaimsTests(unittest.TestCase):
 
     def test_each_claim_has_visible_scope_attribution_and_source(self):
         soup = BeautifulSoup(claims.render_claims(ROOT, self.articles), 'html.parser')
-        cards = soup.select('.problem-claim')
+        cards = soup.select('.news-item')
         self.assertEqual(len(cards), len(self.data['problems']))
         for card, item in zip(cards, self.data['problems']):
             self.assertIn(item['scope'], card.get_text())
@@ -32,7 +32,7 @@ class ProblemClaimsTests(unittest.TestCase):
         for category, ident in [('claimed', 'claimed-by-ai'), ('open', 'still-open')]:
             section = soup.find(id=ident)
             expected = {p['id'] for p in self.data['problems'] if p['category'] == category}
-            self.assertEqual({p['id'] for p in section.select('.problem-claim')}, expected)
+            self.assertEqual({p['id'] for p in section.select('.news-item')}, expected)
         self.assertNotIn('Read the claim', soup.find(id='still-open').get_text())
         self.assertIsNotNone(soup.select_one('#claimed-by-ai #yang-mills'))
         self.assertIsNotNone(soup.select_one('#still-open #yang-mills-mass-gap'))
@@ -44,10 +44,7 @@ class ProblemClaimsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'must be published'):
             claims.load_claims(ROOT, articles)
 
-    def test_home_links_to_page_with_stable_problem_anchors(self):
-        home = BeautifulSoup(claims.render_claims_home(ROOT, self.articles), 'html.parser')
-        self.assertIsNotNone(home.find('a', href=claims.PAGE))
-        self.assertFalse(home.select('.problem-claim'))
+    def test_page_has_stable_problem_anchors(self):
         pages = {}
         def shell(path, title, description, body):
             pages[path] = body

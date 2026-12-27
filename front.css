@@ -1,11 +1,35 @@
-/* The news front page: the featured article, then articles (under their banners) and papers in one stream, newest first. Plain: no boxes or shadows; colour only on the
-   field dots of each item's places. */
-.news-stream{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(20rem,1fr));gap:22px 34px}
+/* The one design of the news pages (scripts/news_page.py): tabs, a heading, and lists of items under their months.
+   Plain: no boxes or shadows; colour only on links, labels, banners and the field dots of each item's places. */
+.editorial .stream-nav a[aria-current]{color:var(--blue-strong);border-bottom-color:var(--blue)}
+.editorial .editorial-main>.stream-nav:first-child{margin-top:28px}
+.news-stream{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:22px 34px}
+.news-item{min-width:0;overflow-wrap:break-word;scroll-margin-top:24px}
 .news-item h3{margin:2px 0 4px;font-size:1.06rem;line-height:1.35}
-/* The whole width of the drawing, not the 4:3 crop of the article list. */
-.editorial .editorial-main>.feature>.card-banner>svg{aspect-ratio:5/2}
 .news-item>.card-banner{margin:0 0 14px}
 .news-item .story-summary{margin:0 0 6px}
 :is(.news-item,.lead-story) .project-places{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font:13.5px/1.5 var(--sans)}
+.news-item :is(.paper-authors,.ai-claim-known,.ai-claim-who){margin:0 0 8px;font:13.5px/1.55 var(--sans);color:var(--ink-soft)}
+.news-item .ai-claim-status{margin:0 0 8px}
+.news-item .ai-claim-who{grid-template-columns:1fr}
+.news-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;font:13.5px/1.6 var(--sans)}
 .news-month{margin-top:30px}
-@media (max-width:760px){.news-stream{grid-template-columns:1fr}}
+.news-month:not(:has(.news-item:not([hidden]))){display:none}
+/* The whole width of the drawing beside the featured article, not a 4:3 crop. */
+.editorial .editorial-main>.feature>.card-banner>svg{aspect-ratio:5/2}
+/* The papers' search and filter, as the articles' (.article-filters in the site's editorial.css). */
+.editorial .news-filters{grid-template-columns:2fr 1fr;gap:18px;margin:32px 0}
+.editorial .news-filters label{font:12px/1.65 var(--sans);color:var(--ink-soft)}
+.editorial .news-filters :is(input,select){margin:8px 0 0;padding:12px;background:var(--paper);color:var(--ink);border-radius:3px;font:14px var(--sans)}
+/* A paper's page is set as an article. */
+.paper-page{--topic:var(--blue-strong);--topic-soft:var(--blue-wash);border:0;padding:0}
+.paper-page>.article-prose{margin-top:24px}
+.paper-page :where(.article-prose) p{font-size:inherit;line-height:inherit}
+.paper-page .paper-summary dd{font:inherit}
+.paper-page .paper-page-section{margin:0;padding:0;border:0}
+.editorial .paper-page-section h2{text-transform:none;color:var(--heading)}
+.paper-page .method-list h3::before{color:var(--paper)}
+.paper-page .paper-meta{font:13px/1.7 var(--sans)}
+.paper-page .paper-pager a{background:none}
+/* The editors' review page keeps its form controls (styles.css, .news-reader). */
+.editorial .news-reader{max-width:780px;margin:36px auto;background:none}
+@media (max-width:760px){.news-stream{grid-template-columns:1fr}.editorial .news-filters{grid-template-columns:1fr}}

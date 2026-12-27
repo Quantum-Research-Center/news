@@ -106,8 +106,8 @@ and sitemap. Unmanaged pages are never removed by this cleanup.
   reachability, and sitemap inclusion. Tests cover draft exclusion, withdrawals,
   stable paper links, cross-stream links, and homepage refresh during approval.
 - The article renderer is `scripts/news_articles.py`; styles and filtering are
-  in the site's `assets/editorial.css` and the site's `assets/articles.js`. Research/course styles retain
-  their existing reader layout.
+  in the site's `assets/editorial.css` and `assets/articles.js`. Every news page
+  shares one design: `scripts/news_page.py` and `front.css`.
 
 ## Article page layout
 
@@ -116,8 +116,8 @@ and sitemap. Unmanaged pages are never removed by this cleanup.
   margin; on narrower screens it is a closed disclosure under the header.
 - `source_refs` render as small bracketed superscript links after the
   section's last paragraph.
-- The breadcrumb links to the topic's filtered list. The label above the
-  headline shows the format, so label long beginner's guides `Explainer`.
+- The label above the headline links to the topic's filtered list and shows
+  the format, so label long beginner's guides `Explainer`.
 - Reading time is shown only from two minutes up.
 - Cards and the lead story reuse an article's first figure as a thumbnail;
   the lead story falls back to the house illustration.
@@ -127,8 +127,7 @@ and sitemap. Unmanaged pages are never removed by this cleanup.
 ## AI problem claims register
 
 `content/ai-problem-claims.json` maintains the curated list at
-`/ai-problem-claims/`. The main homepage shows a compact introduction and link;
-the full list lives on the dedicated page. Each problem has a stable anchor
+`/news/ai-problem-claims/`, which the AI Claims tab links. Each problem has a stable anchor
 based on its `id`, so links to individual problems survive future additions.
 Each entry records the problem, field, claimant, announcement date, primary-source
 URL, claim status, and scope. An optional `article` slug links to a published local

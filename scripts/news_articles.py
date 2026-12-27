@@ -1,31 +1,21 @@
 """Public-facing articles and the news-led home. Standard-library-only static publishing."""
 import html
 import json
-import os
 import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from paper_news import load_papers, long_date, paper_path, tex_traps
-from site_navigation import site_navigation, site_crumbs
-import frame
-from ai_problem_claims import render_claims_home, render_claims_page
-from ai_claims import render_feed_page, render_feed_preview
+from paper_news import load_papers, paper_path, tex_traps
+from news_page import by_month, concerns, document, esc, item, list_header, long_date, relative, stream, stream_nav
+from ai_problem_claims import render_claims_page
+from ai_claims import render_feed_page
 
 TOPICS = {'discoveries': 'Discoveries', 'companies': 'Companies',
           'government': 'Government & Policy', 'projects': 'Projects & Infrastructure'}
 FORMATS = ('News', 'Explainer', 'Interview', 'Opinion')
 SLUG = r'[a-z0-9]+(?:-[a-z0-9]+)*'
 FRONT_ITEMS = 60  # articles and papers on the front page; the rest are in the article list and the papers' monthly archive
-
-
-def esc(value):
-    return html.escape(str(value), quote=True)
-
-
-def relative(target, source):
-    return os.path.relpath(target, Path(source).parent).replace(os.sep, '/')
 
 
 def article_path(article):
@@ -161,21 +151,28 @@ def metadata(article):
     return f'<time datetime="{article["published"]}">{long_date(article["published"])}</time>{reading}'
 
 
-def card(article, source, featured=False, thumbnail='', places=''):
+def article_item(root, article, source, label):
+    """An article in a list, under its banner. The data attributes are what the article list's filters read."""
+    key = article_path(article)
+    return item(label, article['title'], relative(key, source), article['summary'], article['published'],
+                first_figure(root, article) if article.get('banner') else '', concerns(root, key, source),
+                f' data-article data-topic="{article["topic"]}" data-format="{article["format"]}"')
+
+
+def topic_label(article):
+    return TOPICS[article['topic']] + ' / ' + article['format']
+
+
+def lead_feature(root, article, source):
+    """The featured article beside its banner (else its first figure, else the house illustration)."""
     url = relative(article_path(article), source)
-    cls = 'lead-story' if featured else 'story-card'
-    heading = 'h2' if featured else 'h3'
-    return (f'<article class="{cls}" data-article data-topic="{article["topic"]}" data-format="{article["format"]}">' + ('' if featured else thumbnail) +
-            f'<p class="story-label">{esc(TOPICS[article["topic"]])}<span> / </span>{esc(article["format"])}</p>'
-            f'<{heading}><a href="{url}">{esc(article["title"])}</a></{heading}>'
-            f'<p class="story-summary">{esc(article["summary"])}</p>'
-            f'{places}<p class="story-meta">{metadata(article)}</p>'
-            + (f'<a class="story-read" href="{url}">Read the article <span aria-hidden="true">↗</span></a>' if featured else '') + '</article>')
-
-
-def lead_feature(root, article, source, places=''):
-    # The lead story is shown beside its own first figure when it has one, else the house illustration.
-    return '<section class="feature" aria-label="Featured story">' + card(article, source, True, places=places) + (first_figure(root, article) or signal_art()) + '</section>'
+    return ('<section class="feature" aria-label="Featured story">'
+            f'<article class="lead-story" data-article data-topic="{article["topic"]}" data-format="{article["format"]}">'
+            f'<p class="story-label">{esc(topic_label(article))}</p><h2><a href="{url}">{esc(article["title"])}</a></h2>'
+            f'<p class="story-summary">{esc(article["summary"])}</p>{concerns(root, article_path(article), source)}'
+            f'<p class="story-meta">{metadata(article)}</p>'
+            f'<a class="story-read" href="{url}">Read the article <span aria-hidden="true">↗</span></a></article>'
+            + (first_figure(root, article) or signal_art()) + '</section>')
 
 
 def signal_art():
@@ -185,18 +182,7 @@ def signal_art():
     return '<div class="signal-art" aria-hidden="true"><svg viewBox="0 0 360 360" fill="none"><circle cx="180" cy="180" r="154"/><circle cx="180" cy="180" r="115"/><path d="M0 180h360M180 0v360"/><g class="signal-bars">'+bars+'</g></svg><span>QUANTUM / IN PERSPECTIVE</span></div>'
 
 
-def stream_nav(source, active=''):
-    return '<nav class="stream-nav" aria-label="News streams">' + ''.join(
-        f'<a href="{relative(path, source)}"'+(' aria-current="page"' if key == active else '')+f'>{label}</a>'
-        for key, path, label in [('all', 'news/index.html', 'All news'), ('articles', 'news/articles/index.html', 'Quantum News'), ('papers', 'news/papers/index.html', 'Research Papers'), ('ai-claims', 'news/ai-claims/index.html', 'AI Claims')]) + '</nav>'
-
-
-def paper_preview(papers, source):
-    items = ''.join(f'<li><p class="story-label">Research paper · Selected {long_date(p["approved_on"])}</p><h3><a href="{relative(paper_path(p), source)}">{esc(p["title"])}</a></h3><p>{esc(p["problem"])}</p></li>' for p in papers[:3])
-    return '<section class="paper-digest" aria-labelledby="papers-heading"><div class="section-top"><div><p class="eyebrow">Papers</p><h2 id="papers-heading">Recently selected papers</h2></div><a href="'+relative('news/papers/index.html', source)+'">All selected papers ↗</a></div><p class="section-intro">Technical summaries, methods, and limitations for researchers and advanced readers.</p><ol>'+items+'</ol>'+('' if items else '<p>No research papers have been selected yet.</p>')+'</section>'
-
-
-def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
+def render_editorial(root, outputs, book, social_meta, json_ld):
     articles = load_articles(root)
     config = json.loads((root / 'content/news.json').read_text())
     papers = load_papers(root)['papers']
@@ -206,33 +192,23 @@ def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
     featured = next((a for a in published if a['slug'] == config.get('featured')), published[0] if published else None)
     site_url = book['url']
 
-    def shell(source, title, description, body, article=None, assets=''):
-        if 'class="breadcrumbs' not in body:
-            body = site_crumbs(source, title) + body  # every page starts from the map
-        up = '../' * source.count('/')
+    def shell(source, title, description, body, article=None):
         canonical = site_url + '/' + source.removesuffix('index.html')
         structured = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': canonical, 'description': description}
         if article:
             structured.update({'@type': 'NewsArticle' if article['format'] == 'News' else 'Article', 'headline': title, 'datePublished': article['published'], 'dateModified': article.get('updated', article['published']), 'author': {'@type': 'Organization' if article['author'] == 'Quantum Research Center' else 'Person', 'name': article['author']}, 'publisher': {'@type': 'Organization', 'name': 'Quantum Research Center'}, 'citation': [s['url'] for s in article['sources']]})
-        # The site's frame (frame.py): its head, bar and footer, with the path up to the site's root put in.
-        f = frame.shell()
-        fill = lambda text: text.replace('{root}', up)
-        # Article text may contain TeX (\(...\) inline, \[...\] displayed); load MathJax only where it is used.
-        mathjax = fill(f['mathjax']) if '\\(' in body or '\\[' in body else ''
-        bar = fill(f['bar']).replace('data-section="news"', 'data-section="news" aria-current="location"')
-        outputs[source] = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} | Quantum Research Center</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{canonical}">{social_meta(title, description, canonical, 'article' if article else 'website')}{json_ld(structured)}{fill(f['head'])}{mathjax}{assets}{fill(f['refinements'])}</head>
-<body class="editorial">{bar}<main id="main" tabindex="-1" class="editorial-main">{body}</main>{fill(f['footer'])}</body></html>'''
+        outputs[source] = document(source, title, description, canonical,
+                                   social_meta(title, description, canonical, 'article' if article else 'website') + json_ld(structured), body)
 
     render_claims_page(root, articles, shell)
-    render_feed_page(root, articles, papers, shell, stream_nav)
+    render_feed_page(root, articles, papers, shell)
 
     source = 'news/articles/index.html'
-    body = '<header class="editorial-intro compact"><p class="eyebrow">News</p><h1>Quantum News</h1><p>Summaries of reported results, appointments, and public programmes in quantum science, with the paper or announcement each one rests on.</p></header>'+stream_nav(source, 'articles')
+    body = list_header(source, 'articles', 'Quantum News', 'Summaries of reported results, appointments, and public programmes in quantum science, with the paper or announcement each one rests on.')
     body += '<section class="article-filters" aria-label="Filter articles" hidden><label>Search articles<input id="article-search" type="search" placeholder="Search headlines and summaries…"></label><label>Topic<select id="article-topic"><option value="all">All topics</option>'+''.join(f'<option value="{key}">{esc(label)}</option>' for key, label in TOPICS.items())+'</select></label><label>Format<select id="article-format"><option value="all">All formats</option>'+''.join(f'<option>{label}</option>' for label in FORMATS)+'</select></label><p id="article-count" role="status"></p></section>'
     if featured:
         body += lead_feature(root, featured, source)
-    body += '<section aria-label="Articles" class="story-grid article-list">'+''.join(card(a, source, thumbnail=first_figure(root, a)) for a in published if a != featured)+'</section>'
+    body += by_month([(a['published'], article_item(root, a, source, topic_label(a))) for a in published if a != featured])
     if not published:
         body += '<p>Our first stories are on the way. <a href="../papers/index.html">Explore research papers →</a></p>'
     shell(source, 'Quantum News', 'Reported results, companies, public programmes, and background articles in quantum science, each with its source.', body)
@@ -243,8 +219,10 @@ def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
         source = article_path(article)
         sections = article['sections']
         long_read = len(sections) >= 5
-        body = f'<article class="general-article{" has-toc" if long_read else ""}">{site_crumbs(source, article["title"], [(f"news/articles/index.html?topic={article['topic']}", TOPICS[article["topic"]])])}'
-        body += f'<header><p class="story-label">{esc(article["format"])}</p><h1>{esc(article["title"])}</h1><p class="article-deck">{esc(article["summary"])}</p>'
+        listing = relative('news/articles/index.html', source) + f'?topic={article["topic"]}'
+        body = stream_nav(source, 'articles') + f'<article class="general-article{" has-toc" if long_read else ""}">'
+        body += (f'<header><p class="story-label"><a href="{listing}">{esc(TOPICS[article["topic"]])}</a><span> / </span>{esc(article["format"])}</p>'
+                 f'<h1>{esc(article["title"])}</h1><p class="article-deck">{esc(article["summary"])}</p>')
         if article.get('banner'):
             body += '<figure class="article-figure article-banner">' + banner_svg(root, article) + '</figure>'
         if article.get('key_points'):
@@ -299,7 +277,8 @@ def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
             body += '<section id="research-analysis"><h2>Read the research analysis</h2><ul>'+''.join(f'<li><a href="{relative(paper_path(by_id[pid]), source)}">{esc(by_id[pid]["title"])}</a></li>' for pid in article['related_papers'])+'</ul></section>'
         body += '</div></div></article>'
         if article.get('related_articles'):
-            body += '<section class="related-stories"><h2>Keep exploring</h2><div class="story-grid">'+''.join(card(by_slug[slug], source) for slug in article['related_articles'])+'</div></section>'
+            body += ('<section class="related-stories"><h2>Keep exploring</h2>'
+                     + stream(article_item(root, by_slug[slug], source, topic_label(by_slug[slug])) for slug in article['related_articles']) + '</section>')
         shell(source, article['title'], article['summary'], body, article)
 
     # Reciprocal links appear only for deliberately associated, published articles.
@@ -313,48 +292,20 @@ def render_editorial(root, outputs, book, site_logo, social_meta, json_ld):
     # The front page: the featured article beside its banner, then articles (each under its banner) and selected papers
     # together, newest first, month by month, each with the places of the quantum map it concerns.
     source = 'news/index.html'
-    walk = json.loads((root / 'places.json').read_text()) if (root / 'places.json').is_file() else {}
-    shell_frame = frame.shell()
-    fields = {f['id']: f for f in shell_frame['fields']}
-    try:
-        places = frame.places()
-    except OSError:
-        places = {}
-
-    def concerns(key):
-        ids = [pid for pid in walk.get(key.removeprefix('news/'), []) if pid in places or pid in fields]
-        links = ''
-        for pid in ids:
-            place = places.get(pid) or fields[pid]
-            field = fields.get(pid if pid in fields else place.get('field'))
-            colour = f'var({field["colour"]})' if field else 'var(--muted)'
-            links += (f'<a href="{relative("map/places/" + pid + ".html", source)}"><span class="dot" style="background:{colour}"></span>'
-                      f'{esc(place["name"])}</a>')
-        return f'<p class="project-places"><span class="project-places-head">Concerns</span> {links}</p>' if links else ''
-
-    stream = [(a['published'], 'Article', article_path(a), a['title'], a['summary']) for a in published if a != featured]
-    stream += [(p['approved_on'], 'Paper', paper_path(p), p['title'], p['problem']) for p in approved]
-    stream.sort(key=lambda x: (x[0], x[2]), reverse=True)
-    shown = stream[:FRONT_ITEMS]
-    banners = {article_path(a): first_figure(root, a) for a in published if a.get('banner')}
-    months = list(dict.fromkeys(day[:7] for day, *_ in shown))
-    body = ('<header class="editorial-intro compact"><p class="eyebrow">News</p><h1>News in quantum science</h1>'
-            '<p>Articles and selected research papers, newest first. Each names the places of the quantum map it concerns.</p></header>'
-            + stream_nav(source, 'all'))
+    front = [(a['published'], article_path(a), article_item(root, a, source, 'Article')) for a in published if a != featured]
+    front += [(p['approved_on'], paper_path(p), item('Paper', p['title'], relative(paper_path(p), source), p['problem'], p['approved_on'],
+                                                     extra=concerns(root, paper_path(p), source))) for p in approved]
+    front.sort(key=lambda x: x[:2], reverse=True)
+    body = list_header(source, 'all', 'News in quantum science',
+                       'Articles and selected research papers, newest first. Each names the places of the quantum map it concerns.')
     if featured:
-        body += lead_feature(root, featured, source, concerns(article_path(featured)))
-    for month in months:
-        body += (f'<section class="news-month" id="month-{month}"><h2 class="news-list-heading">{date.fromisoformat(month + "-01"):%B %Y}</h2><ol class="news-stream">'
-                 + ''.join(f'<li class="news-item">{banners.get(key, "")}<p class="story-label">{kind}<span> · </span><time datetime="{day}">{long_date(day)}</time></p>'
-                           f'<h3><a href="{relative(key, source)}">{esc(title)}</a></h3><p class="story-summary">{esc(text)}</p>{concerns(key)}</li>'
-                           for day, kind, key, title, text in shown if day.startswith(month))
-                 + '</ol></section>')
-    if not shown and not featured:
+        body += lead_feature(root, featured, source)
+    body += by_month([(day, entry) for day, _, entry in front[:FRONT_ITEMS]])
+    if not front and not featured:
         body += '<p>No news yet.</p>'
     body += ('<p class="news-list-more">Earlier: <a href="articles/index.html">every article</a> · <a href="papers/index.html">research papers by month</a>'
              ' · <a href="ai-claims/index.html">AI claims</a> · <a href="ai-problem-claims/index.html">AI-assisted claims about open problems</a></p>')
-    shell(source, 'News', 'Articles and selected research papers in quantum science, newest first, each with the places of the quantum map it concerns.',
-          body, assets=f'<link rel="stylesheet" href="front.css">')
+    shell(source, 'News', 'Articles and selected research papers in quantum science, newest first, each with the places of the quantum map it concerns.', body)
 
     items = ''
     for article in published[:30]:
