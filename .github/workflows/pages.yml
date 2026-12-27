@@ -1,8 +1,8 @@
 # Every push to main builds the news inside the site's frame and publishes it with GitHub Pages, which serves it at
 # quantumresearch.center/news/. The frame (bar, styles, MathJax, field colours), the quantum map's places and its proof
 # moves are read from the live site; the daily run picks up changes to them. The tests run after the build and before
-# publishing, so a failing change is never published. The site reads this repository's qrc.json at its next hourly
-# build, so new articles and papers reach the quantum map within the hour.
+# publishing, so a failing change is never published. The site's landing page, search and bar menu read part.json in
+# the reader's browser, so a new article or paper reaches them as soon as this deploy finishes, without a build of the site.
 name: Pages
 
 on:

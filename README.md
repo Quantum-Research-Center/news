@@ -43,8 +43,8 @@ The site and this repository share a few published files and nothing else.
   the manifest for:
   - the map's news layer;
   - the proof moves papers share with places;
-  - its sitemap;
   - its link checks.
+- **Read live by the site.** The build also writes `part.json` and `sitemap.xml`, which the site reads in the reader's browser: the news figure on the site's landing page, the rings on the sky, the research figure's weekly counts, and the news entries in the bar's search and menu. A deploy of this repository reaches them at once, without a build of the site. The format is described in the site's `MAINTAINING.md` ("How the parts join").
 
 The builders name pages by their site paths (`news/papers/<id>/index.html`), so links between news pages and to the site's
 pages are written as they always were; each page is written to its path inside this repository (`papers/<id>/index.html`).
