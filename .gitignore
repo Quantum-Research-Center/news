@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+
+# Build output: python3 build.py writes every page, the feeds, the papers' index and the manifest.
+/index.html
+/list.html
+/papers.html
+/feed.xml
+/index.json
+/qrc.json
+/articles/
+/papers/
+/ai-claims/
+/ai-problem-claims/
+/_site/
+
+# Article videos: speech, frames, voices and MP4s from scripts/videos.py (see content/VIDEO.md).
+/_video/
+
+# Private editorial working files and credentials (never published).
+/content/.production/
+/scripts/editorial/.env
