@@ -27,6 +27,7 @@ import frame  # noqa: E402
 from news_page import document  # noqa: E402
 from paper_news import load_papers, paper_path, render_news  # noqa: E402
 from news_articles import article_path, load_articles, render_editorial  # noqa: E402
+import research_map  # noqa: E402
 
 UNLISTED = {'news/papers.html'}  # the editors' review page stays out of search engines
 # Old addresses inside news of pages that now live elsewhere in it: site path -> site path. (The site forwards the
@@ -105,6 +106,10 @@ def render(book=None):
 
     render_news(ROOT, page, outputs, book['url'])
     render_editorial(ROOT, outputs, book, social_meta, json_ld)
+    # The research map's panel, written by research-map.js, holds TeX even when the page's own text has none.
+    mathjax = frame.shell()['mathjax'].replace('{root}', '../../')
+    if mathjax not in outputs[research_map.SOURCE]:
+        outputs[research_map.SOURCE] = outputs[research_map.SOURCE].replace('</head>', mathjax + '</head>', 1)
     for old, target in FORWARDS.items():
         href = esc(relative(target, old))
         outputs[old] = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -253,7 +258,7 @@ def publish(target, outputs):
     target = Path(target)
     if target.exists():
         shutil.rmtree(target)
-    files = [path_of(n) for n in outputs] + [ROOT / n for n in ('qrc.json', 'part.json', 'sitemap.xml', 'papers.js', 'browse.js', 'front.js', 'front.css')]
+    files = [path_of(n) for n in outputs] + [ROOT / n for n in ('qrc.json', 'part.json', 'sitemap.xml', 'papers.js', 'browse.js', 'front.js', 'front.css', 'research-map.js')]
     for path in files:
         if path.is_file() and path.suffix in SERVED and not private(path.relative_to(ROOT)):
             (target / path.relative_to(ROOT)).parent.mkdir(parents=True, exist_ok=True)

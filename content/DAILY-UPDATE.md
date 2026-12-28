@@ -106,6 +106,11 @@ python3 scripts/arxiv_papers.py approve <id> <id> ... --date TODAY
 python3 build.py
 ```
 
+For the research map, fetch what the new papers cite between those two commands:
+`python3 scripts/citations.py`. A paper too new for Semantic Scholar has no list yet; add `--retry` to ask again
+about earlier ones. If the service refuses, build without it and say so in the report: the map then shows the paper
+without a lineage.
+
 Validation rejects the TeX traps listed above (control characters,
 `\boldsymbol`, `\lambdabar`) in papers, articles and the AI claims feed.
 If headless Chrome or Chromium is available, render each new paper page:

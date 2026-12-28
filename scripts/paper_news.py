@@ -181,6 +181,11 @@ def rss(papers, site_url):
         f'<language>en</language><lastBuildDate>{updated:%a, %d %b %Y} 00:00:00 +0000</lastBuildDate>'
         + ''.join(item(p) for p in papers) + '</channel></rss>\n')
 
+INTRO = ('Quantum research keeps returning to a few founding ideas: the Einstein–Podolsky–Rosen argument, Bell’s theorem, teleportation, and error-correcting codes. '
+         'This map traces recent arXiv papers in quantum foundations, computing, and information back through the articles and preprints they cite to those early sources. '
+         'Select a paper to follow where its ideas come from.')
+
+
 def render_news(root, page, outputs, site_url):
     data = load_papers(root)
     validate(data)
@@ -216,7 +221,11 @@ def render_news(root, page, outputs, site_url):
             for m in months) + '</p>'
     latest = approved[:LATEST_PAPERS]
     source = 'news/papers/index.html'
-    body = list_header(source, 'papers', 'Research Papers', 'Recent arXiv papers in quantum foundations, computing, and information. Each paper’s page explains its question, its result, and the methods worth reusing, with derivations.')
+    body = list_header(source, 'papers', 'Research Papers', INTRO)
+    if approved:
+        import research_map  # it reads this module's neighbours, so not at the top
+        figure, outputs[research_map.DATA] = research_map.render(root, approved, paper_path)
+        body += figure
     body += filters + (listing(source, latest) if latest else '<p>No papers have been approved yet.</p>')
     if len(approved) > len(latest):
         body += f'<p class="news-list-more">These are the {len(latest)} latest of {plural(len(approved), "paper")}; the search covers all of them.</p>'
