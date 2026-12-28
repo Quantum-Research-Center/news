@@ -19,7 +19,7 @@
     for (const [a, b, main] of links) { down[a].push([b, main]); up[b].push([a, main]); }
     const px = n => n.x * R, py = n => n.y * R;
     const small = svg.clientWidth < 480 ? 1.6 : svg.clientWidth < 800 ? 1.25 : 1;   // dots stay visible when the map is drawn small
-    const size = n => small * (n.k === 'p' ? 3 : 1.5 + Math.sqrt(n.n) * .85);
+    const size = n => small * (n.k === 'p' ? 3.5 : 1.5 + Math.sqrt(n.n) * .85);
     let view = [...FULL], chosen = -1;
     // On a phone the map stays below the site's bar, which is itself fixed to the top of the window.
     const bar = [...document.querySelectorAll('body > *')].filter(e => !e.contains(svg) && /sticky|fixed/.test(getComputedStyle(e).position) && e.offsetHeight < 200)
@@ -27,6 +27,9 @@
     const below = () => svg.parentNode.parentNode.style.setProperty('--rmap-top', `${bar ? bar.offsetHeight : 0}px`);
     below(); window.addEventListener('resize', below);
 
+    // The band that holds the papers analysed on this website.
+    const inner = Math.min(...nodes.filter(n => n.k === 'p').map(n => Math.hypot(n.x, n.y))) - .012, outer = rim[1] + .015;
+    make('circle', { r: (inner + outer) / 2 * R, class: 'band', 'stroke-width': (outer - inner) * R }, svg);
     for (const [year, r] of rings) {
       make('circle', { r: r * R, class: 'ring' }, svg);
       make('text', { x: 0, y: -r * R - 2, class: 'year' }, svg).textContent = year;
@@ -83,7 +86,7 @@
       const row = i => {
         const li = el('li'), b = el('button');
         b.type = 'button'; b.addEventListener('click', () => select(i, true));
-        b.append(el('span', nodes[i].d.slice(0, 4), 'rmap-year'), el('span', plain(nodes[i].t))); li.append(b); return li;
+        b.append(el('span', nodes[i].d.slice(0, 4), 'rmap-year'), el('span', plain(nodes[i].t))); if (nodes[i].k === 'p') { b.className = 'rmap-ours'; b.title = 'Analysed on this website'; b.style.setProperty('--dot', `var(${fields[nodes[i].f][1]})`); } li.append(b); return li;
       };
       items.forEach(i => ul.append(row(i)));
       if (more.length) {
@@ -110,7 +113,7 @@
       panel.replaceChildren();
       const head = el('header'), kind = el('p', '', 'rmap-kind'), spot = el('i');
       spot.style.background = n.f < 0 ? 'var(--muted)' : `var(${fields[n.f][1]})`;
-      kind.append(spot, own ? fields[n.f][0] : 'Earlier work');
+      kind.append(spot, own ? `Analysed on this website · ${fields[n.f][0]}` : 'Earlier work');
       const day = own ? new Date(n.d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : n.d;
       const h = el('h2');
       if (n.h) { const a = el('a', own ? n.t : plain(n.t)); a.href = n.h; h.append(a); } else h.textContent = n.t;
@@ -119,6 +122,7 @@
       if (own) {
         for (const [name, text] of [['Question', n.q], ['Result', n.a]]) { panel.append(el('h3', name), el('p', text)); }
         if (n.o.length) { const box = el('div', '', 'rmap-open'); box.append(el('h3', 'Still open')); n.o.forEach(s => box.append(el('p', s))); panel.append(box); }
+        const read = el('a', 'Read the full analysis'), p = el('p', '', 'rmap-read'); read.href = n.h; p.append(read); panel.append(p);
       } else {
         const papers = [...after.keys()].filter(j => j !== i && nodes[j].k === 'p').length;
         panel.append(el('p', `${n.n} of our papers cite it directly, from ${n.s} ${n.s === 1 ? 'field' : 'fields'}. Through the works between, it leads to ${papers} of our papers in all.`));

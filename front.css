@@ -109,9 +109,13 @@
 .rmap .traced .web{opacity:.07}
 .rmap .near{stroke:var(--ink);stroke-width:1.5}
 .rmap .far{stroke:var(--ink);stroke-width:.6;opacity:.5}
-.rmap .dot-w{fill:var(--muted)}
+.rmap .band{fill:none;stroke:var(--blue);opacity:.1;pointer-events:none}
+.rmap .dot-p{stroke:var(--bg,var(--paper,#fff));stroke-width:.6}
+.rmap .dot-w{fill:var(--muted);opacity:.42}
+.rmap .dot-w.lit{opacity:1}
 .rmap .open{fill:var(--open-dot)}
-.rmap .traced :is(.dot-p,.dot-w,.open):not(.lit){opacity:.24}
+.rmap .traced .dot-w:not(.lit){opacity:.17}
+.rmap .traced :is(.dot-p,.open):not(.lit){opacity:.6}
 .rmap .halo{fill:none;stroke:var(--ink);stroke-width:1.6;pointer-events:none}
 .rmap-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:15px var(--sans)}
 .rmap-tools input{flex:1 1 14rem;max-width:26rem;min-height:44px;padding:6px 12px;font:16px var(--sans);color:inherit;background:transparent;border:1px solid var(--line);border-radius:6px}
@@ -120,7 +124,7 @@
 .rmap #rmap-hits button{padding:5px 0;font:inherit;text-align:left;color:var(--blue-strong);background:none;border:0;cursor:pointer}
 .rmap-key{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;font:13.5px/1.5 var(--sans);color:var(--ink-soft)}
 .rmap-key i{display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--blue)}
-.rmap-key .k-work{width:12px;height:12px;background:var(--muted);vertical-align:-1px}
+.rmap-key .k-work{width:12px;height:12px;background:var(--muted);opacity:.5;vertical-align:-1px}
 .rmap-key .k-open{width:6px;height:6px;background:var(--open-dot);vertical-align:1px}
 #rmap-panel{overflow-wrap:break-word;font:16px/1.6 var(--sans);color:var(--ink)}
 #rmap-panel :is(h2,h3,p,ul){font-family:var(--sans);letter-spacing:normal;text-transform:none}
@@ -142,6 +146,8 @@
 #rmap-panel li button{display:grid;grid-template-columns:2.9rem minmax(0,1fr);width:100%;padding:8px 0;font:14px/1.4 var(--sans);text-align:left;color:var(--ink);background:none;border:0;cursor:pointer}
 #rmap-panel li button:hover{color:var(--blue-strong);text-decoration:underline;text-underline-offset:3px}
 #rmap-panel .rmap-year{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+#rmap-panel .rmap-ours span:last-child::before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--dot)}
+#rmap-panel .rmap-read{margin:16px 0 4px;font-weight:600}
 #rmap-panel summary{padding:10px 0;font-size:14px;color:var(--blue-strong);cursor:pointer}
 #rmap-panel .rmap-wide{display:block;max-width:100%;padding:4px 0;overflow-x:auto;overflow-y:hidden}
 .rmap-note{font:13.5px/1.55 var(--sans);color:var(--ink-soft);max-width:75ch}

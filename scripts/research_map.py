@@ -175,7 +175,7 @@ def graph(root, papers, paper_path):
 FIGURE = ('<div class="rmap"><div class="rmap-tools"><label for="rmap-find">Find on the map</label><input id="rmap-find" type="search" autocomplete="off" placeholder="Title, author or arXiv number">'
           '<button type="button" id="rmap-in" aria-label="Zoom in">+</button><button type="button" id="rmap-out" aria-label="Zoom out">−</button><button type="button" id="rmap-all">Whole map</button></div>'
           '<ul id="rmap-hits" hidden></ul><div class="rmap-view"><svg id="rmap" role="img" aria-label="Papers at the rim, the works they rest on further in, by year"></svg>'
-          '<p class="rmap-key"><span><i class="k-paper"></i>Selected paper, coloured by field</span><span><i class="k-work"></i>Earlier work, larger when more of our papers cite it; grey when it serves several fields</span>'
+          '<p class="rmap-key"><span><i class="k-paper"></i>Paper analysed on this website, coloured by field</span><span><i class="k-work"></i>Earlier work they cite, drawn pale; larger when more of our papers cite it</span>'
           '<span><i class="k-open"></i>States an open question</span></p><p class="rmap-key rmap-fields"></p></div><section id="rmap-panel" aria-label="Selected dot" aria-live="polite" tabindex="0"></section></div>')
 
 

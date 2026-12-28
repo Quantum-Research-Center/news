@@ -1,5 +1,6 @@
 """The research map: citations belong to the paper they are listed under, and the lineage runs back in time."""
 import json
+import os
 from pathlib import Path
 import sys
 import unittest
@@ -25,6 +26,13 @@ class ResearchMapTests(unittest.TestCase):
 
     def test_every_approved_paper_is_a_dot(self):
         self.assertEqual({n['id'] for n in self.graph['nodes'] if n['k'] == 'p'}, {p['id'] for p in self.papers})
+
+    def test_every_analysed_paper_opens_its_analysis(self):
+        pages = build.render()
+        for n in self.graph['nodes']:
+            if n['k'] == 'p':
+                self.assertIn(os.path.normpath(os.path.join('news/papers', n['h'], 'index.html' if n['h'].endswith('/') else '')).rstrip('/'), pages)
+        self.assertIn('Paper analysed on this website', pages['news/papers/index.html'])
 
     def test_links_run_back_in_time(self):
         nodes = self.graph['nodes']
