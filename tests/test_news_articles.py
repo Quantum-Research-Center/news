@@ -1,6 +1,7 @@
 """Publishing boundaries, stable paper URLs, and the two independent news feeds."""
 import copy
 import json
+import re
 from pathlib import Path
 import sys
 import tempfile
@@ -13,6 +14,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'scripts')]
 import build
 import news_articles
 import news_editor
+import news_front
 import paper_news
 
 
@@ -44,16 +46,24 @@ class NewsPublishingTests(unittest.TestCase):
         self.assertIn('<h1>Research Papers</h1>', output['news/papers/index.html'])
         self.assertIn('href="articles/index.html"', output['news/index.html'])  # the front page links the article list
 
-    def test_news_front_is_newest_first_and_lists_stay_reachable(self):
+    def test_news_front_is_one_figure_and_lists_stay_reachable(self):
         output = self.render()
-        front = output['news/index.html']  # articles and papers together, newest first, month by month
+        front = output['news/index.html']
         self.assertNotIn('http-equiv="refresh"', front)
         for link in ('articles/index.html', 'papers/index.html', 'ai-claims/index.html'):
             self.assertIn(f'href="{link}"', front)
         published = sorted((a for a in self.articles if a['status'] == 'published'), key=lambda a: a['published'], reverse=True)
         self.assertIn(f'{published[0]["slug"]}/index.html', front)
-        months = [m for m in __import__('re').findall(r'id="month-(\d{4}-\d{2})"', front)]
-        self.assertEqual(months, sorted(months, reverse=True))
+        marks = re.findall(r'<a class="mark [^>]*>', front)  # one figure, not a list of everything
+        self.assertNotIn('class="news-item"', front)
+        self.assertEqual(sum('is-selected' in m for m in marks), 1)
+        ids = [re.search(r'data-id="([^"]+)"', m).group(1) for m in marks]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertIn(published[0]['slug'], ids)
+        weeks = [m for m in re.findall(r'<time datetime="([^"]+)">', front.split('</thead>')[0])]
+        self.assertEqual((len(weeks), weeks), (news_front.WEEKS, sorted(weeks)))
+        self.assertTrue(all(re.search(r'data-day="([^"]+)"', m).group(1) >= weeks[0] for m in marks))
+        self.assertEqual(front.count('<tr style='), 7)  # the six fields of the map, and what lies outside them
         self.assertIn('url=index.html', output['news/list.html'])  # the old list address forwards to the front page
 
     def test_every_page_has_the_one_design(self):
@@ -68,6 +78,29 @@ class NewsPublishingTests(unittest.TestCase):
                     self.assertEqual(page.count('<nav class="stream-nav"'), 1)
                     for old in ('news-layout', 'paper-card', 'story-card', 'problem-claims-grid', 'ai-claims-list'):
                         self.assertNotIn(old, page)
+
+    def test_new_articles_need_a_valid_timeline(self):
+        base = next(a for a in self.articles if a.get('timeline'))
+        def attempt(**changes):
+            articles = [copy.deepcopy(a) for a in self.articles]
+            article = next(a for a in articles if a['slug'] == base['slug'])
+            article.update(changes)
+            if article['timeline'] is None: del article['timeline']
+            news_articles.validate(articles, self.config, self.papers)
+        attempt()
+        attempt(timeline=None)  # published before timelines were required
+        good = base['timeline']
+        story = next(e for e in good if e.get('now'))
+        for bad in (good[:2], good[::-1], [e for e in good if e is not story], good + [story],
+                    [{**good[0], 'date': '1965-13'}] + good[1:], [{**good[0], 'source_refs': [99]}] + good[1:],
+                    [{'date': '1965', 'text': 'No source.'}] + good[1:]):
+            with self.subTest(bad=bad[0]), self.assertRaises(ValueError):
+                attempt(timeline=bad)
+        with self.assertRaisesRegex(ValueError, 'needs a timeline'):
+            attempt(timeline=None, published='2026-12-28')
+        page = self.render()[news_articles.article_path(base)]
+        self.assertEqual(page.count('class="context-timeline"'), 1)
+        self.assertEqual(page.split('<ol class="timeline-events">')[1].split('</ol>')[0].count('<li'), len(good))
 
     def test_draft_never_leaks_into_public_outputs(self):
         draft = copy.deepcopy(self.articles[0])
@@ -142,11 +175,7 @@ class NewsPublishingTests(unittest.TestCase):
                 self.assertIn('<figure class="article-figure article-banner"><svg role="img" aria-label="', page)
         self.assertIn('card-banner', output['news/articles/index.html'])
         front = output['news/index.html']
-        self.assertEqual(front.count('<section class="feature"'), 1)
-        for item in front.split('<li class="news-item"')[1:]:  # every article in the stream has its banner; papers have none
-            path = item.split('<h3><a href="', 1)[1].split('"', 1)[0]
-            article = next((a for a in self.articles if path == f'articles/{a["slug"]}/index.html'), {})
-            self.assertEqual('card-banner' in item, bool(article.get('banner')), path)
+        self.assertIn('card-banner', front.split('<section class="front-panel"')[1])  # the panel opens on an article under its banner
         for banner in ('x', {'file': 'banner.png', 'alt': 'a'}, {'file': 'banner.svg', 'alt': ' '}):
             broken = copy.deepcopy(self.articles)
             broken[0]['banner'] = banner

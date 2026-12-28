@@ -253,7 +253,7 @@ def publish(target, outputs):
     target = Path(target)
     if target.exists():
         shutil.rmtree(target)
-    files = [path_of(n) for n in outputs] + [ROOT / n for n in ('qrc.json', 'part.json', 'sitemap.xml', 'papers.js', 'browse.js', 'front.css')]
+    files = [path_of(n) for n in outputs] + [ROOT / n for n in ('qrc.json', 'part.json', 'sitemap.xml', 'papers.js', 'browse.js', 'front.js', 'front.css')]
     for path in files:
         if path.is_file() and path.suffix in SERVED and not private(path.relative_to(ROOT)):
             (target / path.relative_to(ROOT)).parent.mkdir(parents=True, exist_ok=True)

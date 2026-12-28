@@ -185,7 +185,10 @@ When writing one, follow the schema in NEWS.md: `status: "published"`,
 explicit announcement dates, a clear line between goals, funding,
 demonstrations and products, and `source_refs` on the sections. Link
 `related_papers` when an approved paper is relevant. Add a banner as NEWS.md
-describes (one new function in `draw_banners.py`); do not add other figures.
+describes (one new function in `draw_banners.py`), and a `timeline` of the story's
+context (NEWS.md, "Timeline"; the build requires it): the events that led here,
+the story, and what is still open, each dated event with a source you have
+read. Do not add other figures.
 
 ## 6. Gate and publish
 

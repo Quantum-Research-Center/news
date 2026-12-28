@@ -9,13 +9,14 @@ from urllib.parse import urlsplit
 from paper_news import load_papers, paper_path, tex_traps
 from news_page import by_month, concerns, document, esc, item, list_header, long_date, relative, stream, stream_nav
 from ai_problem_claims import render_claims_page
-from ai_claims import render_feed_page
+from ai_claims import load_feed, render_feed_page
+import article_timeline
+import news_front
 
 TOPICS = {'discoveries': 'Discoveries', 'companies': 'Companies',
           'government': 'Government & Policy', 'projects': 'Projects & Infrastructure'}
 FORMATS = ('News', 'Explainer', 'Interview', 'Opinion')
 SLUG = r'[a-z0-9]+(?:-[a-z0-9]+)*'
-FRONT_ITEMS = 60  # articles and papers on the front page; the rest are in the article list and the papers' monthly archive
 
 
 def article_path(article):
@@ -105,6 +106,7 @@ def validate(articles, config, papers):
     if config.get('featured') and config['featured'] not in public:
         raise ValueError('Featured article must be published')
     for article in articles:
+        article_timeline.validate(article, public)
         if article['status'] != 'published':
             continue
         if set(article.get('related_articles', [])) - public:
@@ -227,6 +229,7 @@ def render_editorial(root, outputs, book, social_meta, json_ld):
             body += '<figure class="article-figure article-banner">' + banner_svg(root, article) + '</figure>'
         if article.get('key_points'):
             body += '<section class="key-points" aria-labelledby="key-points-heading"><h2 id="key-points-heading" class="eyebrow">Key points</h2><ul>'+''.join('<li>'+esc(p)+'</li>' for p in article['key_points'])+'</ul></section>'
+        body += article_timeline.render(article, source)
         meta = f'<span>By {esc(article["author"])}</span>{metadata(article)}'
         if article.get('updated') and article['updated'] != article['published']:
             meta += f'<span>Updated <time datetime="{article["updated"]}">{long_date(article["updated"])}</time></span>'
@@ -289,23 +292,12 @@ def render_editorial(root, outputs, book, social_meta, json_ld):
             links = '<section class="editorial-note"><h2>Read the accessible explanation</h2>'+''.join(f'<p><a href="{relative(article_path(a), source)}">{esc(a["title"])}</a></p>' for a in related)+'</section>'
             outputs[source] = outputs[source].replace('<nav class="paper-pager"', links+'<nav class="paper-pager"', 1)
 
-    # The front page: the featured article beside its banner, then articles (each under its banner) and selected papers
-    # together, newest first, month by month, each with the places of the quantum map it concerns.
-    source = 'news/index.html'
-    front = [(a['published'], article_path(a), article_item(root, a, source, 'Article')) for a in published if a != featured]
-    front += [(p['approved_on'], paper_path(p), item('Paper', p['title'], relative(paper_path(p), source), p['problem'], p['approved_on'],
-                                                     extra=concerns(root, paper_path(p), source))) for p in approved]
-    front.sort(key=lambda x: x[:2], reverse=True)
-    body = list_header(source, 'all', 'News in quantum science',
-                       'Articles and selected research papers, newest first. Each names the places of the quantum map it concerns.')
-    if featured:
-        body += lead_feature(root, featured, source)
-    body += by_month([(day, entry) for day, _, entry in front[:FRONT_ITEMS]])
-    if not front and not featured:
-        body += '<p>No news yet.</p>'
-    body += ('<p class="news-list-more">Earlier: <a href="articles/index.html">every article</a> · <a href="papers/index.html">research papers by month</a>'
-             ' · <a href="ai-claims/index.html">AI claims</a> · <a href="ai-problem-claims/index.html">AI-assisted claims about open problems</a></p>')
-    shell(source, 'News', 'Articles and selected research papers in quantum science, newest first, each with the places of the quantum map it concerns.', body)
+    # The front page: one figure of the latest weeks and a panel for the selected item (news_front.py).
+    source = news_front.SOURCE
+    body = news_front.render(root, published, approved, load_feed(root, articles, papers)['claims'], featured,
+                             article_path=article_path, paper_path=paper_path, article_label=topic_label,
+                             banner=lambda a: first_figure(root, a) if a.get('banner') else '')
+    shell(source, 'News', 'Articles, selected research papers and AI claims in quantum science, by week and by field of the quantum map.', body)
 
     items = ''
     for article in published[:30]:

@@ -3,9 +3,10 @@
 The news of the [Quantum Research Center](https://quantumresearch.center), served at
 [quantumresearch.center/news/](https://quantumresearch.center/news/), the address news has always had.
 
-The front page opens with the featured article beside its banner, then lists the other articles, each under its banner, and
-selected research papers together, newest first, month by month. Each item names the
-places of the quantum map it concerns. Behind it sit:
+The front page is one figure of the latest ten weeks: a row for each field of the quantum map, a column for each week, and a
+mark for every article, paper and AI claim. Selecting a mark shows it in the panel beside the figure
+(`scripts/news_front.py`, `front.js`). Every article published from 28 December 2026 carries a timeline of its context
+(`scripts/article_timeline.py`). Behind the front page sit:
 
 - **articles**, each resting on a named paper or announcement;
 - **selected arXiv papers**, each with its question, result and transferable methods, and a monthly archive;

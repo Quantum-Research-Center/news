@@ -12,6 +12,66 @@
     "OpenAI supplies Lean proofs of the main statements. The independent checks published so far cover the 19 December files. We found none for the new ones on 27 December.",
     "The papers leave open the continuation of these L-functions to the whole complex plane, the phases of twisted coefficients and the integral equivariant form of the conjecture."
   ],
+  "timeline": [
+    {
+      "date": "1965",
+      "text": "Birch and Swinnerton-Dyer state the conjecture after numerical experiments on elliptic curves.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "date": "1966",
+      "text": "Tate gives the formula in the form used today, for abelian varieties.",
+      "source_refs": [
+        2,
+        3
+      ]
+    },
+    {
+      "date": "1986",
+      "text": "Gross and Zagier express the first derivative of the L-function through the height of a Heegner point.",
+      "source_refs": [
+        3,
+        4
+      ]
+    },
+    {
+      "date": "1990",
+      "text": "Kolyvagin’s Euler systems, with the Gross–Zagier formula, give rank equality when the L-function vanishes to order 0 or 1.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "date": "2001",
+      "text": "The modularity theorem is completed, so every elliptic curve over the rationals has an L-function defined at the central point.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "date": "2026-12-19",
+      "text": "OpenAI claims the rank statement for elliptic curves over the rationals, which is the Millennium Prize problem.",
+      "source_refs": [
+        7,
+        8
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "now": true,
+      "text": "OpenAI’s new manuscripts claim the exact formula, for every abelian variety over a number field.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "open": true,
+      "text": "An independent check of the new Lean files, and expert review of the manuscripts."
+    }
+  ],
   "author": "Quantum Research Center",
   "published": "2026-12-27",
   "status": "published",

@@ -1,6 +1,10 @@
 # Quantum News and the news-led homepage
 
-The homepage leads with accessible coverage. `/news/` is the shared hub;
+`/news/` is the shared hub: one figure of the latest ten weeks, with a row for
+each field of the quantum map, a column for each week, and a mark for every
+article, paper and AI claim, read in one panel (`scripts/news_front.py`). It is
+built from the content files and `places.json`; it lists nothing. An article
+without a place in `places.json` falls in the last row, so add its places line.
 `/news/articles/` lists general-audience stories and `/news/papers/` lists
 technical research summaries; each paper page is `/news/papers/<arxiv-id>/`. The paper
 search index and `/news/feed.xml` remain intact. `/news/papers.html` is still
@@ -39,6 +43,8 @@ Optional fields:
   `.fig-*` classes, including `.fig-bg` and `.fig-wash-1`/`-2`. Never use company
   logos, photographs or other people's images. The alt text starts with
   "Illustration:" and says what is drawn.
+- `timeline`: the story's context as dated events, drawn under the key points.
+  Required for every article published from 2026-12-28; see "Timeline" below.
 - `updated`: date of a substantive update, no earlier than `published`.
 - `related_articles`: other published article slugs.
 - Within a section, `source_refs`: optional 1-based source numbers for linked citations
@@ -70,10 +76,38 @@ stories. Attribute claims to their sources and distinguish goals, funding,
 experimental demonstrations, and deployed products. Add company and project
 coverage through the same schema as reporting becomes available.
 
-Choose the homepage feature using `featured` in `content/news.json`. It must
+## Timeline
+
+`timeline` is a list of three to ten events, earliest first; aim for five to
+eight. It shows a reader what led to the story and what is still to come:
+
+```json
+"timeline": [
+  {"date": "1965", "text": "The conjecture is stated.", "source_refs": [2]},
+  {"date": "2026-12-19", "text": "An earlier result this one extends.", "article": "its-slug"},
+  {"date": "2026-12-25", "now": true, "text": "The story itself.", "source_refs": [1]},
+  {"open": true, "text": "What would settle it: an independent check."}
+]
+```
+
+- `date` is `YYYY`, `YYYY-MM` or `YYYY-MM-DD`, only as exact as the source is.
+  It is the date of the event, not of our coverage.
+- Exactly one event is the story (`"now": true`). A dated plan or deadline may
+  follow it. Undated steps go last with `"open": true`; do not predict a date.
+- Every dated event needs `source_refs` (1-based, into the article's `sources`)
+  or the `article` slug of our own coverage. Add a source when none covers it.
+- One plain sentence each, about 20 words. Choose events that explain the
+  story, and leave out what the reader does not need for it.
+
+The page draws the events on a strip to scale, then lists them with the time
+between them (`scripts/article_timeline.py`). The build rejects a new article
+without a timeline.
+
+## The feature
+
+Choose the feature using `featured` in `content/news.json`. It must
 name a published article, or be `null` to use the newest published article.
-The remaining stories and the latest three approved papers are populated
-automatically. Equal publication dates are sorted by slug for stable builds.
+It leads the article list, and the front page opens on it while it is within the ten weeks. Equal publication dates are sorted by slug for stable builds.
 
 ```sh
 python3 build.py
