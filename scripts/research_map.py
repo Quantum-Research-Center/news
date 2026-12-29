@@ -2,8 +2,9 @@
 
 Radius is time, from 1935 at the centre to the newest paper at the rim; angle is the field of the quantum map, and a
 shared work sits in the direction of the papers that cite it, so what many fields rest on ends up in the middle. The
-orange ring outside the rim marks the papers whose entry states an open question. research-map.js draws it and shows
-the selected dot beside it. The citations are in content/citations.json (citations.py).
+orange ring outside the rim marks the papers whose entry states an open question, and a blinking circle the papers added
+in the latest update. research-map.js draws it and shows
+an overview, or the selected dot, beside it. The citations are in content/citations.json (citations.py).
 """
 import collections
 import json
@@ -42,6 +43,24 @@ def radius(year):
     for (a, r), (b, s) in zip(SCALE, SCALE[1:]):
         if year <= b:
             return r + (s - r) * (year - a) / (b - a)
+
+
+PARTICLES = {'van', 'von', 'de', 'den', 'der', 'del', 'di', 'da', 'dos', 'du', 'la', 'le', 'ter', 'ten'}
+
+
+def short(who, year):
+    """The name of a work on the map: 'Bell 1964', 'Knill & Laflamme 1997', 'Clauser et al. 1969'; none without its authors."""
+    if not who.strip():
+        return ''
+    def surname(name):
+        words = name.split()
+        first = len(words) - 1
+        while first > 1 and words[first - 1].lower() in PARTICLES:
+            first -= 1
+        return ' '.join(words[first:])
+    if who.endswith(' et al.'):
+        return f'{surname(who.removesuffix(" et al."))} et al. {year}'
+    return ' & '.join(surname(n) for n in who.split(' and ')) + f' {year}'
 
 
 def sentences(text):
@@ -159,24 +178,27 @@ def graph(root, papers, paper_path):
     for w, i in sorted(number.items()):
         if nodes[i]['k'] == 'w':
             link(i, data['refs'].get(str(w), []))
+    latest = max(p['approved_on'] for p in papers)     # the day of the last update that added papers
     out = []
     for n in nodes:
         if n['k'] == 'p':
             p = n['paper']
             out.append(dict(k='p', id=n['id'], x=n['x'], y=n['y'], f=n['f'], n=n['n'], t=p['title'], w=p['authors'], d=p['submitted'], q=p['problem'],
-                            a=p['result'], o=open_questions(p), h=relative(paper_path(p), SOURCE), z=int(not data['papers'].get(n['id']))))
+                            a=p['result'], o=open_questions(p), h=relative(paper_path(p), SOURCE), z=int(not data['papers'].get(n['id'])),
+                            new=int(p['approved_on'] == latest)))
         else:
             url = 'https://arxiv.org/abs/' + n['arxiv'] if n['arxiv'] else 'https://doi.org/' + n['doi'] if n['doi'] else ''
-            out.append(dict(k='w', id=n['id'], x=n['x'], y=n['y'], f=n['f'], n=n['n'], t=n['title'], w=n['who'], d=str(n['year']), h=url, s=n['fields']))
+            out.append(dict(k='w', id=n['id'], x=n['x'], y=n['y'], f=n['f'], n=n['n'], t=n['title'], w=n['who'], d=str(n['year']), h=url, s=n['fields'], l=short(n['who'], n['year'])))
     return dict(fields=[[f['name'], f['colour']] for f in fields], sectors=[[f, round(a, 4), round(b, 4)] for f, a, b in sectors],
-                rings=[[y, round(radius(y), 4)] for y in (1960, 1980, 2000, 2010, 2020)], rim=RIM, nodes=out, links=links)
+                rings=[[y, round(radius(y), 4)] for y in (1960, 1980, 2000, 2010, 2020)], rim=RIM, nodes=out, links=links, updated=latest)
 
 
 FIGURE = ('<div class="rmap"><div class="rmap-tools"><label for="rmap-find">Find on the map</label><input id="rmap-find" type="search" autocomplete="off" placeholder="Title, author or arXiv number">'
           '<button type="button" id="rmap-in" aria-label="Zoom in">+</button><button type="button" id="rmap-out" aria-label="Zoom out">−</button><button type="button" id="rmap-all">Whole map</button></div>'
           '<ul id="rmap-hits" hidden></ul><div class="rmap-view"><svg id="rmap" role="img" aria-label="Papers at the rim, the works they rest on further in, by year"></svg>'
           '<p class="rmap-key"><span><i class="k-paper"></i>Paper analysed on this website, coloured by field</span><span><i class="k-work"></i>Earlier work they cite, drawn pale; larger when more of our papers cite it</span>'
-          '<span><i class="k-open"></i>States an open question</span></p><p class="rmap-key rmap-fields"></p></div><section id="rmap-panel" aria-label="Selected dot" aria-live="polite" tabindex="0"></section></div>')
+          '<span><i class="k-open"></i>States an open question</span><span><i class="k-new"></i>Added in the latest update</span>'
+          '<span>Distance from the centre is time: within the tinted band, newer papers sit nearer the edge</span></p><p class="rmap-key rmap-fields"></p></div><section id="rmap-panel" aria-label="Overview, or the selected dot" aria-live="polite" tabindex="0"></section></div>')
 
 
 def render(root, papers, paper_path):

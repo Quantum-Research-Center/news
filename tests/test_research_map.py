@@ -27,6 +27,15 @@ class ResearchMapTests(unittest.TestCase):
     def test_every_approved_paper_is_a_dot(self):
         self.assertEqual({n['id'] for n in self.graph['nodes'] if n['k'] == 'p'}, {p['id'] for p in self.papers})
 
+    def test_the_latest_update_is_marked(self):
+        latest = max(p['approved_on'] for p in self.papers)
+        self.assertEqual({n['id'] for n in self.graph['nodes'] if n.get('new')}, {p['id'] for p in self.papers if p['approved_on'] == latest})
+
+    def test_works_are_named_by_surname_and_year(self):
+        for who, name in (('J. S. Bell', 'Bell 1964'), ('E. Knill and R. Laflamme', 'Knill & Laflamme 1964'),
+                          ('J. Clauser et al.', 'Clauser et al. 1964'), ('M. Van den Nest et al.', 'Van den Nest et al. 1964'), ('', ''), ('L. D. de Moura and S. Ullrich', 'de Moura & Ullrich 1964')):
+            self.assertEqual(research_map.short(who, 1964), name)
+
     def test_every_analysed_paper_opens_its_analysis(self):
         pages = build.render()
         for n in self.graph['nodes']:
