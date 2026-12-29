@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT), str(ROOT / 'scripts')]
 import frame  # noqa: E402
-from news_page import document  # noqa: E402
+from news_page import TABS, document  # noqa: E402
 from paper_news import load_papers, paper_path, render_news  # noqa: E402
 from news_articles import article_path, load_articles, render_editorial  # noqa: E402
 import research_map  # noqa: E402
@@ -183,16 +183,14 @@ def write(outputs):
     (ROOT / 'sitemap.xml').write_text(sitemap(built))
 
 
-NEWEST = 8  # the articles and papers the bar's menu for the news lists
-
-
 def part(built):
     """part.json, contract 1: what the site reads from the news in the reader's browser, so that a new article or paper
     reaches the site's landing page, search and bar menu without a build of the site.
 
         pages: [[title, site path, kind, context, [place ids]]]  every page; an article's or paper's context is the day
                it last changed (YYYY-MM-DD), newest first
-        menu:  [[label, site path, note]]                       the newest articles and papers, the front page last
+        menu:  [[label, site path, note]]                       the tabs of the news pages (news_page.TABS), the front
+               page last
     """
     site = lambda href: f'{frame.MOUNT}/{href}'
     kinds = {'news': 'Article', 'paper': 'Paper'}
@@ -201,7 +199,8 @@ def part(built):
     rest = [p for p in built['pages'] if p not in dated]
     pages = ([[p['title'], site(p['href']), kinds[p['kind']], p.get('lastmod') or p['date'], p.get('places', [])] for p in dated]
              + [[p['title'], site(p['href']), 'News', '', p.get('places', [])] for p in rest])
-    menu = [[p[0], p[1], f'{p[2]} · {p[3]}'] for p in pages[:NEWEST]] + [['All news', site('index.html'), '']]
+    front, *tabs = [[label, path, ''] for _, path, label in TABS]
+    menu = tabs + [front]
     return {'contract': 1, 'part': 'news', 'pages': pages, 'menu': menu}
 
 
