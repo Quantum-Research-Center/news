@@ -1463,7 +1463,55 @@ def birch_swinnerton_dyer():
     return svg(''.join(out))
 
 
+def jerusalem_five_machines():
+    """Five qubit technologies, two superconducting grids, an ion chain, an atom array and a diamond defect, each wired to one shared measuring scale. The panels are dashed because the machines are planned."""
+    out = [grid(0, 0, W, H, 40)]
+    scale_y = 330
+    for k in range(5):
+        x, y = 70 + 220 * k, 50
+        cx, cy = x + 90, y + 85
+        out.append(line(cx, y + 170, cx, scale_y - 12, 'fig-ref'))
+        out.append(rect(x, y, 180, 170, 'fig-box-open', 12))
+        if k < 2:  # superconducting grids
+            step, cols, rows = (26, 5, 4) if k == 0 else (36, 4, 3)
+            x0, y0 = cx - step * (cols - 1) / 2, cy - step * (rows - 1) / 2
+            for i in range(cols):
+                out.append(line(x0 + i * step, y0, x0 + i * step, y0 + (rows - 1) * step))
+            for j in range(rows):
+                out.append(line(x0, y0 + j * step, x0 + (cols - 1) * step, y0 + j * step))
+            for i in range(cols):
+                for j in range(rows):
+                    out.append(circle(x0 + i * step, y0 + j * step, 5.5, 'fig-fill-1'))
+        elif k == 2:  # ions in a trap
+            out.append(rect(x + 18, cy - 46, 144, 14, 'fig-wash-1', 5))
+            out.append(rect(x + 18, cy + 32, 144, 14, 'fig-wash-1', 5))
+            for i in range(7):
+                out.append(circle(cx - 60 + 20 * i, cy, 6, 'fig-fill-2'))
+        elif k == 3:  # neutral atoms in a large array
+            for i in range(9):
+                for j in range(8):
+                    out.append(circle(cx - 64 + 16 * i, cy - 56 + 16 * j, 3.4, 'fig-fill-muted'))
+        else:  # diamond lattice with one defect
+            for i in range(4):
+                for j in range(4):
+                    px, py = cx + 24 * (i - j), cy - 54 + 18 * (i + j)
+                    if i < 3:
+                        out.append(line(px, py, px + 24, py + 18))
+                    if j < 3:
+                        out.append(line(px, py, px - 24, py + 18))
+            out.append(circle(cx, cy, 22, 'fig-wash-2'))
+            out.append(circle(cx, cy, 8, 'fig-fill-2'))
+    out.append(line(90, scale_y, 1110, scale_y, 'fig-axis'))
+    for t in range(52):
+        x = 90 + 20 * t
+        out.append(line(x, scale_y, x, scale_y + (16 if t % 5 == 0 else 8), 'fig-measure'))
+    for k in range(5):
+        out.append(circle(160 + 220 * k, scale_y, 7, 'fig-fill-1'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'israel-second-national-quantum-center-jerusalem': jerusalem_five_machines,
     'openai-birch-swinnerton-dyer-full-formula': birch_swinnerton_dyer,
     'canada-quantum-champions-phase-two': champions_phase_two,
     'ibm-silicon-spin-error-correction': silicon_rails,

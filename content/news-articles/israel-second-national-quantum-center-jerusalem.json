@@ -1,0 +1,216 @@
+{
+  "slug": "israel-second-national-quantum-center-jerusalem",
+  "title": "Israel picks a consortium to build its second national quantum computing centre, in Jerusalem",
+  "summary": "The Israel Innovation Authority has chosen the QUARC-IL group to build a centre with five Israeli-made quantum computers based on four kinds of qubit. The budget is about NIS 250 million. Cloud and simulator services are planned for 2027, but the group's own schedule puts the first machines on site in mid-2028, and none of the five has been shown there at the promised size.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: five panels showing two superconducting grids, a chain of trapped ions, an array of neutral atoms and a diamond lattice with a defect, each joined by a line to one shared measuring scale; most panels are drawn in dashed outline because the machines are planned."
+  },
+  "key_points": [
+    "On 23 December 2026 the Israel Innovation Authority named QUARC-IL as the winner of its tender for a national quantum computing centre in Jerusalem, according to Israeli press and a report based on the Hebrew University's announcement.",
+    "Reports put the total at NIS 250 to 260 million, about US$75 million. About NIS 100 million comes from the Authority, and partners who invest will own shares.",
+    "The group plans five computers from Israeli companies: two superconducting, one with trapped ions, one with neutral atoms and one with diamond spins. One team will measure all of them with one method.",
+    "Its website commits to 128, 60 and 50 qubits by mid-2028, 64 by the end of 2028 and 1,000 in 2029. These are planned sizes, not demonstrated ones.",
+    "The first national centre, at Tel Aviv University, opened in June 2024 with foreign processors. Its operator, Quantum Machines, led the losing bid, but its control systems will be used in the new centre."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-29",
+  "status": "published",
+  "topic": "government",
+  "format": "News",
+  "timeline": [
+    {
+      "date": "2022-07",
+      "text": "The Innovation Authority chooses Quantum Machines to build Israel's first national quantum computing centre.",
+      "source_refs": [
+        6
+      ]
+    },
+    {
+      "date": "2024-06-24",
+      "text": "That centre opens at Tel Aviv University.",
+      "source_refs": [
+        5
+      ]
+    },
+    {
+      "date": "2026-07-20",
+      "text": "The Authority opens a NIS 100 million call for a second centre with at least three kinds of quantum processor.",
+      "source_refs": [
+        7
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "now": true,
+      "text": "QUARC-IL is announced as the winner, with a centre planned at two sites in Jerusalem.",
+      "source_refs": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "date": "2027",
+      "text": "Planned: cloud and simulator services begin, and building work finishes toward the end of the year.",
+      "source_refs": [
+        1,
+        3
+      ]
+    },
+    {
+      "date": "2028",
+      "text": "Planned: the first Israeli machines are installed in Jerusalem and opened to users.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "open": true,
+      "text": "The centre's own benchmark results, which would show how the five machines compare on the same tests."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What was announced",
+      "paragraphs": [
+        "The Israel Innovation Authority announced on 23 December 2026 that a consortium called QUARC-IL had won its tender to set up a national quantum computing centre in Jerusalem. Calcalist reports a total of NIS 250 million, about US$75 million: some NIS 100 million from the Authority, NIS 20 million from the Jerusalem Development Authority and the ministry responsible for Jerusalem, and the rest from companies and universities. Globes gives the total as NIS 260 million.",
+        "The founders are Hadassah Medical Center, the Hebrew University of Jerusalem, Israel Aerospace Industries, the insurer The Phoenix, Bar-Ilan University, the quantum computing company QuamCore, the security company Dream and the data-centre operator Mega DC. Each will hold shares in proportion to its investment. The centre is to run as a business that sells computing access to companies and universities, under Avi Cohen, a former Microsoft executive.",
+        "Most machines will stand on the Hebrew University's Givat Ram campus. QuamCore's will be at Hadassah, for medical research. Classiq, which Intel has agreed to buy, supplies the software layer, and Qedma supplies tools that reduce errors and a common way to measure the machines."
+      ],
+      "stats": [
+        {
+          "value": "NIS 250M",
+          "label": "reported total, about US$75M"
+        },
+        {
+          "value": "NIS 100M",
+          "label": "from the Innovation Authority"
+        },
+        {
+          "value": "5",
+          "label": "Israeli computers planned"
+        },
+        {
+          "value": "mid-2028",
+          "label": "first machines on site, as planned"
+        }
+      ],
+      "source_refs": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "heading": "What each machine is meant to be",
+      "paragraphs": [
+        "The consortium's website is unusually direct about what exists. As read on 29 December it still described QUARC-IL as a proposed centre, and for each system it separates what the supplier reports today from what is committed by a date and what is only a target. For example, it lists a 4-qubit processor at QuamCore today against 128 qubits by mid-2028, and says that Quantum Transistors has not yet demonstrated its full 64-qubit system.",
+        "A sixth supplier, Quantum Source, is to install a photonic link between machines by the end of 2028. The site calls it research infrastructure, not a computer, and says it has not yet operated outside the company's laboratory."
+      ],
+      "table": {
+        "columns": [
+          "Supplier",
+          "Qubits",
+          "Reported today",
+          "Commitment at the centre"
+        ],
+        "rows": [
+          [
+            "QuamCore",
+            "Superconducting",
+            "4-qubit processor",
+            "128 qubits by mid-2028"
+          ],
+          [
+            "Qarakal",
+            "Superconducting",
+            "Working system, size not reported",
+            "60 qubits by mid-2028"
+          ],
+          [
+            "Quantum Art",
+            "Trapped ions",
+            "Working machines; two-qubit gates above 99.5%",
+            "50 qubits by mid-2028, cloud access from 2027"
+          ],
+          [
+            "Quantum Transistors",
+            "Diamond spins",
+            "64-qubit system not yet demonstrated",
+            "64 qubits by end of 2028"
+          ],
+          [
+            "Q-Factor",
+            "Neutral atoms",
+            "Not yet reported",
+            "1,000 qubits in 2029, if it meets the centre's tests"
+          ]
+        ],
+        "caption": "Status and commitments listed on the QUARC-IL website on 29 December 2026. The \"reported today\" entries are the companies' own statements. Counts are physical qubits."
+      },
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "heading": "How it differs from the first centre",
+      "paragraphs": [
+        "Israel already has a national centre. Quantum Machines was chosen in 2022 to build it, and it opened at Tel Aviv University in June 2024. Its partners at the time of the award included the Dutch company QuantWare for superconducting processors and the British company ORCA Computing for a photonic system. The July 2026 call for the second centre required at least three kinds of processor in one place, because no design has proved better than the others.",
+        "The new plan uses Israeli hardware throughout, and says that suppliers will not own or operate the machines. One case needs care: QuamCore is both a partner and a supplier. The website declares this and says the company will have no veto over the choice of machines and no access to competitors' data."
+      ],
+      "source_refs": [
+        1,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "heading": "How to read the dates",
+      "paragraphs": [
+        "Two schedules are in circulation. Press reports say services will start early in 2027 and construction will finish toward the end of that year. The consortium's schedule has cloud access and simulators in 2027, the first machines on site in 2028 and upgrades in 2029. The two can both be true, since a finished building is not a working computer. For users it means that access in 2027 will be to simulators and to machines elsewhere.",
+        "The comparison may prove more valuable than any single machine. If the centre's staff run the same tests on five designs and publish the results in one format, as the website promises, researchers will have evidence that company announcements rarely provide. That depends on the machines arriving at the stated sizes. Nothing published so far shows useful work on any of them that an ordinary computer could not do."
+      ],
+      "source_refs": [
+        1,
+        3,
+        4
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "QUARC-IL: consortium website, with pages on the planned systems, governance and schedule, read 29 December 2026",
+      "url": "https://www.quarc-il.com/"
+    },
+    {
+      "title": "Globes: Hadassah to house Israel's quantum computing center, 23 December 2026",
+      "url": "https://en.globes.co.il/en/article-hadassah-to-build-israels-national-quantum-computing-center-1001568710"
+    },
+    {
+      "title": "Calcalist (CTech): Israel invests $75 million in national quantum computing center, 23 December 2026",
+      "url": "https://www.calcalistech.com/ctechnews/article/bjcufetwme"
+    },
+    {
+      "title": "Hayadan: A center with five Israeli-made quantum computers will be established in Jerusalem, based on the Hebrew University's announcement, December 2026",
+      "url": "https://hayadan.com/jerusalem-national-quantum-computing-center"
+    },
+    {
+      "title": "Quantum Machines: Quantum Machines opens the Israeli Quantum Computing Center, press release, 25 June 2024",
+      "url": "https://www.prnewswire.com/news-releases/quantum-machines-opens-the-israeli-quantum-computing-center-302181680.html"
+    },
+    {
+      "title": "Israel Hayom: Innovation Authority awards contract for Israel's first quantum computer center, 19 July 2022",
+      "url": "https://www.israelhayom.com/2022/07/19/innovation-authority-awards-contract-for-israels-first-quantum-computer-center/"
+    },
+    {
+      "title": "Tech Times: Israel's New Quantum Hub Forces Three Hardware Architectures to Compete, 21 July 2026",
+      "url": "https://www.techtimes.com/articles/321154/20260721/israels-new-quantum-hub-forces-three-hardware-architectures-compete.htm"
+    }
+  ],
+  "related_articles": [
+    "intel-to-acquire-classiq",
+    "uk-proqure-phase-one-testbeds"
+  ]
+}

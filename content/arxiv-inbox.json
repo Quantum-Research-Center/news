@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-27T16:09:58.546966+00:00",
+  "fetched_at": "2026-12-29T00:33:43.707616+00:00",
   "query": {
     "listing": "https://arxiv.org/list/quant-ph/new"
   },
@@ -72,21 +72,6 @@
       "status": "unreviewed"
     },
     {
-      "id": "2612.39828",
-      "version": "v1",
-      "title": "Entanglement on a plate, served by classical gravity",
-      "authors": "Isaac Layton; Emanuele Panella",
-      "announced": "2026-12-25",
-      "abstract": "It is commonly understood that models of classical gravity cannot generate entanglement if interactions are constructed solely out of spacetime local operators. Here, we present an explicit counterexample, showing that the Diósi-Penrose model can entangle two massive plates with interleaved position branches even in the absence of short-distance regularisation of the mass density operator. This configuration saturates an upper bound on the entanglement negativity rate of any classical gravity theory, generating entanglement at a rate $\\sqrt{2}-1$ times that of unitary quantum gravity. We show that entanglement originates from the non-local noise kernel in the theory, which can be interpreted as an entangling non-local measurement on quantum matter (e.g. using entangled probes), with entanglement \"revealed\" in the unconditional dynamics by feedback of the classical gravitational field. Remarkably, we find that conditioned on the gravitational field, the Diósi-Penrose model generates entanglement at the same rate as unitary quantum gravity. Our results demonstrate that the common understanding of classical gravity models as non-entangling is in tension with theories with fundamentally non-local kernels.",
-      "url": "https://arxiv.org/abs/2612.39828",
-      "categories": [
-        "quant-ph",
-        "gr-qc",
-        "hep-th"
-      ],
-      "status": "unreviewed"
-    },
-    {
       "id": "2612.39829",
       "version": "v1",
       "title": "Positive Quantum Geometry in Bosonic Bogoliubov Systems",
@@ -140,19 +125,6 @@
         "cond-mat.quant-gas",
         "physics.atom-ph",
         "physics.optics"
-      ],
-      "status": "unreviewed"
-    },
-    {
-      "id": "2612.39927",
-      "version": "v1",
-      "title": "A complete characterization of fermionic Gaussian unitaries in the Clifford hierarchy",
-      "authors": "Berta Casas; Paolo Braccia; Diego García-Martín",
-      "announced": "2026-12-25",
-      "abstract": "The Clifford hierarchy is fundamentally connected to fault-tolerant quantum computation. Yet, its full characterization remains elusive. Here, we study the fermionic Gaussian unitaries in the hierarchy and completely characterize them in terms of a normal form. Specifically, we prove that a fermionic Gaussian unitary $U$ belongs to the $k$-th level of the hierarchy if and only if it can be written as $U = C_L D\\, C_R$, where $C_L$ and $C_R$ are matchgate-Clifford and $D$ is a tensor product of single-qubit $R^z$ rotations with dyadic angles $m \\pi/2^{k-1}$, for $m\\in\\mathbb{Z}$. Hence, we show that every such gate is semi-Clifford. In addition, we provide a normal form for the particle-preserving subset of these unitaries. Lastly, we devise an efficient membership test that, given a sufficiently precise Majorana transfer matrix, either certifies non-membership in a hierarchy level or returns a compatible Gaussian unitary in that level.",
-      "url": "https://arxiv.org/abs/2612.39927",
-      "categories": [
-        "quant-ph"
       ],
       "status": "unreviewed"
     },
@@ -279,19 +251,6 @@
       "categories": [
         "quant-ph",
         "cs.ET"
-      ],
-      "status": "unreviewed"
-    },
-    {
-      "id": "2612.40049",
-      "version": "v1",
-      "title": "The Local Hamiltonian problem on a line of qubits is QMA-complete",
-      "authors": "Sevag Gharibian; Georgios Karaiskos; Dorian Rudolph",
-      "announced": "2026-12-25",
-      "abstract": "Estimating the ground energy of a local Hamiltonian is the canonical QMA-complete problem, as established by [Kitaev 2002]. Aharonov, Gottesman, Irani and Kempe [Commun. Math. Phys. 2009] showed that the problem remains QMA-complete for nearest-neighbor interactions on a one-dimensional chain of constant-dimensional particles. Hallgren, Nagaj and Narayanaswami [Quantum Inf. Comput. 2013] subsequently reduced the local dimension to eight. Whether the problem remains QMA-complete for qubits has been open for nearly two decades. In this work, we resolve this question affirmatively, even when restricted to XYZ interactions and local fields. Our proof is a polynomial-time reduction from eight-level chains that replaces each qudit by a constant number of qubits. The key idea is to \"reshape\" arbitrary Hamiltonian interactions into diagonal ones, formally achieved via an appropriate logical encoding. We then show how to realize such diagonal Hamiltonians using only nearest-neighbor interactions and local fields, while preserving the ground energy to inverse-polynomial precision. All 2-body interactions in our output Hamiltonian are fixed; the input Hamiltonian we reduce from is encoded only via the length of the qubit chain, and the weight of single site Z fields.",
-      "url": "https://arxiv.org/abs/2612.40049",
-      "categories": [
-        "quant-ph"
       ],
       "status": "unreviewed"
     },
@@ -820,19 +779,6 @@
       "status": "unreviewed"
     },
     {
-      "id": "2612.40968",
-      "version": "v1",
-      "title": "Approximate Sampling Hardness of Ising Spin Dynamics at Polynomially Short Times",
-      "authors": "Minhyeok Kang; Joonsuk Huh",
-      "announced": "2026-12-25",
-      "abstract": "We show the conditional approximate sampling hardness of Ising spin dynamics at polynomially short times in the average case over i.i.d. real Gaussian coupling strengths. For $2n$ spins starting from the all-up state, the suitably rescaled output probability of a state with $m$ down-spins in each group for the balanced bipartite case, or of a state with $2m$ down-spins for the general case, at time $t = O((mn)^{-1/2})$ estimates the squared permanent or the squared hafnian, respectively, within additive error of a constant fraction of its mean. Based on this, under a variant of the permanent-of-Gaussians conjecture with the matrix size drawn uniformly from a window, the permanent anticoncentration conjecture and their hafnian analogues, an efficient approximate classical sampler of Ising spin dynamics at a polynomially short time within an inverse-polynomial total variation distance would collapse the polynomial hierarchy to the third level. The hard instance is hidden among these states for $m$ in a window. We further show that the probability of obtaining a state in this window is bounded below by a constant independent of the system size for a large fraction of Gaussian coupling strengths, by computing the average and variance of the sum of the squared matrix functions over all submatrices of the same size.",
-      "url": "https://arxiv.org/abs/2612.40968",
-      "categories": [
-        "quant-ph"
-      ],
-      "status": "unreviewed"
-    },
-    {
       "id": "2612.41007",
       "version": "v1",
       "title": "Reducing the Cost of Formally Verified Quantum Phase Estimation for FeMoco",
@@ -1003,19 +949,6 @@
       "status": "unreviewed"
     },
     {
-      "id": "2612.41279",
-      "version": "v1",
-      "title": "Quantum theory from correlations",
-      "authors": "Alexander Streltsov",
-      "announced": "2026-12-25",
-      "abstract": "Quantum mechanics describes nature through an abstract mathematical formalism, yet experiments record only the statistics of their outcomes. Do these statistics force the formalism, or could a different theory reproduce them? Here we show that the correlations of a single experiment can certify that a theory contains quantum mechanics. We work in a finite-dimensional framework in which a theory allows any deterministic operation it can approximate to arbitrary accuracy. We also assume information causality, under which the information a receiver can gain about independent random bits, summed over all possible requests, cannot exceed the number of bits sent. If such a theory reproduces the quantum predictions for one network experiment exactly, with seven laboratories and eight independent sources, then it contains systems that behave like quantum bits: alone and in any number, their states, measurements and transformations are precisely those of quantum mechanics. The certification is device-independent: these systems are built from the tested devices, about whose inner workings nothing is assumed. The theory then reproduces every correlation that quantum mechanics predicts for finite-dimensional systems.",
-      "url": "https://arxiv.org/abs/2612.41279",
-      "categories": [
-        "quant-ph"
-      ],
-      "status": "unreviewed"
-    },
-    {
       "id": "2612.41296",
       "version": "v1",
       "title": "There is silence in the primes",
@@ -1068,20 +1001,6 @@
         "cs.IT",
         "hep-th",
         "math-ph"
-      ],
-      "status": "unreviewed"
-    },
-    {
-      "id": "2612.41419",
-      "version": "v1",
-      "title": "Classical Obfuscation of Quantum Channels",
-      "authors": "Atul Mantri",
-      "announced": "2026-12-25",
-      "abstract": "We construct a reusable, non-interactive classical obfuscator for all polynomial-size quantum circuits in the classical oracle model, assuming post-quantum one-way functions. An obfuscated program consists of a public string and hidden classical functions queried in superposition. Evaluation applies the circuit's channel with exponentially small error, even on entangled inputs, and needs no quantum memory between uses. Prior obfuscators for general quantum circuits output a quantum state holding authenticated magic states. Our evaluator instead prepares a circuit-independent state by querying the classical functions and teleports every gate, including non-Clifford gates, through Bell pairs, with the measurements performed by further queries. We prove simulation-based security relative to an ideal functionality that answers forward, inverse, and complex-conjugate queries to a random Stinespring dilation of the channel. This implies indistinguishability obfuscation (iO) for circuits with negligibly close channels. Such queries are inherent to classical programs, whose evaluation can be repeated, inverted, and complex-conjugated. Indeed, we prove unconditionally that the programs of any correct classical obfuscator, with or without classical oracles, can be used to implement this functionality efficiently. Under our assumption, our obfuscator thus satisfies an oracle-model analogue of best-possible obfuscation among classical programs. In the classical oracle model, a reusable quantum state of superlogarithmic size is necessary and sufficient to achieve security without conjugate queries, assuming post-quantum one-way functions. In the plain model, even with conjugate queries, no correct classical obfuscator achieves simulation-based security for an explicit family of one-qubit phase gates. For this family, correct plain-model iO implies post-quantum one-way functions.",
-      "url": "https://arxiv.org/abs/2612.41419",
-      "categories": [
-        "quant-ph",
-        "cs.CR"
       ],
       "status": "unreviewed"
     },

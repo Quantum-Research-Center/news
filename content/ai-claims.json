@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-27",
+  "reviewed_on": "2026-12-29",
   "claims": [
     {
       "id": "openai-bsd-full-formula",
@@ -136,6 +136,46 @@
         }
       ],
       "paper": "2612.40049"
+    },
+    {
+      "id": "triangle-finding-graph-collision",
+      "date": "2026-12-21",
+      "field": "Quantum computing (query complexity)",
+      "problem": "Quantum triangle finding below \\(n^{5/4}\\) queries",
+      "known_since": "Le Gall gave the \\(\\widetilde O(n^{5/4})\\) algorithm in 2014. Its exponent had not been improved.",
+      "claimant": "Arjan Cornelissen, Amin Shiraz Gilani, François Le Gall, Subhasree Patro and Xingyu Zhou",
+      "ai": "GPT Astra 6 investigated whether improved graph collision algorithms could help, which the authors say led them to the reduction; GPT Astra 6.2 and 6.3 helped simplify and revise the paper",
+      "claim": "A quantum algorithm that finds a triangle in an \\(n\\)-vertex graph with \\(\\widetilde O(n^{5/4-1/7328})\\) queries, from a general reduction to graph collision",
+      "verification": "unverified",
+      "summary": "The reduction turns any graph collision algorithm with exponent below \\(2/3\\) into a triangle algorithm with exponent below \\(5/4\\). The authors report that Frédéric Magniez independently obtained an improvement at the same time. We checked the arithmetic of the exponent, not the full proof. No formal or peer-reviewed verification is reported.",
+      "sources": [
+        {
+          "label": "arXiv:2612.35061, AI statement",
+          "url": "https://arxiv.org/abs/2612.35061"
+        }
+      ],
+      "paper": "2612.35061",
+      "reviewed_on": "2026-12-29"
+    },
+    {
+      "id": "minimum-output-entropy-qubit-input",
+      "date": "2026-12-21",
+      "field": "Quantum information (entropy inequalities)",
+      "problem": "Additivity of the minimum output entropy for channels with a qubit input",
+      "known_since": "Shor linked the additivity questions in 2004, and Hastings showed in 2009 that additivity fails in high dimension. Channels with a qubit input and arbitrary output remained open.",
+      "claimant": "Guocheng Zhen and Xin Wang (Hong Kong University of Science and Technology, Guangzhou)",
+      "ai": "The authors state that OpenAI’s GPT-6.3 Astra “generated all mathematical derivations in this paper”",
+      "claim": "The minimum output von Neumann entropy of every channel with a qubit input is additive with that of any other channel",
+      "verification": "unverified",
+      "summary": "The proof goes through strong superadditivity of the entanglement of formation when one marginal has rank at most two. It implies that the classical capacity of these channels equals the single-use Holevo capacity. We tested a weaker form of the key inequality on random samples and found no violation, which does not check the proof. No formal or peer-reviewed verification is reported.",
+      "sources": [
+        {
+          "label": "arXiv:2612.35180, AI disclosure",
+          "url": "https://arxiv.org/abs/2612.35180"
+        }
+      ],
+      "paper": "2612.35180",
+      "reviewed_on": "2026-12-29"
     },
     {
       "id": "openai-astra-lattice-standard-model",
@@ -2462,7 +2502,7 @@
       "ai": "An unnamed internal OpenAI model",
       "claim": "Proof claimed in the measured-output model",
       "verification": "confirmed",
-      "summary": "The manuscripts (24 September) prove that constant-depth circuits with arbitrary one-qubit gates, unbounded-arity Toffoli gates and polynomially many qubits cannot compute parity with any fixed advantage over guessing, when one output qubit is measured. The bounded-error statement is formalized in Lean. On 8 December two independent groups of complexity theorists posted rewrites of the proof on arXiv: Grier, Morris and Vasconcelos give a self-contained derivation of the full result, and Gretta and Joshi rewrite the AI-generated localization proof, check it, read off an explicit depth bound of order \\(\\log\\log\\log n\\) and extend it to arbitrarily large quantum advice.",
+      "summary": "The manuscripts (24 September) prove that constant-depth circuits with arbitrary one-qubit gates, unbounded-arity Toffoli gates and polynomially many qubits cannot compute parity with any fixed advantage over guessing, when one output qubit is measured. The bounded-error statement is formalized in Lean. On 8 December two independent groups of complexity theorists posted rewrites of the proof on arXiv: Grier, Morris and Vasconcelos give a self-contained derivation of the full result, and Gretta and Joshi rewrite the AI-generated localization proof, check it, read off an explicit depth bound of order \\(\\log\\log\\log n\\) and extend it to arbitrarily large quantum advice. On 21 December Jeronimo posted a preprint that builds on the localization theorem and raises the lower bound to exponentially many gates at every fixed depth.",
       "sources": [
         {
           "label": "OpenAI manuscript",
@@ -2483,6 +2523,10 @@
         {
           "label": "Gretta and Joshi, The source of the power and limitations of QAC0 (arXiv 2612.13584)",
           "url": "https://arxiv.org/abs/2612.13584"
+        },
+        {
+          "label": "Jeronimo, An Exponential Lower Bound for Parity in QAC0 (arXiv 2612.35356)",
+          "url": "https://arxiv.org/abs/2612.35356"
         }
       ],
       "paper": "2612.13584"
