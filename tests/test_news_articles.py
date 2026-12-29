@@ -88,7 +88,7 @@ class NewsPublishingTests(unittest.TestCase):
             if article['timeline'] is None: del article['timeline']
             news_articles.validate(articles, self.config, self.papers)
         attempt()
-        attempt(timeline=None)  # published before timelines were required
+        attempt(timeline=None, published='2026-12-27')  # published before timelines were required
         good = base['timeline']
         story = next(e for e in good if e.get('now'))
         for bad in (good[:2], good[::-1], [e for e in good if e is not story], good + [story],
