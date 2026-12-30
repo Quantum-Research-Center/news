@@ -31,6 +31,7 @@
   "articles/quantinuum-real-time-gpu-decoding-helios/index.html": ["decoding"],
   "articles/quantum-safe-security/index.html": ["post-quantum-cryptography"],
   "articles/quartic-query-separation/index.html": ["quantum-query-complexity"],
+  "articles/rigetti-108-qubit-cdac-bengaluru/index.html": ["superconducting-qubits"],
   "articles/riverlane-140-million-series-d/index.html": ["decoding"],
   "articles/silicon-nuclear-spin-phase-locking/index.html": ["semiconductor-spin-qubits", "quantum-dots"],
   "articles/unitary-synthesis-boolean-oracle/index.html": ["circuit-synthesis"],
@@ -421,5 +422,11 @@
   "papers/2612.41286/index.html": ["bell-inequalities", "povms"],
   "papers/2612.41299/index.html": ["quantum-query-complexity"],
   "papers/2612.41308/index.html": ["entanglement-measures"],
-  "papers/2612.41314/index.html": ["entanglement-measures"]
+  "papers/2612.41314/index.html": ["entanglement-measures"],
+  "papers/2612.41465/index.html": ["nonlocal-games", "kochenspecker-theorem"],
+  "papers/2612.42279/index.html": ["entanglement-witnesses", "entanglement-measures"],
+  "papers/2612.42933/index.html": ["quantum-channel-capacity", "renyi-entropies"],
+  "papers/2612.43555/index.html": ["quantum-query-complexity"],
+  "papers/2612.45218/index.html": ["reconstructions-of-quantum-theory", "quantum-steering"],
+  "papers/2612.45339/index.html": ["quantum-complexity-theory"]
 }

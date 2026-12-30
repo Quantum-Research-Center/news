@@ -1,0 +1,219 @@
+{
+  "slug": "rigetti-108-qubit-cdac-bengaluru",
+  "title": "Rigetti says India has accepted its 108-qubit quantum computer in Bengaluru",
+  "summary": "Rigetti Computing says that C-DAC, India's government computing research organisation, has accepted a 108-qubit superconducting machine at its Bengaluru data centre. By qubit count it appears to be the largest installed in India. No error rate for the delivered machine has been published, and an IBM system with 120 qubits is due to open in Amaravati in February.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: twelve small square chips, each with nine qubits, joined into one large processor and connected by a cable to a row of supercomputer cabinets."
+  },
+  "key_points": [
+    "On 29 December 2026 Rigetti announced that its 108-qubit Cepheus-class system had been installed and accepted at C-DAC in Bengaluru, inside the organisation's supercomputing data centre.",
+    "The machine was ordered in January 2026 for $8.4 million. Rigetti expects to record the revenue in the fourth quarter and keeps its forecast of about $20 million for the year.",
+    "The release gives gate speeds of 50 to 70 nanoseconds, but no error rates for this machine and no acceptance criteria. It quotes no one from C-DAC.",
+    "Rigetti calls it the largest operational quantum computer in India. That lead may be short: a 120-qubit IBM machine is scheduled to open in Amaravati on 3 February 2027."
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-30",
+  "status": "published",
+  "topic": "companies",
+  "format": "News",
+  "timeline": [
+    {
+      "date": "2023-04",
+      "text": "India approves its National Quantum Mission, which aims for machines of 50 to 1,000 physical qubits over eight years.",
+      "source_refs": [
+        3
+      ],
+      "article": "indias-quantum-mission"
+    },
+    {
+      "date": "2025-05-02",
+      "text": "IBM, Tata Consultancy Services and Andhra Pradesh announce plans for a 156-qubit IBM system in Amaravati.",
+      "source_refs": [
+        5
+      ]
+    },
+    {
+      "date": "2026-01-20",
+      "text": "Rigetti announces the $8.4 million order from C-DAC, for delivery in the second half of the year.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "date": "2026-04-07",
+      "text": "Rigetti makes its own 108-qubit system generally available and reports 99.1% median two-qubit fidelity.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "now": true,
+      "text": "Rigetti announces that C-DAC has accepted the machine in Bengaluru.",
+      "source_refs": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "date": "2027-02-03",
+      "text": "Planned: the Amaravati Quantum Valley opens with a 120-qubit IBM quantum computer.",
+      "source_refs": [
+        6
+      ]
+    },
+    {
+      "open": true,
+      "text": "Measured error rates for the Bengaluru machine, and the terms on which researchers can use it."
+    }
+  ],
+  "sections": [
+    {
+      "heading": "What was announced",
+      "paragraphs": [
+        "Rigetti Computing said on 29 December 2026 that the Centre for Development of Advanced Computing, or C-DAC, had accepted a 108-qubit quantum computer at its supercomputing data centre in Bengaluru. C-DAC is a research organisation of India's Ministry of Electronics and Information Technology. Acceptance means that the customer agrees the machine has been delivered as ordered, and it allows Rigetti to record the sale.",
+        "The order was announced on 20 January 2026, at $8.4 million, with delivery planned for the second half of the year. It followed a memorandum of understanding from September 2025 on systems that combine classical and quantum computers. Rigetti expects to recognise the revenue in the fourth quarter of 2026, and lists delayed or reduced payment among the risks."
+      ],
+      "stats": [
+        {
+          "value": "108",
+          "label": "superconducting qubits"
+        },
+        {
+          "value": "12",
+          "label": "chips of nine qubits each"
+        },
+        {
+          "value": "$8.4M",
+          "label": "order announced in January 2026"
+        },
+        {
+          "value": "50–70 ns",
+          "label": "gate time given by Rigetti"
+        }
+      ],
+      "source_refs": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "heading": "What kind of machine it is",
+      "paragraphs": [
+        "The system belongs to Rigetti's Cepheus family. Its qubits are superconducting circuits, spread over twelve chips of nine qubits that are tiled into one processor. Small chips are easier to make without defects than one large chip, but the links between them must work nearly as well as the links inside them.",
+        "The machine stands in the data centre so that C-DAC can connect it to its supercomputers. Researchers there can study how to divide a task between the two and how to operate quantum hardware on site, which is harder to learn through a cloud service."
+      ],
+      "source_refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "heading": "What is missing",
+      "paragraphs": [
+        "The number of qubits does not show how long a calculation the machine can run. That depends mainly on the error in each two-qubit gate. Rigetti's release gives none for the Bengaluru machine. For its own 108-qubit system the company reported a median two-qubit fidelity of 99.1% in April and 99.5% in November, according to TechTimes. At 99.5%, about one gate in 200 fails, so a circuit with a few hundred such gates usually contains an error.",
+        "The release also says that Rigetti's gates are about 10,000 times faster than those of trapped-ion machines and 100 times faster than those of neutral-atom machines. In January it gave a factor of about 1,000 for both, and neither release explains the comparison. Slower machines can still run longer calculations if their gates fail less often.",
+        "C-DAC has not published a statement of its own that we could find. TechTimes reported the same on 29 December, and noted that the acceptance criteria are not public."
+      ],
+      "source_refs": [
+        1,
+        3
+      ]
+    },
+    {
+      "heading": "How it compares within India",
+      "paragraphs": [
+        "Rigetti calls the machine the largest operational quantum computer in India. The claim is consistent with what has been reported. The Bengaluru company QpiAI launched a 25-qubit system in April 2025 and presented a 64-qubit processor that November, but TechTimes could not confirm that the larger one has been delivered to a customer.",
+        "IBM's machine in Amaravati would have more qubits. In May 2025 the partners described a 156-qubit system. In December 2026 state officials said that a 120-qubit one would open on 3 February 2027, and that its parts had arrived. Until both machines have published measurements, their sizes say little about which is the more capable."
+      ],
+      "table": {
+        "columns": [
+          "System",
+          "Place",
+          "Qubits",
+          "Status on 30 December 2026"
+        ],
+        "rows": [
+          [
+            "Rigetti Cepheus",
+            "C-DAC, Bengaluru",
+            "108",
+            "Installed and accepted, according to Rigetti"
+          ],
+          [
+            "IBM",
+            "Amaravati, Andhra Pradesh",
+            "120",
+            "Being assembled; opening planned for 3 February 2027"
+          ],
+          [
+            "QpiAI Indus",
+            "Bengaluru company",
+            "25",
+            "Launched in April 2025"
+          ],
+          [
+            "QpiAI Kaveri",
+            "Bengaluru company",
+            "64",
+            "Processor presented in November 2025; delivery not confirmed"
+          ]
+        ],
+        "caption": "Superconducting quantum computers reported in India. Counts are physical qubits, as stated by the companies or officials."
+      },
+      "source_refs": [
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "heading": "What it means for the national programme",
+      "paragraphs": [
+        "India's National Quantum Mission aims for machines of 50 to 1,000 physical qubits within eight years of its approval in 2023. The Bengaluru system falls within that range, but it was bought from an American company, and the mission's purpose is to build the capability at home. Its value for the programme will come from what Indian groups learn by using it.",
+        "Two things would make that easier to judge: measured error rates for this machine, and an access policy that says who may run programs on it. Nothing published so far reports a calculation on it."
+      ],
+      "source_refs": [
+        1,
+        3,
+        4
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rigetti Computing: Rigetti Deploys India's Largest Operational Quantum Computer, press release, 29 December 2026, as carried by Investing News Network",
+      "url": "https://investingnews.com/rigetti-deploys-india-s-largest-operational-quantum-computer-108-qubit-system-accepted-by-c-dac/"
+    },
+    {
+      "title": "Rigetti Computing: order for a 108-qubit quantum computer from C-DAC, press release, 20 January 2026, as carried by The Quantum Insider",
+      "url": "https://thequantuminsider.com/2026/01/20/rigetti-announces-order-for-108-qubit-quantum-computer-from-indias-centre-for-development-of-advanced-computing/"
+    },
+    {
+      "title": "Tech Times: India's 108-Qubit Quantum Computer Accepted, Rigetti Says; Unit's Fidelity Goes Unreported, 29 December 2026",
+      "url": "https://www.techtimes.com/articles/333132/20261229/indias-108-qubit-quantum-computer-accepted-rigetti-says-units-fidelity-goes-unreported.htm"
+    },
+    {
+      "title": "YourStory: Rigetti's largest operational quantum computer goes live at C-DAC's Bengaluru facility, 29 December 2026",
+      "url": "https://yourstory.com/2026/12/rigettis-quantum-computing-platform-goes-live-atc-dacs-bengaluru-facility"
+    },
+    {
+      "title": "IBM, Tata Consultancy Services and Government of Andhra Pradesh: plans to deploy India's largest quantum computer, press release, 2 May 2025",
+      "url": "https://newsroom.ibm.com/2025-05-02-ibm,-tata-consultancy-services-and-government-of-andhra-pradesh-unveil-plans-to-deploy-indias-largest-quantum-computer-in-the-countrys-first-quantum-valley-tech-park"
+    },
+    {
+      "title": "Deccan Chronicle: Amaravati Quantum Valley Launch With 120-qubit IBM Computer On Feb 3, 8 December 2026",
+      "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/ap-govt-to-launch-amaravati-quantum-valley-with-120-qubit-ibm-computer-on-feb-3-2011986"
+    }
+  ],
+  "related_articles": [
+    "indias-quantum-mission",
+    "beyond-the-qubit-count"
+  ],
+  "related_papers": []
+}

@@ -1,6 +1,112 @@
 {
-  "reviewed_on": "2026-12-29",
+  "reviewed_on": "2026-12-30",
   "claims": [
+    {
+      "id": "parity-learning-quantum-memory",
+      "date": "2026-12-28",
+      "field": "Quantum complexity",
+      "problem": "Whether a learner with a linear or larger quantum memory can learn parities from few samples",
+      "known_since": "Raz proved the quadratic memory bound for classical learners in 2016. Liu, Raz and Zhan extended it to learners that also hold up to \\(n/1000\\) qubits, and larger quantum memories remained open.",
+      "claimant": "Yassine Hamoudi, Frédéric Magniez, Thomas Vidick and Pei Wu",
+      "ai": "The authors, who had worked on the problem since 2020, write that “GPT 6.3 found a first proof”. They then simplified the argument with AI help and audited it. Claude wrote the Lean 4 formalization.",
+      "claim": "Proof claimed: any learner with at most \\(\\kappa n^2\\) qubits of memory, for a fixed \\(\\kappa<1/8\\), needs exponentially many samples",
+      "verification": "formal",
+      "summary": "A learner with little memory cannot store enough equations to solve for a secret string, and the paper shows that quantum memory does not change this beyond constant factors. The Lean proof is the authors’ own. We have not rebuilt it, and we found no independent check.",
+      "sources": [
+        {
+          "label": "arXiv:2612.45339, AI disclosure",
+          "url": "https://arxiv.org/abs/2612.45339"
+        },
+        {
+          "label": "Lean 4 formalization",
+          "url": "https://github.com/archeart/parity-learning-lean"
+        }
+      ],
+      "paper": "2612.45339",
+      "reviewed_on": "2026-12-30"
+    },
+    {
+      "id": "maximum-matching-quantum-queries",
+      "date": "2026-12-27",
+      "field": "Computer science (quantum query complexity)",
+      "problem": "The number of quantum queries needed to find a maximum matching in a general graph",
+      "known_since": "The lower bound is of order \\(n^{3/2}\\). Kimmel and Witter gave an algorithm with \\(O(n^{7/4})\\) queries, and Blikstad and co-authors nearly reached the lower bound for bipartite graphs, asking whether the same holds in general.",
+      "claimant": "Tianhang Lu, Runtian Ren, Shengcai Liu and Ke Tang",
+      "ai": "The authors say that they used OpenAI Codex “to help design the algorithm, develop and check proofs, review the literature, and draft and revise the manuscript”.",
+      "claim": "Algorithm claimed: \\(O(n^{3/2}\\log^{13}n)\\) adjacency-matrix queries for every graph, optimal up to logarithmic factors",
+      "verification": "unverified",
+      "summary": "The algorithm reads entries that are likely to be edges at a different price from the others, and certifies its answer with approximate dual prices. It bounds queries and not running time. No independent or formal check is reported.",
+      "sources": [
+        {
+          "label": "arXiv:2612.43555, use of generative tools",
+          "url": "https://arxiv.org/abs/2612.43555"
+        }
+      ],
+      "paper": "2612.43555",
+      "reviewed_on": "2026-12-30"
+    },
+    {
+      "id": "unary-languages-quantum-finite-automata",
+      "date": "2026-12-26",
+      "field": "Computer science (automata theory)",
+      "problem": "Whether quantum finite automata can recognize unary languages that are not context-free",
+      "known_since": "The paper describes the question as open since 2013. Earlier advantages on one-letter alphabets concerned the number of states or problems with a promise on the input.",
+      "claimant": "A. C. Cem Say",
+      "ai": "The author formulated the questions and directed the work. ChatGPT’s contributions included “suggesting algorithmic ideas and proof strategies” and assisting with the automata and the classical lower bound.",
+      "claim": "Proof claimed: a two-way finite automaton with a small quantum memory recognizes the strings whose length is a Fibonacci number, with bounded error and in quadratic time",
+      "verification": "unverified",
+      "summary": "The paper also claims that no classical probabilistic machine with less than logarithmic memory can do this, however long it runs. That would separate quantum from classical computation at every such memory size. No independent or formal check is reported.",
+      "sources": [
+        {
+          "label": "arXiv:2612.42871, author contributions",
+          "url": "https://arxiv.org/abs/2612.42871"
+        }
+      ],
+      "reviewed_on": "2026-12-30"
+    },
+    {
+      "id": "sic-dimension-four-uniqueness",
+      "date": "2026-12-26",
+      "field": "Quantum information",
+      "problem": "Whether the symmetric informationally complete measurement (SIC) in dimension four is unique",
+      "known_since": "SICs are sets of equiangular lines that form an optimal kind of quantum measurement. Known examples in dimension four come from a group acting on one vector, and it was not proved that every example does.",
+      "claimant": "Xuan Li",
+      "ai": "The author used OpenAI Codex “to explore proof strategies, develop the graph reduction and separation arguments, generate certificates, write and debug the Lean proofs and verification programs” and to draft the text.",
+      "claim": "Proof claimed: any sixteen equiangular lines in \\(\\mathbb C^4\\) are equivalent to the known Weyl–Heisenberg example",
+      "verification": "formal",
+      "summary": "The proof compares averages over triples of lines with those of the known example and uses a finite certificate to show that they agree. The author reports that the classification and the finite checks are formalized in Lean 4. We have not rebuilt that proof, and we found no independent check.",
+      "sources": [
+        {
+          "label": "arXiv:2612.42474, Acknowledgments",
+          "url": "https://arxiv.org/abs/2612.42474"
+        }
+      ],
+      "reviewed_on": "2026-12-30"
+    },
+    {
+      "id": "absolutely-ppt-schmidt-number-two",
+      "date": "2026-12-25",
+      "field": "Quantum information",
+      "problem": "How entangled an absolutely PPT state can be",
+      "known_since": "Whether every absolutely PPT state is separable is a standing open question, settled only when one system is a qubit. Before this paper, the general bound on the Schmidt number grew with the dimension.",
+      "claimant": "Nathan Regular, Andrew Dutka and Nathaniel Johnston",
+      "ai": "The authors report “substantial help from AI tools”: GPT Astra 6.3, Claude Sonnet 5.5 and Claude Fable 5.2 were each used in developing the main theorem and in writing the Lean proof. The authors verified and simplified all proofs.",
+      "claim": "Partial result claimed: every absolutely PPT state has Schmidt number at most two, in all dimensions",
+      "verification": "formal",
+      "summary": "These states stay positive under partial transposition after any global rotation. The theorem limits their entanglement to two levels but does not prove that they are separable, so the original question remains open. The Lean proof is the authors’ own, and we have not rebuilt it.",
+      "sources": [
+        {
+          "label": "arXiv:2612.42279, Acknowledgements and Appendix B",
+          "url": "https://arxiv.org/abs/2612.42279"
+        },
+        {
+          "label": "Lean 4 formalization",
+          "url": "https://github.com/Decept3r/APPT-implies-small-Schmidt-number"
+        }
+      ],
+      "paper": "2612.42279",
+      "reviewed_on": "2026-12-30"
+    },
     {
       "id": "openai-bsd-full-formula",
       "date": "2026-12-25",

@@ -1510,7 +1510,45 @@ def jerusalem_five_machines():
     return svg(''.join(out))
 
 
+def tiled_chiplets():
+    """Twelve nine-qubit chips tiled into one processor, wired to a row of supercomputer cabinets."""
+    out = [grid(0, 0, W, H, 40)]
+    size, gap, x0, y0 = 88, 18, 90, 50
+    for i in range(4):
+        for j in range(3):
+            x, y = x0 + i * (size + gap), y0 + j * (size + gap)
+            for d in (22, 44, 66):  # links to the next chip
+                if i < 3:
+                    out.append(line(x + 66, y + d, x + size + gap + 22, y + d, 'fig-line-2'))
+                if j < 2:
+                    out.append(line(x + d, y + 66, x + d, y + size + gap + 22, 'fig-line-2'))
+    for i in range(4):
+        for j in range(3):
+            x, y = x0 + i * (size + gap), y0 + j * (size + gap)
+            out.append(rect(x, y, size, size, 'fig-wash-1', 8))
+            for d in (22, 44, 66):
+                out.append(line(x + 22, y + d, x + 66, y + d))
+                out.append(line(x + d, y + 22, x + d, y + 66))
+            for a in (22, 44, 66):
+                for c in (22, 44, 66):
+                    out.append(circle(x + a, y + c, 6, 'fig-fill-1'))
+    right = x0 + 4 * size + 3 * gap
+    for k in range(3):  # cables to the cabinets
+        y = 164 + 36 * k
+        out.append(path([(right + 8, y), (right + 70, y), (right + 110, 200), (690, 200)], 'fig-line-1'))
+    for r in range(5):
+        x = 690 + 88 * r
+        out.append(rect(x, 70, 74, 260, 'fig-box', 6))
+        for s in range(9):
+            y = 86 + 26 * s
+            out.append(rect(x + 10, y, 54, 14, 'fig-wash-2', 3))
+            out.append(circle(x + 56, y + 7, 2.6, 'fig-fill-2' if (r + 2 * s) % 3 else 'fig-fill-muted'))
+    out.append(line(676, 340, 1130, 340, 'fig-axis'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'rigetti-108-qubit-cdac-bengaluru': tiled_chiplets,
     'israel-second-national-quantum-center-jerusalem': jerusalem_five_machines,
     'openai-birch-swinnerton-dyer-full-formula': birch_swinnerton_dyer,
     'canada-quantum-champions-phase-two': champions_phase_two,
