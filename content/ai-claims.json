@@ -1,6 +1,32 @@
 {
-  "reviewed_on": "2026-12-30",
+  "reviewed_on": "2026-12-31",
   "claims": [
+    {
+      "id": "langlands-gln-anonymous-lean",
+      "date": "2026-12-29",
+      "field": "Mathematics (number theory)",
+      "problem": "Langlands reciprocity for \\(\\mathrm{GL}_n\\) over number fields",
+      "known_since": "Robert Langlands set out the program in a letter of 1967. Reciprocity, which matches representations of Galois groups with automorphic forms, was known only in special cases.",
+      "claimant": "Anonymous (GitHub account constantterm)",
+      "ai": "Not stated in the repository. Scientific American reports that the author used AI; no system is named.",
+      "claim": "Lean proofs claimed of Langlands reciprocity for \\(\\mathrm{GL}_n\\) over number fields, the Ramanujan and Selberg conjectures and the grand Riemann hypothesis, among 29 main theorems",
+      "verification": "formal",
+      "summary": "The repository holds about 18 million lines of Lean and no paper. Andrew Sutherland reported on 30 December that six of his eight checks passed and that two gave no verdict because the proof was too large for the program. He notes that the checks do not show whether the formal statements, which rest on 37,779 lines of the author’s own definitions, say what their names suggest. We found no published review of those definitions.",
+      "sources": [
+        {
+          "label": "Repository and README (constantterm/gln)",
+          "url": "https://github.com/constantterm/gln"
+        },
+        {
+          "label": "Andrew Sutherland, MIT: independent checks",
+          "url": "https://math.mit.edu/~drew/gln/"
+        },
+        {
+          "label": "Scientific American report (29 Dec)",
+          "url": "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/"
+        }
+      ]
+    },
     {
       "id": "parity-learning-quantum-memory",
       "date": "2026-12-28",
@@ -117,7 +143,7 @@
       "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
       "claim": "OpenAI claims that \\(L(A/K,s)\\) vanishes at \\(s=1\\) to order exactly the rank of \\(A(K)\\), and that its leading coefficient equals the predicted product of period, regulator, Tate–Shafarevich order and local factors.",
       "verification": "formal",
-      "summary": "The papers cover every elliptic curve over the rationals and every abelian variety over a number field. The Lean proofs are OpenAI’s own. We found no independent check of them by 27 December, and no expert review. Continuation to the whole plane and the functional equation remain open for general abelian varieties.",
+      "summary": "The papers cover every elliptic curve over the rationals and every abelian variety over a number field. Andrew Sutherland reported on 29 December that OpenAI’s Lean proofs passed all of his independent checks, with two patches from the authors applied. He notes that the checks do not show whether the formal statements match the papers. We found no expert review. Continuation to the whole plane and the functional equation remain open for general abelian varieties.",
       "sources": [
         {
           "label": "OpenAI manuscript and scope, 25 December",
@@ -130,6 +156,10 @@
         {
           "label": "OpenAI’s guide to the formal statements",
           "url": "https://github.com/openai/math/blob/main/lean/docs/387.md"
+        },
+        {
+          "label": "Andrew Sutherland, MIT: independent checks of the 25 December Lean proofs",
+          "url": "https://math.mit.edu/~drew/full-bsd/"
         }
       ],
       "register": [
@@ -147,7 +177,7 @@
       "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
       "claim": "For each irreducible representation \\(\\tau\\) of a finite Galois group, OpenAI claims that the twisted \\(L\\)-function vanishes at \\(s=1\\) to order the multiplicity of \\(\\tau\\) in the group of points.",
       "verification": "formal",
-      "summary": "OpenAI’s Lean statement covers the order of vanishing and not the twisted leading coefficient. The paper gives the size of that coefficient but no general formula for its phase, and leaves the integral equivariant Tamagawa number conjecture open. We found no independent check by 27 December.",
+      "summary": "OpenAI’s Lean statement covers the order of vanishing and not the twisted leading coefficient. The paper gives the size of that coefficient but no general formula for its phase, and leaves the integral equivariant Tamagawa number conjecture open. Andrew Sutherland reported on 29 December that the Lean statement passed all eight of his independent checks.",
       "sources": [
         {
           "label": "OpenAI manuscript and scope, 25 December",
@@ -156,6 +186,10 @@
         {
           "label": "OpenAI’s guide to the formal statements",
           "url": "https://github.com/openai/math/blob/main/lean/docs/387.md"
+        },
+        {
+          "label": "Andrew Sutherland, MIT: independent checks of the 25 December Lean proofs",
+          "url": "https://math.mit.edu/~drew/full-bsd/"
         }
       ],
       "article": "openai-birch-swinnerton-dyer-full-formula"
@@ -170,7 +204,7 @@
       "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
       "claim": "OpenAI claims that the normalized Frobenius classes of every abelian variety over a number field are equidistributed in its Sato–Tate group.",
       "verification": "formal",
-      "summary": "The law describes how solution counts modulo primes fluctuate around their average. OpenAI derives it from the same cancellation estimate that it uses for the sign in the Birch and Swinnerton-Dyer formula. The Lean proof is OpenAI’s own, and we found no independent check by 27 December.",
+      "summary": "The law describes how solution counts modulo primes fluctuate around their average. OpenAI derives it from the same cancellation estimate that it uses for the sign in the Birch and Swinnerton-Dyer formula. Andrew Sutherland reported on 29 December that OpenAI’s Lean proof passed all eight of his independent checks.",
       "sources": [
         {
           "label": "OpenAI manuscript and scope, 25 December",
@@ -179,6 +213,10 @@
         {
           "label": "OpenAI’s guide to the formal statements",
           "url": "https://github.com/openai/math/blob/main/lean/docs/387.md"
+        },
+        {
+          "label": "Andrew Sutherland, MIT: independent checks of the 25 December Lean proofs",
+          "url": "https://math.mit.edu/~drew/full-bsd/"
         }
       ],
       "article": "openai-birch-swinnerton-dyer-full-formula"
@@ -193,7 +231,7 @@
       "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
       "claim": "OpenAI claims the conjecture for every elliptic curve over the rationals at every height-one prime not containing 2.",
       "verification": "partly-formal",
-      "summary": "Lean covers a length formula for classes characterized by their periods. OpenAI says that identifying them with Kato’s original classes uses comparison results outside Lean. We found no independent check by 27 December.",
+      "summary": "Lean covers a length formula for classes characterized by their periods. OpenAI says that identifying them with Kato’s original classes uses comparison results outside Lean. Andrew Sutherland reported on 29 December that the Lean length formula passed all eight of his independent checks.",
       "sources": [
         {
           "label": "OpenAI manuscript and scope, 25 December",
@@ -202,6 +240,10 @@
         {
           "label": "OpenAI’s guide to the formal statements",
           "url": "https://github.com/openai/math/blob/main/lean/docs/387.md"
+        },
+        {
+          "label": "Andrew Sutherland, MIT: independent checks of the 25 December Lean proofs",
+          "url": "https://math.mit.edu/~drew/full-bsd/"
         }
       ]
     },
@@ -1464,13 +1506,13 @@
       "id": "openai-anthropic-cryptography-weaknesses",
       "date": "2026-12-05",
       "field": "Cryptography",
-      "problem": "Security of widely deployed public-key cryptography (algorithms not disclosed)",
+      "problem": "Security of widely deployed public-key cryptography (methods not disclosed)",
       "known_since": "The schemes that protect internet traffic have been studied for decades and were believed secure against classical attack at deployed key sizes.",
       "claimant": "OpenAI and Anthropic",
       "ai": "Unreleased models of each company, which according to the joint statement researchers were testing when they separately found the weaknesses",
       "claim": "Weaknesses claimed in the underlying mathematics of some cryptography that protects the internet; details, methods and timelines withheld",
       "verification": "unverified",
-      "summary": "The two labs' joint statement of 5 December says the weaknesses have always existed, were reported to the U.S. government, and underlie the 2 December statement by the NSA, CISA and the National Cyber Director; it says they do not affect NIST's post-quantum standards, are not an immediate public threat, and are unrelated to Anthropic's lattice papers. No algorithm has been named, and no independent cryptographer has assessed the findings; a second-hand claim relayed by Bruce Schneier that elliptic-curve P-256 is affected is unconfirmed. Both labs are moving their own systems to post-quantum cryptography in the first half of 2027.",
+      "summary": "In a joint statement of 5 December the two labs said the weaknesses do not affect NIST's post-quantum standards and are not an immediate public threat. On 30 December five US agencies named what to replace first because of the labs' discoveries: DSA, deprecated Diffie-Hellman groups and pairing-based cryptography, then elliptic curves such as P-256 and Ed25519. They did not say how the attacks work or how much security is lost, and no independent assessment has been published.",
       "sources": [
         {
           "label": "Anthropic: joint statement on recent advances in cryptography (5 Dec)",
@@ -1485,11 +1527,15 @@
           "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
         },
         {
+          "label": "US agencies' follow-up joint statement (30 Dec)",
+          "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"
+        },
+        {
           "label": "BleepingComputer report",
           "url": "https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/"
         }
       ],
-      "article": "government-industry-pqc-statements"
+      "article": "us-agencies-name-algorithms-pqc-migration"
     },
     {
       "id": "approximate-haag-duality-liu-et-al",
@@ -3115,13 +3161,13 @@
       "id": "i3322-qutrits-falconi-claude",
       "date": "2026-12-24",
       "field": "Physics (Bell inequalities)",
-      "problem": "The maximum of the \\(I_{3322}\\) Bell inequality in local dimensions three and four",
+      "problem": "The maximum of the \\(I_{3322}\\) Bell inequality in local dimension three and higher",
       "known_since": "Pauwels proved the qubit maximum \\(1/4\\) in 2026 and wrote that exact thresholds for local dimension three and higher “remain open”; earlier semidefinite bounds for qutrits were numerical only.",
       "claimant": "Maurizio Falconi",
       "ai": "Claude (Anthropic): “The proofs, the programs and a first version of this text were produced by the AI system Claude (Anthropic), working from a research brief written by the author, who directed the work”; the author checked the arguments by hand and ran the verifiers",
-      "claim": "Proof that the maximum is \\(1/4\\) in local dimensions three and four, so a value above \\(1/4\\) certifies Schmidt number at least five; classification of the qutrit maximizers",
+      "claim": "Proof that the maximum stays \\(1/4\\) for all local dimensions from two to eleven and exceeds \\(1/4\\) from twelve on, so a value above \\(1/4\\) certifies Schmidt number at least twelve",
       "verification": "unverified",
-      "summary": "The preprint bounds the Bell operator through Jordan blocks and Cauchy–Schwarz with free multipliers, settles the tight point with a trigonometric identity, and covers the rest with certificates of 904 and 8,989 boxes checked by a program in exact arithmetic. It also gives a rational strategy in dimension twelve above \\(1/4\\). No formal or peer-reviewed verification is reported.",
+      "summary": "The first version, of 24 December, covered dimensions three and four; the revised version of 29 December extends the result to every dimension up to eleven and shows that twelve is the exact threshold. The proof reduces to inequalities in two real parameters, which follow from a certificate that the author says two independent programs check in integer arithmetic. No formal or peer-reviewed verification is reported.",
       "sources": [
         {
           "label": "arXiv:2612.40716, Acknowledgments and use of AI",
@@ -3129,7 +3175,7 @@
         }
       ],
       "paper": "2612.40716",
-      "reviewed_on": "2026-12-25"
+      "reviewed_on": "2026-12-31"
     },
     {
       "id": "superquadratic-random-oracle-childs-gilani",

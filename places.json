@@ -34,5 +34,6 @@
   "articles/rigetti-108-qubit-cdac-bengaluru/index.html": ["superconducting-qubits"],
   "articles/riverlane-140-million-series-d/index.html": ["decoding"],
   "articles/silicon-nuclear-spin-phase-locking/index.html": ["semiconductor-spin-qubits", "quantum-dots"],
-  "articles/unitary-synthesis-boolean-oracle/index.html": ["circuit-synthesis"]
+  "articles/unitary-synthesis-boolean-oracle/index.html": ["circuit-synthesis"],
+  "articles/us-agencies-name-algorithms-pqc-migration/index.html": ["post-quantum-cryptography"]
 }

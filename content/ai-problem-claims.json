@@ -1,14 +1,14 @@
 {
-  "reviewed_on": "2026-12-30",
+  "reviewed_on": "2026-12-31",
   "problems": [
     {
       "id": "birch-swinnerton-dyer",
       "field": "Mathematics",
       "problem": "Birch–Swinnerton-Dyer conjecture",
       "question": "Does the behavior of an elliptic curve’s L-function determine the rank of its rational points, and does its leading coefficient have the predicted value?",
-      "scope": "On 19 December OpenAI claimed the rank statement for elliptic curves over the rationals, which is the Millennium Prize problem. Andrew Sutherland reports that independent checks of that Lean proof passed. Papers dated 25 December claim the exact leading coefficient as well, for every abelian variety over a number field. OpenAI supplies Lean proofs, but we found no independent check of the new files by 27 December.",
+      "scope": "On 19 December OpenAI claimed the rank statement for elliptic curves over the rationals, which is the Millennium Prize problem. Andrew Sutherland reports that independent checks of that Lean proof passed. Papers dated 25 December claim the exact leading coefficient as well, for every abelian variety over a number field. Sutherland reported on 29 December that the Lean proofs of these results passed his checks too, with two patches from the authors applied. We found no expert review of the papers.",
       "category": "claimed",
-      "status": "Rank equality independently checked in Lean; full formula claimed with OpenAI’s own Lean proof",
+      "status": "Rank equality and full formula independently checked in Lean; no expert review of the papers yet",
       "source": "https://github.com/openai/math/blob/main/lean/docs/387.md",
       "claimant": "OpenAI",
       "announced": "2026-12-19",

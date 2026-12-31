@@ -1,7 +1,7 @@
 {
   "slug": "openai-birch-swinnerton-dyer-full-formula",
   "title": "OpenAI claims the full Birch and Swinnerton-Dyer formula, beyond the prize problem",
-  "summary": "Eight manuscripts dated 25 December claim the exact formula for every elliptic curve over the rationals and every abelian variety over a number field. OpenAI has posted Lean proofs. We found no independent check of them so far.",
+  "summary": "Eight manuscripts dated 25 December claim the exact formula for every elliptic curve over the rationals and every abelian variety over a number field. OpenAI has posted Lean proofs, which passed independent checks at MIT on 29 December. The papers have had no published expert review.",
   "banner": {
     "file": "banner.svg",
     "alt": "Illustration: a cubic curve made of an oval and an open branch, crossed by a horizontal line through three marked points; a smooth curve that touches a horizontal axis at one point without crossing it; and a lattice of dots with one parallelogram cell shaded."
@@ -9,7 +9,7 @@
   "key_points": [
     "OpenAI claims that the first nonzero coefficient of the L-function at the central point has exactly the value Birch and Swinnerton-Dyer predicted, for every abelian variety over a number field.",
     "The claim goes further than OpenAI's release of 19 December, which gave the rank statement for elliptic curves over the rationals. That statement is the Millennium Prize problem.",
-    "OpenAI supplies Lean proofs of the main statements. The independent checks published so far cover the 19 December files. We found none for the new ones on 27 December.",
+    "OpenAI supplies Lean proofs of the main statements. Andrew Sutherland at MIT reported on 29 December that they passed all of his independent checks, with two patches from the authors applied.",
     "The papers leave open the continuation of these L-functions to the whole complex plane, the phases of twisted coefficients and the integral equivariant form of the conjecture."
   ],
   "timeline": [
@@ -68,12 +68,20 @@
       ]
     },
     {
+      "date": "2026-12-29",
+      "text": "Andrew Sutherland reports that the new Lean proofs pass all of his independent checks.",
+      "source_refs": [
+        11
+      ]
+    },
+    {
       "open": true,
-      "text": "An independent check of the new Lean files, and expert review of the manuscripts."
+      "text": "Expert review of the manuscripts, and of whether the Lean statements match them."
     }
   ],
   "author": "Quantum Research Center",
   "published": "2026-12-27",
+  "updated": "2026-12-31",
   "status": "published",
   "topic": "discoveries",
   "format": "News",
@@ -95,15 +103,16 @@
           "label": "pages in total"
         },
         {
-          "value": "0",
-          "label": "independent checks found so far"
+          "value": "88 of 88",
+          "label": "independent Lean checks passed by 29 December"
         }
       ],
       "source_refs": [
         1,
         2,
         3,
-        8
+        8,
+        11
       ]
     },
     {
@@ -149,7 +158,7 @@
       "heading": "What has been checked, and by whom",
       "paragraphs": [
         "OpenAI published formal proofs in Lean, a program that checks each logical step. A Lean proof can be trusted only as far as the statement given to it matches the statement in the paper, so the exact scope matters. The table follows OpenAI's own scope note.",
-        "Andrew Sutherland at MIT has rebuilt and checked OpenAI's Lean files for the 19 December results, including the rank statement over the rationals and the finiteness of the Tate–Shafarevich group. All his checks passed. His page did not cover the 25 December files when we looked on 27 December, and the press report we read had found no independent check either.",
+        "Andrew Sutherland at MIT has rebuilt and checked OpenAI's Lean files for the 19 December results, including the rank statement over the rationals and the finiteness of the Tate–Shafarevich group. All his checks passed. On 29 December he reported the same for the 25 December files: all 88 checks passed, eight for each of eleven formal statements. For nine of the eleven this needed two patches that the authors sent him, because Lean's own kernel ran out of memory on the files as published. He notes that the checks do not show whether the formal statements say what the papers claim.",
         "We found no published expert review of the new manuscripts. Quanta Magazine reported on 21 December that specialists had not yet had time to work through the proof of the rank statement, which the new papers build on. The Clay Mathematics Institute's page still describes the problem as a conjecture."
       ],
       "table": {
@@ -189,7 +198,8 @@
         7,
         8,
         9,
-        10
+        10,
+        11
       ]
     },
     {
@@ -200,7 +210,7 @@
         "The result has no direct bearing on deployed cryptography. Elliptic-curve cryptography uses curves over finite fields and rests on the difficulty of the discrete logarithm there. Shor's quantum algorithm for that problem does not depend on this conjecture."
       ],
       "asks": [
-        "Will an independent group rebuild the new Lean files, and do the formal statements match the papers?",
+        "Do the formal statements that passed the independent checks match the papers?",
         "Can number theorists give a readable account of the volume comparison?",
         "Does the cancellation claimed for point counts hold up in expert review?"
       ],
@@ -250,6 +260,10 @@
     {
       "title": "Clay Mathematics Institute: Birch and Swinnerton-Dyer conjecture",
       "url": "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/"
+    },
+    {
+      "title": "Andrew Sutherland, MIT: independent checks of the 25 December Lean proofs, 29 December 2026",
+      "url": "https://math.mit.edu/~drew/full-bsd/"
     }
   ],
   "related_articles": [

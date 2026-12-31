@@ -1547,7 +1547,35 @@ def tiled_chiplets():
     return svg(''.join(out))
 
 
+def staged_retirement():
+    """Four algorithm families on one time axis: the first bar ends at once, the second after one
+    interval, the third after six; the fourth, a lattice of points, runs on past the edge."""
+    out = [grid(0, 0, W, H, 40)]
+    x0, step, axis = 250, 130, 350
+    for k in range(7):
+        x = x0 + step * k
+        out.append(line(x, 40, x, axis, 'fig-ref'))
+        out.append(line(x, axis - 8, x, axis + 8, 'fig-axis'))
+    out.append(line(60, axis, 1160, axis, 'fig-axis'))
+    rows = [(74, x0, 'fig-wash-2', 'fig-fill-2'), (146, x0 + step, 'fig-wash-2', 'fig-fill-2'),
+            (218, x0 + 6 * step, 'fig-wash-1', 'fig-fill-1')]
+    for y, end, wash, fill in rows:
+        out.append(rect(150, y - 18, end - 150, 36, wash, 6))
+        out.append(line(end, y - 26, end, y + 26, 'fig-line-2'))
+        out.append(circle(end, y, 9, fill))
+        # a key at the head of each bar
+        out.append(circle(82, y, 14, 'fig-hollow'))
+        out.append(line(96, y, 134, y, 'fig-line-2'))
+        out.append(line(122, y, 122, y + 10, 'fig-line-2'))
+        out.append(line(133, y, 133, y + 10, 'fig-line-2'))
+    for i in range(62):
+        for j in range(3):
+            out.append(circle(76 + 18 * i + 9 * (j % 2), 275 + 17 * j, 3.6, 'fig-fill-1' if (i + 2 * j) % 5 < 2 else 'fig-fill-muted'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'us-agencies-name-algorithms-pqc-migration': staged_retirement,
     'rigetti-108-qubit-cdac-bengaluru': tiled_chiplets,
     'israel-second-national-quantum-center-jerusalem': jerusalem_five_machines,
     'openai-birch-swinnerton-dyer-full-formula': birch_swinnerton_dyer,

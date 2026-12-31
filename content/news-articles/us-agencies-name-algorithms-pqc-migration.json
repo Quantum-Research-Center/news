@@ -1,0 +1,215 @@
+{
+  "slug": "us-agencies-name-algorithms-pqc-migration",
+  "title": "US agencies name the cryptography to replace first, and NIST sets the end of 2027 as the limit for P-256 and Ed25519",
+  "summary": "Five US agencies said on 30 December which public-key algorithms should move to post-quantum cryptography first, because of discoveries that AI labs have reported to the government. DSA, some old Diffie-Hellman groups and pairing-based cryptography come first, then elliptic curves such as P-256 and Ed25519. NIST published new dates at the same time. The agencies still do not say what the discoveries are or how much they weaken each algorithm.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: four horizontal bars on a common time axis. The first ends at once, the second after one interval and the third after six; the fourth, drawn as a lattice of points, runs on past the edge."
+  },
+  "key_points": [
+    "The agencies call DSA, deprecated Diffie-Hellman groups and pairing-based cryptography the most vulnerable, and say they should be mitigated immediately.",
+    "Elliptic curves over prime fields other than P-384 and P-521 should be replaced quickly. That includes P-256 and Ed25519, which are in wide use.",
+    "NIST now lists curves smaller than 384 bits as deprecated and will disallow them after 31 December 2027, except for legacy use.",
+    "RSA and the larger curves are to be deprecated after 2028. NIST plans to disallow quantum-vulnerable public-key algorithms in general after 2032.",
+    "No technical details have been published, so outside experts cannot yet say how much security these algorithms have lost."
+  ],
+  "timeline": [
+    {
+      "date": "2024-08-13",
+      "text": "NIST publishes its first three post-quantum standards: ML-KEM, ML-DSA and SLH-DSA.",
+      "source_refs": [
+        6
+      ]
+    },
+    {
+      "date": "2026-06",
+      "text": "Executive Order 14412 calls for an urgent move to post-quantum cryptography in the United States.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "text": "Three US agencies say AI companies have disclosed discoveries that affect some cryptography in use, without naming any.",
+      "article": "government-industry-pqc-statements"
+    },
+    {
+      "date": "2026-12-05",
+      "text": "OpenAI and Anthropic say their unreleased models found weaknesses in the mathematics of some internet cryptography.",
+      "article": "government-industry-pqc-statements"
+    },
+    {
+      "date": "2026-12-18",
+      "text": "Microsoft moves its target for hybrid cryptography in critical products from 2029 to the end of 2027.",
+      "article": "microsoft-pqc-transition-end-2027"
+    },
+    {
+      "date": "2026-12-30",
+      "now": true,
+      "text": "Five agencies name the algorithms to replace first, and NIST publishes new transition dates.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2027-12-31",
+      "text": "Planned: last day before NIST disallows P-256, Ed25519 and other curves smaller than 384 bits, except for legacy use.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "date": "2028-12-31",
+      "text": "Planned: last day before RSA, P-384 and larger curves become deprecated.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "date": "2032-12-31",
+      "text": "Planned: last day before quantum-vulnerable public-key algorithms are generally disallowed.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "open": true,
+      "text": "Publication of the discoveries, or an independent estimate of how much security each algorithm has lost."
+    }
+  ],
+  "author": "Quantum Research Center",
+  "published": "2026-12-31",
+  "status": "published",
+  "topic": "government",
+  "format": "News",
+  "sections": [
+    {
+      "heading": "What was announced",
+      "paragraphs": [
+        "On 30 December 2026 five US agencies issued a joint statement that names the cryptographic algorithms to replace first. They are the Office of the Director of National Intelligence, the Office of the National Cyber Director, the National Security Agency (NSA), the Cybersecurity and Infrastructure Security Agency (CISA) and the National Institute of Standards and Technology (NIST). Their statement of 2 December had said only that AI companies had found something affecting \"some cryptography currently in use\".",
+        "The new statement says mathematical discoveries by US AI labs \"pose a risk to some traditional public key cryptography\". It adds that the agencies' assessment \"has not changed\" but that the move to post-quantum cryptography should be treated with more urgency. Post-quantum algorithms are ones designed to resist quantum computers as well as ordinary ones.",
+        "On the same day NIST updated a page listing the status of each algorithm it approves and the date on which that status changes. NIST says these dates replace its earlier transition guidelines."
+      ],
+      "source_refs": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "heading": "Which algorithms, and by when",
+      "paragraphs": [
+        "The agencies divide their list into two groups. The first is DSA, an older signature algorithm; deprecated Diffie-Hellman groups, such as groups 22, 23 and 24 of the IKE protocol used for virtual private networks; and cryptography based on elliptic-curve pairings. These \"are the most vulnerable and should be mitigated immediately\", by switching to approved algorithms, by other controls that remove the exposure, or by adding layers of protection until the switch is made.",
+        "The second group is elliptic-curve cryptography over prime fields, with the exception of the curves P-384 and P-521. The statement gives key exchange and signatures on P-256, and Ed25519 signatures, as examples, and says they \"should be quickly transitioned\". This group matters more in practice. SiliconANGLE notes that P-256 protects a large share of web traffic, and that Ed25519 is the default type for new keys in OpenSSH.",
+        "NIST's page adds the calendar. \"Deprecated\" means that an algorithm may still be used at some risk. \"Disallowed\" means that it may no longer be used for the stated purpose. Legacy use, which stays possible, covers checking old signatures and recomputing keys for data that is already protected."
+      ],
+      "table": {
+        "columns": [
+          "Algorithms",
+          "Agencies' advice, 30 December",
+          "NIST status and dates"
+        ],
+        "rows": [
+          [
+            "DSA",
+            "Mitigate immediately",
+            "New signatures are disallowed"
+          ],
+          [
+            "Deprecated Diffie-Hellman groups",
+            "Mitigate immediately",
+            "Finite-field Diffie-Hellman with FIPS 186-type parameters is disallowed"
+          ],
+          [
+            "Pairing-based cryptography",
+            "Mitigate immediately",
+            "Not mentioned on NIST's page"
+          ],
+          [
+            "P-256, Ed25519 and other curves smaller than 384 bits",
+            "Replace quickly",
+            "Deprecated now; disallowed after 31 December 2027, except for legacy use"
+          ],
+          [
+            "RSA, P-384 and larger curves",
+            "Not on the list",
+            "Deprecated after 31 December 2028; planned to be disallowed after 31 December 2032"
+          ],
+          [
+            "ML-KEM, ML-DSA, SLH-DSA (post-quantum)",
+            "Move to these",
+            "Approved; NIST \"remains confident\" in their security"
+          ]
+        ],
+        "caption": "The agencies' priorities beside NIST's dates, as published on 30 December 2026."
+      },
+      "source_refs": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "heading": "What the statement leaves out",
+      "paragraphs": [
+        "The statement does not describe the discoveries, and it does not say that any of these algorithms has been broken. SiliconANGLE, citing CyberScoop, reports that a senior official described the findings to reporters as \"a set of novel cryptographic attacks\". Another official said that nothing found since 2 December had made the situation worse, and that the new list is meant to help defenders with limited resources decide where to begin.",
+        "Outside experts therefore cannot check the ranking. Symbolic Software, a consultancy in applied cryptography, wrote on 31 December that \"we still don't know how many bits of security we should expect to lose in P-256, X25519, and Ed25519\". It sees \"no basis for panic-driven changes to 256-bit curves today\". It recommends hybrid key exchange for web connections now, which combines a classical and a post-quantum algorithm so that breaking one is not enough."
+      ],
+      "source_refs": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "heading": "How to read it",
+      "paragraphs": [
+        "The usual reason for replacing RSA and elliptic curves is that a large quantum computer running Shor's algorithm could break them. No machine today can do that. This list has a second cause: mathematics found by AI, which would not need a quantum computer. That would explain its order, although the agencies do not say so. Shor's algorithm threatens P-384 as well as P-256, yet the agencies single out the smaller curves and leave P-384 and P-521 in use for now.",
+        "NIST gives both reasons. It cites \"continued progress toward a cryptanalytically relevant quantum computer\" together with the recent advances disclosed by the AI labs. It keeps its confidence in the post-quantum standards after assessing the new research, in line with what OpenAI and Anthropic said on 5 December.",
+        "NIST's dates govern the use of cryptography that follows its standards, in the US government and in products validated for it. They do not switch anything off elsewhere. National security systems have a separate rule: the statement tells their owners to move to the NSA's CNSA 2.0 suite, or to CNSA 1.0 until that is possible. For everyone else it suggests starting with high-value systems, data that must stay secret for a long time, keys that other systems depend on, and anything exposed to the internet."
+      ],
+      "source_refs": [
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "NIST: USG Follow-Up Joint Statement on Post Quantum Cryptography, 30 December 2026",
+      "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"
+    },
+    {
+      "title": "NIST: Cryptographic Algorithm Transitions, updated 30 December 2026",
+      "url": "https://csrc.nist.gov/projects/crypto-transitions"
+    },
+    {
+      "title": "NIST: Transition timelines by algorithm",
+      "url": "https://csrc.nist.gov/projects/crypto-transitions/timelines"
+    },
+    {
+      "title": "Symbolic Software: comment on the follow-up statement, 31 December 2026",
+      "url": "https://symbolic.software/blog/2026-12-31-usg-post-quantum-follow-up/"
+    },
+    {
+      "title": "SiliconANGLE: US agencies name the cryptographic algorithms most at risk from AI lab discoveries, 30 December 2026",
+      "url": "https://siliconangle.com/2026/12/30/us-agencies-name-the-cryptographic-algorithms-most-at-risk-from-ai-lab-discoveries/"
+    },
+    {
+      "title": "NIST: first three finalized post-quantum encryption standards, 13 August 2024",
+      "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"
+    },
+    {
+      "title": "Quantum Computing Report: US government issues accelerated PQC migration timelines, 30 December 2026",
+      "url": "https://quantumcomputingreport.com/u-s-government-issues-accelerated-pqc-migration-timelines-and-specific-algorithm-warnings-following-frontier-si-lab-disclosures/"
+    }
+  ],
+  "related_articles": [
+    "government-industry-pqc-statements",
+    "microsoft-pqc-transition-end-2027",
+    "quantum-safe-security"
+  ]
+}
