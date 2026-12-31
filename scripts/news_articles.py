@@ -6,7 +6,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from paper_news import load_papers, paper_path, tex_traps
+import frame
+from tex import tex_traps
 from news_page import by_month, concerns, document, esc, item, list_header, long_date, relative, stream, stream_nav
 from ai_problem_claims import render_claims_page
 from ai_claims import load_feed, render_feed_page
@@ -102,7 +103,6 @@ def validate(articles, config, papers):
             if not isinstance(article.get(field, []), list) or any(not isinstance(x, str) for x in article.get(field, [])):
                 raise ValueError('Invalid related links: ' + slug)
     public = {a['slug'] for a in articles if a['status'] == 'published'}
-    approved = {p['id'] for p in papers if p['status'] == 'approved'}
     if config.get('featured') and config['featured'] not in public:
         raise ValueError('Featured article must be published')
     for article in articles:
@@ -111,7 +111,7 @@ def validate(articles, config, papers):
             continue
         if set(article.get('related_articles', [])) - public:
             raise ValueError('Related article is missing or unpublished: ' + article['slug'])
-        if set(article.get('related_papers', [])) - approved:
+        if set(article.get('related_papers', [])) - set(papers):
             raise ValueError('Related paper is missing or unapproved: ' + article['slug'])
 
 
@@ -187,10 +187,9 @@ def signal_art():
 def render_editorial(root, outputs, book, social_meta, json_ld):
     articles = load_articles(root)
     config = json.loads((root / 'content/news.json').read_text())
-    papers = load_papers(root)['papers']
+    papers = frame.papers()  # published by the research repository
     validate(articles, config, papers)
     published = sorted((a for a in articles if a['status'] == 'published'), key=lambda a: (a['published'], a['slug']), reverse=True)
-    approved = sorted((p for p in papers if p['status'] == 'approved'), key=lambda p: (p['approved_on'], p['submitted']), reverse=True)
     featured = next((a for a in published if a['slug'] == config.get('featured')), published[0] if published else None)
     site_url = book['url']
 
@@ -212,11 +211,10 @@ def render_editorial(root, outputs, book, social_meta, json_ld):
         body += lead_feature(root, featured, source)
     body += by_month([(a['published'], article_item(root, a, source, topic_label(a))) for a in published if a != featured])
     if not published:
-        body += '<p>Our first stories are on the way. <a href="../papers/index.html">Explore research papers →</a></p>'
+        body += '<p>Our first stories are on the way. <a href="../../research/papers/index.html">Explore research papers →</a></p>'
     shell(source, 'Quantum News', 'Reported results, companies, public programmes, and background articles in quantum science, each with its source.', body)
 
     by_slug = {a['slug']: a for a in published}
-    by_id = {p['id']: p for p in approved}
     for article in published:
         source = article_path(article)
         sections = article['sections']
@@ -235,7 +233,7 @@ def render_editorial(root, outputs, book, social_meta, json_ld):
             meta += f'<span>Updated <time datetime="{article["updated"]}">{long_date(article["updated"])}</time></span>'
         papers_here = article.get('related_papers', [])
         if papers_here:
-            target = '#research-analysis' if len(papers_here) > 1 else relative(paper_path(by_id[papers_here[0]]), source)
+            target = '#research-analysis' if len(papers_here) > 1 else relative(papers[papers_here[0]]['path'], source)
             meta += f'<a href="{target}">Technical summary →</a>'
         body += f'<p class="story-meta">{meta}</p></header><div class="article-layout">'
         if long_read:
@@ -277,27 +275,19 @@ def render_editorial(root, outputs, book, social_meta, json_ld):
             body += '</section>'
         body += '<section class="article-sources"><h2>Sources &amp; further reading</h2><ol>'+''.join(f'<li id="source-{ref}"><a href="{esc(s["url"])}">{esc(s["title"])} ↗</a></li>' for ref, s in enumerate(article['sources'], 1))+'</ol></section>'
         if article.get('related_papers'):
-            body += '<section id="research-analysis"><h2>Read the research analysis</h2><ul>'+''.join(f'<li><a href="{relative(paper_path(by_id[pid]), source)}">{esc(by_id[pid]["title"])}</a></li>' for pid in article['related_papers'])+'</ul></section>'
+            body += '<section id="research-analysis"><h2>Read the research analysis</h2><ul>'+''.join(f'<li><a href="{relative(papers[pid]['path'], source)}">{esc(papers[pid]["title"])}</a></li>' for pid in article['related_papers'])+'</ul></section>'
         body += '</div></div></article>'
         if article.get('related_articles'):
             body += ('<section class="related-stories"><h2>Keep exploring</h2>'
                      + stream(article_item(root, by_slug[slug], source, topic_label(by_slug[slug])) for slug in article['related_articles']) + '</section>')
         shell(source, article['title'], article['summary'], body, article)
 
-    # Reciprocal links appear only for deliberately associated, published articles.
-    for paper in approved:
-        related = [a for a in published if paper['id'] in a.get('related_papers', [])]
-        source = paper_path(paper)
-        if related:
-            links = '<section class="editorial-note"><h2>Read the accessible explanation</h2>'+''.join(f'<p><a href="{relative(article_path(a), source)}">{esc(a["title"])}</a></p>' for a in related)+'</section>'
-            outputs[source] = outputs[source].replace('<nav class="paper-pager"', links+'<nav class="paper-pager"', 1)
-
     # The front page: one figure of the latest weeks and a panel for the selected item (news_front.py).
     source = news_front.SOURCE
-    body = news_front.render(root, published, approved, load_feed(root, articles, papers)['claims'], featured,
-                             article_path=article_path, paper_path=paper_path, article_label=topic_label,
+    body = news_front.render(root, published, papers, load_feed(root, articles, papers)['claims'], featured,
+                             article_path=article_path, article_label=topic_label,
                              banner=lambda a: first_figure(root, a) if a.get('banner') else '')
-    shell(source, 'News', 'Articles, selected research papers and AI claims in quantum science, by week and by field of the quantum map.', body)
+    shell(source, 'News', 'Articles and AI claims in quantum science, by week and by field of the quantum map.', body)
 
     items = ''
     for article in published[:30]:

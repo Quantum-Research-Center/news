@@ -1,5 +1,5 @@
 """The front page of the news: one figure of the latest weeks, a row for each field of the quantum map and a column for
-each week, with a mark for every article, paper and AI claim, and one panel that shows the selected mark (front.js)."""
+each week, with a mark for every article and AI claim, and one panel that shows the selected mark (front.js)."""
 import json
 import re
 from datetime import date, timedelta
@@ -12,10 +12,8 @@ SOURCE = 'news/index.html'
 WEEKS = 10       # columns of the figure; everything earlier is in the lists
 PHONE_WEEKS = 6  # columns a narrow screen keeps
 OTHER = {'id': 'other', 'name': 'Policy, mathematics and other', 'colour': '--muted'}
-KINDS = {'article': 'Article', 'paper': 'Research paper', 'claim': 'AI claim'}
-# The field of a paper that places.json does not yet place on the map.
-PAPER_FIELDS = {'foundations': 'quantum-mechanics', 'computing': 'quantum-computing', 'information': 'quantum-information'}
-# The field of an AI claim that no approved paper or article of ours places on the map: the start of its `field` text.
+KINDS = {'article': 'Article', 'claim': 'AI claim'}
+# The field of an AI claim that no paper or article of ours places on the map: the start of its `field` text.
 CLAIM_FIELDS = (('Quantum information', 'quantum-information'), ('Quantum many-body', 'quantum-matter-and-fields'),
                 ('Quantum foundations', 'quantum-mechanics'), ('Physics (quantum foundations', 'quantum-mechanics'),
                 ('Physics (Bell', 'quantum-mechanics'), ('Quantum cryptography', 'quantum-communication'),
@@ -50,26 +48,17 @@ def plain(text):
     return re.sub(r'\\[()\[\]]', '', text)
 
 
-def entries(root, articles, papers, claims, article_path, paper_path, article_label):
-    """Every item the figure can mark, newest first. A claim about an approved paper is told by the paper's own mark."""
+def entries(root, articles, papers, claims, article_path, article_label):
+    """Every item the figure can mark, newest first. A claim concerns the places of its paper, else of its article."""
     fields = {f['id'] for f in news_page.frame.shell()['fields']}
-    approved = {p['id'] for p in papers}
-    by_paper = {c['paper']: c for c in claims if c.get('paper') in approved}
     out = []
     for a in articles:
         ids = places_of(root, article_path(a))
         out.append(dict(id=a['slug'], kind='article', day=a['published'], title=a['title'], text=a['summary'], label=article_label(a),
                         href=relative(article_path(a), SOURCE), places=ids, field=field_of(ids, fields)))
-    for p in papers:
-        ids = places_of(root, paper_path(p))
-        claim = by_paper.get(p['id'])
-        out.append(dict(id=p['id'].replace('/', '-'), kind='paper', day=p['approved_on'], title=p['title'], text=p['problem'],
-                        label='Research paper' + (f' / AI claim: {VERIFICATION[claim["verification"]][0]}' if claim else ''),
-                        href=relative(paper_path(p), SOURCE), places=ids, field=field_of(ids, fields) if ids else PAPER_FIELDS[p['topic']]))
     for c in claims:
-        if c.get('paper') in approved:
-            continue
-        ids = places_of(root, f'news/articles/{c["article"]}/index.html') if c.get('article') else []
+        ids = papers[c['paper']].get('places', []) if c.get('paper') else []
+        ids = ids or (places_of(root, f'news/articles/{c["article"]}/index.html') if c.get('article') else [])
         field = field_of(ids, fields)
         out.append(dict(id='claim-' + c['id'], kind='claim', day=c['date'], title=c['problem'], text=c['summary'],
                         label=f'AI claim / {VERIFICATION[c["verification"]][0]}', href=f'ai-claims/index.html#{c["id"]}',
@@ -134,11 +123,11 @@ def place_names(shown):
     return '<script type="application/json" id="front-places">' + json.dumps(out, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 
-def render(root, articles, papers, claims, featured, *, article_path, paper_path, article_label, banner):
+def render(root, articles, papers, claims, featured, *, article_path, article_label, banner):
     """The body of the front page."""
     body = news_page.list_header(SOURCE, 'all', 'News in quantum science',
-                                 'Articles, research papers and AI claims of the latest weeks, by field of the quantum map. Select a mark to read what it is.')
-    items = entries(root, articles, papers, claims, article_path, paper_path, article_label)
+                                 'Articles and AI claims of the latest weeks, by field of the quantum map. Select a mark to read what it is.')
+    items = entries(root, articles, papers, claims, article_path, article_label)
     if not items:
         return body + '<p>No news yet.</p>'
     # The page opens on the featured article if the figure shows it, else on the newest article, else the newest item.
@@ -149,6 +138,5 @@ def render(root, articles, papers, claims, featured, *, article_path, paper_path
     drawn, shown = figure(items, chosen)
     first = next((banner(a) for a in articles if chosen['kind'] == 'article' and a['slug'] == chosen['id']), '')
     return (body + f'<div class="news-front">{drawn}{panel(root, chosen, first)}</div>{place_names(shown)}'
-            '<p class="news-list-more">The same news as lists, with everything earlier: <a href="articles/index.html">articles</a> · <a href="papers/index.html">research papers</a>'
-            ' · <a href="ai-claims/index.html">AI claims</a> · <a href="ai-problem-claims/index.html">AI-assisted claims about open problems</a></p>'
+            '<p class="news-list-more">The same news as lists, with everything earlier: <a href="articles/index.html">articles</a> · <a href="ai-claims/index.html">AI claims</a> · <a href="ai-problem-claims/index.html">AI-assisted claims about open problems</a>. The <a href="../research/papers/index.html">research papers</a> are under Research.</p>'
             '<script defer src="front.js"></script>')

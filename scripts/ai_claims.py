@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 import news_page
 from news_page import esc, long_date, relative
-from paper_news import tex_traps
+from tex import tex_traps
 
 PAGE = 'news/ai-claims/index.html'
 SLUG = r'[a-z0-9]+(?:-[a-z0-9]+)*'
@@ -25,7 +25,7 @@ REQUIRED = ('field', 'problem', 'known_since', 'claimant', 'ai', 'claim', 'summa
 
 
 def load_feed(root, articles, papers):
-    """Validate the feed against approved papers, the problem register, and published articles."""
+    """Validate the feed against the papers of the research repository (frame.papers()), the problem register, and published articles."""
     path = root / 'content/ai-claims.json'
     if not path.exists():
         return {'reviewed_on': None, 'claims': []}
@@ -33,7 +33,6 @@ def load_feed(root, articles, papers):
     traps = tex_traps(data)
     if traps: raise ValueError('TeX trap in content/ai-claims.json: ' + '; '.join(traps[:3]))
     reviewed = date.fromisoformat(data['reviewed_on'])
-    approved = {p['id'] for p in papers if p['status'] == 'approved'}
     public = {a['slug'] for a in articles if a['status'] == 'published'}
     register = json.loads((root / 'content/ai-problem-claims.json').read_text())['problems']
     register_ids = {p['id'] for p in register}
@@ -56,7 +55,7 @@ def load_feed(root, articles, papers):
             url = urlsplit(source.get('url', ''))
             if url.scheme != 'https' or not url.netloc or not source.get('label', '').strip():
                 raise ValueError(f'AI claim {ident} needs labelled HTTPS sources')
-        if item.get('paper') and item['paper'] not in approved:
+        if item.get('paper') and item['paper'] not in papers:
             raise ValueError(f'AI claim {ident} links a paper that is not approved')
         for reg in item.get('register', []):
             if reg not in register_ids:
@@ -67,11 +66,11 @@ def load_feed(root, articles, papers):
     return data
 
 
-def entry(item, source):
+def entry(item, source, papers):
     label, meaning = VERIFICATION[item['verification']]
     links = ''.join(f'<a href="{esc(s["url"])}">{esc(s["label"])} ↗</a>' for s in item['sources'])
     if item.get('paper'):
-        links += f'<a href="{relative("news/papers/" + item["paper"] + "/index.html", source)}">Our paper summary</a>'
+        links += f'<a href="{relative(papers[item["paper"]]["path"], source)}">Our paper summary</a>'
     if item.get('article'):
         links += f'<a href="{relative("news/articles/" + item["article"] + "/index.html", source)}">Background article</a>'
     for reg in item.get('register', []):
@@ -103,5 +102,5 @@ def render_feed_page(root, articles, papers, shell):
     body = news_page.list_header(source, 'ai-claims', 'AI Claims', INTRO)
     body += ('<details class="ai-claim-key"><summary>What the verification labels mean</summary>' + legend()
              + f'<p class="problem-review">For the major named problems, the <a href="{relative("news/ai-problem-claims/index.html", source)}">problem register</a> tracks each claim with its scope. Entries are reviewed as new reviews, formalizations and corrections appear; sources reviewed <time datetime="{data["reviewed_on"]}">{long_date(data["reviewed_on"])}</time>.</p></details>')
-    body += news_page.by_month([(i['date'], entry(i, source)) for i in data['claims']])
+    body += news_page.by_month([(i['date'], entry(i, source, papers)) for i in data['claims']])
     shell(source, 'AI Claims', 'Dated claims that AI systems solved or substantially solved known problems, with claimants, sources and verification status.', body)

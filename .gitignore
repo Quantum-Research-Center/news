@@ -1,12 +1,11 @@
 __pycache__/
 *.py[cod]
 
-# Build output: python3 build.py writes every page, the feeds, the papers' index and the manifest.
+# Build output: python3 build.py writes every page, the feeds and the manifest.
 /index.html
 /list.html
 /papers.html
 /feed.xml
-/index.json
 /qrc.json
 /part.json
 /sitemap.xml
@@ -23,5 +22,5 @@ __pycache__/
 /content/.production/
 /scripts/editorial/.env
 
-# Local caches: arXiv full texts (scripts/arxiv_papers.py text).
+# Local caches.
 /.cache/

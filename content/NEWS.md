@@ -2,13 +2,12 @@
 
 `/news/` is the shared hub: one figure of the latest ten weeks, with a row for
 each field of the quantum map, a column for each week, and a mark for every
-article, paper and AI claim, read in one panel (`scripts/news_front.py`). It is
+article and AI claim, read in one panel (`scripts/news_front.py`). It is
 built from the content files and `places.json`; it lists nothing. An article
 without a place in `places.json` falls in the last row, so add its places line.
-`/news/articles/` lists general-audience stories and `/news/papers/` lists
-technical research summaries; each paper page is `/news/papers/<arxiv-id>/`. The paper
-search index and `/news/feed.xml` remain intact. `/news/papers.html` is still
-the separate, unlisted local paper-review interface.
+`/news/articles/` lists general-audience stories. The research papers
+are in the `research` repository, at `/research/papers/`; their old addresses under
+`/news/papers/` forward there (`content/moved-papers.json`).
 
 ## Publish an article
 
@@ -49,7 +48,7 @@ Optional fields:
 - `related_articles`: other published article slugs.
 - Within a section, `source_refs`: optional 1-based source numbers for linked citations
   immediately after that section. The build rejects missing/out-of-range references.
-- `related_papers`: approved arXiv IDs from `content/papers/`. These create
+- `related_papers`: arXiv IDs of papers published in the `research` repository. These create
   links in both directions between the explanation and the technical page.
 - Within a section, `figure`: `{"file": "name.svg", "caption": "...", "alt": "..."}`.
   The SVG lives in `content/news-articles/figures/<slug>/` and is inlined after the
@@ -131,14 +130,14 @@ and sitemap. Unmanaged pages are never removed by this cleanup.
 ## Feeds, filters, and maintenance
 
 - `/news/articles/feed.xml`: the 30 newest general-audience articles.
-- `/news/feed.xml`: the existing feed of selected technical papers.
+- `/news/feed.xml`: a copy of the research papers' feed, for those subscribed to it here.
 - Article filters support bookmarkable `?topic=government`, `?format=Explainer`,
   and `?q=security` queries. All articles remain readable without JavaScript.
 - Old `/news/?topic=computing` and `/news/#paper-…` bookmarks forward to the new
-  paper list when JavaScript is enabled. Without it, the hub links to both feeds.
+  paper list when JavaScript is enabled. Without it, the hub links to the paper list.
 - The builder validates metadata, dates, sources, related links, local links,
   reachability, and sitemap inclusion. Tests cover draft exclusion, withdrawals,
-  stable paper links, cross-stream links, and homepage refresh during approval.
+  the old paper addresses, and the links between articles and papers.
 - The article renderer is `scripts/news_articles.py`; styles and filtering are
   in the site's `assets/editorial.css` and `assets/articles.js`. Every news page
   shares one design: `scripts/news_page.py` and `front.css`.
@@ -197,7 +196,7 @@ posted), `field`, `problem`, `known_since` (why the problem counts as known),
 `claimant`, `ai` (the systems credited and, where stated, what they did),
 `claim` (proof, refutation, partial result, algorithm, ...), `verification`,
 `summary` (attributed, two or three sentences), and labelled HTTPS `sources`.
-Optional links: `paper` (an approved paper ID), `register` (register IDs), and
+Optional links: `paper` (the ID of a paper published in `research`), `register` (register IDs), and
 `article` (a published article slug). Set `reviewed_on` after checking sources.
 
 `verification` is one of `unverified`, `under-review`, `partly-formal`,

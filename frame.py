@@ -6,13 +6,14 @@ and the content versions of its shared scripts and stylesheets. {root} stands wh
 site's root. The frame is read, in order, from the QRC_SHELL variable, a checkout of the site beside this repository,
 or the live site; the quantum map's places likewise, from QRC_PLACES, the checkout, or the live dataset.
 This repository is served at <site>/news/, the address news has always had. Its builders work with site paths
-(news/papers/x/index.html), so links between its pages and to the site's are written as they always were; a page
-is written to its path inside this repository (papers/x/index.html).
+(news/articles/x/index.html), so links between its pages and to the site's are written as they always were; a page
+is written to its path inside this repository (articles/x/index.html).
 """
 import json
 import os
 import posixpath
 import re
+import sys
 import urllib.request
 from functools import lru_cache
 from pathlib import Path
@@ -25,12 +26,16 @@ SITE = 'https://quantumresearch.center'
 SIBLING = ROOT.parent / 'quantumresearchcenter'
 
 
-def _read(source):
+def _text(source):
     if re.match(r'https?://', source):
         request = urllib.request.Request(source, headers={'User-Agent': 'qrc-component-build/1.0'})
         with urllib.request.urlopen(request, timeout=60) as reply:
-            return json.loads(reply.read().decode())
-    return json.loads(Path(source).read_text())
+            return reply.read().decode()
+    return Path(source).read_text()
+
+
+def _read(source):
+    return json.loads(_text(source))
 
 
 @lru_cache(maxsize=None)
@@ -60,9 +65,22 @@ def site_files():
     return path
 
 
+def _research(name, variable):
+    """Where a file the research repository publishes is read from: `variable`, a checkout beside this one, or the site."""
+    local = ROOT.parent / 'research' / name
+    if not local.is_file() and (ROOT.parent / 'research').is_dir() and not os.environ.get(variable):
+        print(f'{local} is not built; reading the live one', file=sys.stderr)
+    return os.environ.get(variable) or (str(local) if local.is_file() else f'{SITE}/research/{name}')
+
+
 @lru_cache(maxsize=None)
-def moves():
-    """The quantum map's proof moves, each with the places and papers that use it (the map repository's moves.json)."""
-    local = ROOT.parent / 'map/moves.json'
-    source = os.environ.get('QRC_MOVES') or (str(local) if local.is_file() else f'{SITE}/map/moves.json')
-    return _read(source)
+def papers():
+    """arXiv id -> the page of each selected paper (title, places, and its site path as `path`), from the research
+    repository's manifest: the papers are published there, at /research/papers/."""
+    return {p['id']: {**p, 'path': 'research/' + p['href']} for p in _read(_research('qrc.json', 'QRC_RESEARCH'))['pages'] if p['kind'] == 'paper'}
+
+
+@lru_cache(maxsize=None)
+def paper_feed():
+    """The papers' feed, which this repository goes on serving at its old address."""
+    return _text(_research('papers/feed.xml', 'QRC_PAPER_FEED'))

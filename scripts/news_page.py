@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # frame.py sits at
 import frame  # noqa: E402
 
 TABS = [('all', 'news/index.html', 'All news'), ('articles', 'news/articles/index.html', 'Quantum News'),
-        ('papers', 'news/papers/index.html', 'Research Papers'), ('ai-claims', 'news/ai-claims/index.html', 'AI Claims')]
+        ('ai-claims', 'news/ai-claims/index.html', 'AI Claims')]
 
 
 def esc(value):

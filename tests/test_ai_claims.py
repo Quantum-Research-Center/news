@@ -8,16 +8,15 @@ from unittest.mock import patch
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'scripts'))
-sys.path.insert(0, str(ROOT / 'scripts'))
+sys.path[:0] = [str(ROOT), str(ROOT / 'scripts')]
 import ai_claims
-from paper_news import load_papers
+import frame
 
 
 class AIClaimsFeedTests(unittest.TestCase):
     def setUp(self):
         self.articles = [json.loads(p.read_text()) for p in (ROOT / 'content/news-articles').glob('*.json')]
-        self.papers = load_papers(ROOT)['papers']
+        self.papers = frame.papers()
         self.data = json.loads((ROOT / 'content/ai-claims.json').read_text())
 
     def page(self):
@@ -38,6 +37,8 @@ class AIClaimsFeedTests(unittest.TestCase):
             self.assertIn(ai_claims.VERIFICATION[item['verification']][0], text)
             for source in item['sources']:
                 self.assertIsNotNone(cards[item['id']].find('a', href=source['url']))
+            if item.get('paper'):
+                self.assertIsNotNone(cards[item['id']].find('a', href=f'../../research/papers/{item["paper"]}/index.html'))
         self.assertIn('not an endorsement', soup.get_text())
 
     def test_claims_are_newest_first_and_grouped_by_month(self):
