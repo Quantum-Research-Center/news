@@ -1,0 +1,279 @@
+{
+  "slug": "openai-55-papers-cosmic-censorship-langlands",
+  "title": "OpenAI posts 55 AI-written papers, with claims on cosmic censorship, fluid flow and the Langlands program",
+  "summary": "Four series of papers, 25,241 pages in all, appeared on OpenAI’s public repository on 31 December. They claim that gravity alone can form a visible singularity, that fluids can break down without an outside push, and that the grand Riemann hypothesis is true. OpenAI lists formal proofs for 27 of the 55 papers. We found no independent check of any of them.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: a funnel of ever smaller rings narrows to a single point, as waves that collapse in repeated steps; from near the point, straight rays of light run out to both sides and reach distant observers."
+  },
+  "key_points": [
+    "Six papers claim that waves of gravity in empty space can collapse into a singularity with no black hole around it, for a whole range of starting conditions.",
+    "Five papers claim breakdown of fluid flow without external force, five treat bodies under Newton’s gravity, and 39 treat number theory.",
+    "OpenAI’s catalogue lists Lean proofs for all 16 papers on physics and fluids, and for 11 of the 39 on number theory.",
+    "OpenAI says some of the results have been established elsewhere, and claims no priority for those.",
+    "The papers on gravity are about classical physics. They do not say that such a collapse happens in nature."
+  ],
+  "timeline": [
+    {
+      "date": "1967",
+      "text": "Robert Langlands sets out the program that links number theory with symmetric functions.",
+      "source_refs": [
+        11
+      ]
+    },
+    {
+      "date": "1969",
+      "text": "Roger Penrose proposes that the singularities of gravitational collapse are always hidden inside black holes.",
+      "source_refs": [
+        9
+      ]
+    },
+    {
+      "date": "1997",
+      "text": "Stephen Hawking bets John Preskill and Kip Thorne that no singularity can be visible without perfect fine-tuning.",
+      "source_refs": [
+        9
+      ]
+    },
+    {
+      "date": "2026-10-06",
+      "text": "OpenAI posts its first 722 AI-written mathematics papers, and within a day withdraws three and revises 14.",
+      "source_refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "text": "Levent Alpöge and Tristan Buckmaster, with Claude, claim breakdown of fluid flow without an external force.",
+      "source_refs": [
+        12
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "text": "An anonymous author posts Lean proofs that claim the Langlands correspondence and the grand Riemann hypothesis.",
+      "source_refs": [
+        11,
+        13
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "now": true,
+      "text": "OpenAI posts 55 papers in four series.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "open": true,
+      "text": "Independent checks of the Lean files, and expert review of the papers and of what the formal statements mean."
+    }
+  ],
+  "author": "Quantum Research Center",
+  "published": "2027-01-01",
+  "status": "published",
+  "topic": "discoveries",
+  "format": "News",
+  "sections": [
+    {
+      "kicker": "The news",
+      "heading": "What OpenAI released",
+      "paragraphs": [
+        "On 31 December 2026 OpenAI added 55 papers to its public repository of mathematics written by AI. They form four series. The author is given as “OpenAI”, and the repository credits an unnamed internal model that is not available to the public. OpenAI describes the collection as “a form of raw research data, rather than polished academic papers”.",
+        "The repository grew by 57 papers that day, from 764 to 821. The two that its release notes do not mention concern an older puzzle: how many colours the plane needs so that no two points at distance one share a colour. One of them claims that the answer is seven."
+      ],
+      "stats": [
+        {
+          "value": "55",
+          "label": "papers in four series"
+        },
+        {
+          "value": "25,241",
+          "label": "pages, by our count"
+        },
+        {
+          "value": "27",
+          "label": "papers listed with a Lean proof"
+        },
+        {
+          "value": "0",
+          "label": "independent checks found by 1 January"
+        }
+      ],
+      "table": {
+        "columns": [
+          "Series",
+          "Papers",
+          "Pages",
+          "Papers with Lean proofs listed"
+        ],
+        "rows": [
+          [
+            "Number theory (the arithmetic tensor curve)",
+            "39",
+            "19,125",
+            "11"
+          ],
+          [
+            "Gravitational collapse in vacuum",
+            "6",
+            "3,521",
+            "6"
+          ],
+          [
+            "Fluid flow without external force",
+            "5",
+            "1,701",
+            "5"
+          ],
+          [
+            "Bodies under Newton’s gravity",
+            "5",
+            "894",
+            "5"
+          ]
+        ],
+        "caption": "The four series. Pages are counted from the PDF files and OpenAI’s own guide. A listing in the catalogue does not mean that every statement of a paper is formalized."
+      },
+      "source_refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "heading": "A singularity without a black hole",
+      "paragraphs": [
+        "Einstein’s theory of gravity allows places where the curvature of spacetime grows without limit. Roger Penrose proposed in 1969 that in a collapse such a singularity always ends up inside a black hole, so that no distant observer can see it. This is weak cosmic censorship. The strong form is a separate statement about prediction: the state of the world at one time should determine everything that any observer can later meet. Both are meant for typical starting conditions, since exceptions that need perfect tuning were already known.",
+        "OpenAI’s six papers claim that both fail together in empty space. Gravitational waves are sent inwards and focus one another, in steps that repeat on smaller and smaller scales. According to the first paper no black hole forms, and light from regions of arbitrarily large curvature reaches observers far away. A freely falling observer can then cross, smoothly, the boundary of what the starting data determine. Beyond it a continuum of different futures all satisfy Einstein’s equations.",
+        "The important word in the claim is “open”. It says that the starting conditions can be changed a little in any direction and the result stays. That is also the point of a bet Stephen Hawking made in 1997 with John Preskill and Kip Thorne, after he had conceded an earlier one that did not exclude fine-tuning. Preskill wrote on X that he was “not completely sure”, but that the result, “if correct”, “seems to settle in our favor” the later bet.",
+        "One form of the strong conjecture was in trouble before. In 2017 Mihalis Dafermos and Jonathan Luk showed that it fails inside rotating black holes if one asks only for a continuous spacetime, given the expected stability of the black hole outside. The new claim is for a smooth one, with no black hole."
+      ],
+      "source_refs": [
+        4,
+        8,
+        9
+      ]
+    },
+    {
+      "heading": "Fluids, bodies and prime numbers",
+      "paragraphs": [
+        "The Navier–Stokes equations describe the flow of a viscous fluid. Whether a smooth flow in three dimensions can develop a singularity in finite time is a Millennium Prize problem. OpenAI claimed an example in September that needed a smooth external force, and Alpöge and Buckmaster claimed one without force in November. OpenAI’s five new papers also do without force. They add that the breakdown is stable: every flow that starts close enough to the constructed one breaks down too, at every positive viscosity.",
+        "The Newtonian papers ask whether point masses that attract one another keep moving for all time from almost every start. Donald Saari proved this for up to four bodies, and Barry Simon conjectured it for any number. OpenAI claims that it is true for five and false from six on. Six bodies can then fly apart to infinity in finite time without colliding, and the starting conditions that lead there fill a positive volume.",
+        "The 39 papers on number theory build what OpenAI calls the arithmetic tensor curve, a geometric object attached to each number field. From it they claim the Langlands correspondence for the groups \\(\\mathrm{GL}_n\\), which matches symmetries of number systems with highly symmetric functions, and the grand Riemann hypothesis, which places the zeros of the associated functions on one line. An anonymous author had posted Lean proofs of closely related statements two days earlier. OpenAI notes that proofs of some of its results “have also been established elsewhere”, without saying which."
+      ],
+      "source_refs": [
+        1,
+        5,
+        6,
+        7,
+        11,
+        12
+      ]
+    },
+    {
+      "heading": "Where quantum mechanics enters",
+      "paragraphs": [
+        "One paper of the 55 treats a system of quantum particles. It replaces the Newtonian bodies by quantum particles with the same attraction. A quantum state of this kind evolves for all time, so it cannot fly to infinity at a finite moment. The paper asks what becomes of the classical breakdown as Planck’s constant \\(\\hbar\\) goes to zero.",
+        "Its answer depends on the order of two limits. Put a detector around the origin and ask for the probability of finding all the particles inside. If \\(\\hbar\\) goes to zero first and the detector grows afterwards, the result is the classical probability that the motion has survived. If the detector grows first, the result is one, because a quantum particle is always somewhere. The missing probability has moved to arbitrarily large distances and momenta.",
+        "For six equal masses the paper also claims that particles that start without entanglement become entangled, and that the entanglement entropy between any two groups of them grows without bound as \\(\\hbar\\) goes to zero. OpenAI lists a Lean proof of this statement.",
+        "The papers on spacetime, by contrast, contain no quantum physics. They show, if correct, what Einstein’s equations allow. Where curvature is extreme, quantum effects are expected to matter, and there is no established theory for them. A note on GitHub by Luke Hutchison, titled a refutation, argues along these lines that the collapse cannot happen in the physical world. It “asserts no mathematical error” in OpenAI’s proof."
+      ],
+      "source_refs": [
+        5,
+        7,
+        14
+      ]
+    },
+    {
+      "kicker": "Status",
+      "heading": "What has been checked",
+      "paragraphs": [
+        "Lean is a program that checks each logical step of a formal proof. OpenAI’s catalogue covers all the papers on gravitation, fluids and Newtonian bodies, and the central claims on number theory. Two limits apply. The formal statements can be narrower than the papers: for the Bloch–Kato conjecture, one of the results claimed in number theory, the Lean proof treats one weight and the paper all of them. And a proof shows only what its definitions say. For spacetimes, horizons and the Langlands correspondence these definitions are long, and people have to read them.",
+        "Earlier OpenAI proofs were checked by others within days. Andrew Sutherland at MIT rebuilt the Lean proofs of the Birch and Swinnerton-Dyer conjecture that OpenAI posted on 25 December, and reported on 29 December that all 88 checks had passed, for most of them after two patches from the authors. We found no such report for the new files. TNW and i10X News also looked for outside confirmation on 1 January and found none.",
+        "The record calls for some caution. In October OpenAI withdrew three papers after an error in a sign and revised 14 more. Its README warns that results without a Lean proof “could have issues”, and that describes 28 of the 39 number theory papers."
+      ],
+      "asks": [
+        "Do the formal definitions of cosmic censorship agree with the ones relativists use?",
+        "Do the Lean files pass when someone else rebuilds them?",
+        "Does the arithmetic tensor curve, on which so many results now rest, survive expert reading?"
+      ],
+      "source_refs": [
+        2,
+        3,
+        9,
+        10,
+        15
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenAI math repository: release history, entry for 31 December 2026",
+      "url": "https://github.com/openai/math/blob/main/history.md"
+    },
+    {
+      "title": "OpenAI math repository: README and catalogue of manuscripts",
+      "url": "https://github.com/openai/math"
+    },
+    {
+      "title": "OpenAI math repository: catalogue of Lean formalizations",
+      "url": "https://github.com/openai/math/blob/main/lean/formalization.yaml"
+    },
+    {
+      "title": "OpenAI: Vacuum gravitational collapse I, summary of the claims",
+      "url": "https://github.com/openai/math/blob/main/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/README.md"
+    },
+    {
+      "title": "OpenAI: scope of the Lean proofs on Newtonian explosions and the semiclassical limit",
+      "url": "https://github.com/openai/math/blob/main/lean/docs/391.md"
+    },
+    {
+      "title": "OpenAI: Robust blowup in unforced 3D Navier–Stokes IV, summary of the claims",
+      "url": "https://github.com/openai/math/blob/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/README.md"
+    },
+    {
+      "title": "OpenAI: Sharp phase-volume thresholds for Newtonian explosion (PDF), with the history of the problem",
+      "url": "https://github.com/openai/math/blob/main/preprints/Sharp-phase-volume-thresholds-for-Newtonian-explosion-and-superhyperbolic-escape-December-29-2026/paper.pdf"
+    },
+    {
+      "title": "Dafermos and Luk: The interior of dynamical vacuum black holes I (2017)",
+      "url": "https://arxiv.org/abs/1710.01722"
+    },
+    {
+      "title": "TNW: OpenAI’s gravity proof may settle a 1997 bet against Stephen Hawking, 1 January 2027",
+      "url": "https://thenextweb.com/news/openais-gravity-proof-may-settle-a-1997-bet-against-stephen-hawking"
+    },
+    {
+      "title": "i10X News: 55 new papers and their Lean proofs, 1 January 2027",
+      "url": "https://i10x.ai/news/openai-mathematics-55-manuscripts-lean-formalization"
+    },
+    {
+      "title": "Scientific American: on the anonymous Langlands proof, 29 December 2026",
+      "url": "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/"
+    },
+    {
+      "title": "Terence Tao: on the unforced Navier–Stokes claim, 20 November 2026",
+      "url": "https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/"
+    },
+    {
+      "title": "Andrew Sutherland, MIT: checks of the anonymous Langlands proof",
+      "url": "https://math.mit.edu/~drew/gln/"
+    },
+    {
+      "title": "Luke Hutchison: note on physical cosmic censorship",
+      "url": "https://github.com/lukehutch/no-naked-singularities"
+    },
+    {
+      "title": "Andrew Sutherland, MIT: checks of OpenAI’s Birch and Swinnerton-Dyer proofs",
+      "url": "https://math.mit.edu/~drew/full-bsd/"
+    }
+  ],
+  "related_articles": [
+    "openai-birch-swinnerton-dyer-full-formula",
+    "openai-abc-schanuel-extended-riemann",
+    "riemann-hypothesis-lean-proof"
+  ]
+}

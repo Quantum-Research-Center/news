@@ -86,7 +86,8 @@
       "scope": "OpenAI claims breakdown alternatives (C) and (D), which allow a smooth external force; its Lean proof is reported not to match its written proof (arXiv:2610.08144). Alpöge and Buckmaster claim blow-up with no force; their Lean package leaves the numerical certificate outside the formalization. On 31 December OpenAI posted five papers and Lean proofs that claim stable blow-up with no force. We found no published expert assessment of any of these proofs.",
       "source": "https://openai.com/index/navier-stokes-solution/",
       "announced": "2026-09-08",
-      "category": "claimed"
+      "category": "claimed",
+      "article": "openai-55-papers-cosmic-censorship-langlands"
     },
     {
       "id": "yang-mills",
@@ -176,7 +177,8 @@
       "status": "Proof claimed; Lean proof certified",
       "article": [
         "riemann-hypothesis-lean-proof",
-        "openai-abc-schanuel-extended-riemann"
+        "openai-abc-schanuel-extended-riemann",
+        "openai-55-papers-cosmic-censorship-langlands"
       ],
       "source": "https://alpo.ge/remark.pdf",
       "claimant": "Levent Alpöge (Anthropic), with Claude",

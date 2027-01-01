@@ -148,7 +148,8 @@
       ],
       "register": [
         "riemann"
-      ]
+      ],
+      "article": "openai-55-papers-cosmic-censorship-langlands"
     },
     {
       "id": "openai-hasse-weil-smooth-proper",
@@ -170,7 +171,8 @@
           "label": "OpenAI’s guide to the formal statements",
           "url": "https://github.com/openai/math/blob/main/lean/docs/389.md"
         }
-      ]
+      ],
+      "article": "openai-55-papers-cosmic-censorship-langlands"
     },
     {
       "id": "openai-bloch-kato-order-vanishing",
@@ -192,7 +194,8 @@
           "label": "OpenAI’s guide to the formal statements",
           "url": "https://github.com/openai/math/blob/main/lean/docs/389.md"
         }
-      ]
+      ],
+      "article": "openai-55-papers-cosmic-censorship-langlands"
     },
     {
       "id": "openai-navier-stokes-stable-unforced",
@@ -221,7 +224,8 @@
       ],
       "register": [
         "navier-stokes"
-      ]
+      ],
+      "article": "openai-55-papers-cosmic-censorship-langlands"
     },
     {
       "id": "openai-cosmic-censorship-vacuum",
@@ -247,14 +251,15 @@
           "label": "Interesting Engineering on the release, 1 January 2027",
           "url": "https://interestingengineering.com/ai-robotics/openai-55-papers-cosmic-censorship-navier-stokes-mathematics"
         }
-      ]
+      ],
+      "article": "openai-55-papers-cosmic-censorship-langlands"
     },
     {
       "id": "openai-newtonian-n-body-global-existence",
       "date": "2026-12-31",
       "field": "Mathematical physics (celestial mechanics)",
       "problem": "Whether Newtonian gravity gives a motion for all time from almost every starting state (Simon’s conjecture)",
-      "known_since": "Barry Simon listed it in a collection of open problems in mathematical physics. The question is whether starting states whose motion breaks down in finite time have zero volume.",
+      "known_since": "Barry Simon conjectured that the starting states whose motion breaks down in finite time have zero volume. Donald Saari had proved this for up to four bodies.",
       "claimant": "OpenAI",
       "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
       "claim": "Refutation claimed for six or more bodies of any masses, and proof claimed for up to five",
@@ -273,7 +278,8 @@
           "label": "OpenAI’s guide to the formal statements",
           "url": "https://github.com/openai/math/blob/main/lean/docs/391.md"
         }
-      ]
+      ],
+      "article": "openai-55-papers-cosmic-censorship-langlands"
     },
     {
       "id": "openai-hadwiger-nelson-seven",
@@ -295,7 +301,8 @@
           "label": "OpenAI’s guide to the formal statements",
           "url": "https://github.com/openai/math/blob/main/lean/docs/158.md"
         }
-      ]
+      ],
+      "article": "openai-55-papers-cosmic-censorship-langlands"
     },
     {
       "id": "langlands-gln-anonymous-lean",

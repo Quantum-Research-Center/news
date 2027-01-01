@@ -1631,7 +1631,32 @@ def chip_fibre_network():
     return svg(''.join(out))
 
 
+def visible_singularity():
+    """A spacetime picture, time upwards: rings that shrink by a fixed ratio narrow to one point, and
+    light from ever closer to the point leaves at 45 degrees and reaches observers on both sides."""
+    out = [grid(0, 0, W, H, 40)]
+    cx, tip, height, half = 600, 70, 330, 250
+    out.append(path([(cx - half, tip + height), (cx, tip), (cx + half, tip + height)], 'fig-wash-1', True))
+    out.append(path([(cx - half, tip + height), (cx, tip), (cx + half, tip + height)], 'fig-line-1'))
+    for k in range(9):
+        r = 0.72 ** k * 0.92
+        y, a = tip + height * r, half * r
+        ring = [(cx + a * math.cos(t * math.pi / 30), y + 0.16 * a * math.sin(t * math.pi / 30)) for t in range(61)]
+        out.append(path(ring, 'fig-line-1'))
+        if k >= 1:  # light leaves the edge of the funnel
+            for sign in (-1, 1):
+                x0, reach = cx + sign * a, y + 20
+                out.append(line(x0, y, x0 + sign * reach, y - reach, 'fig-line-2'))
+    for sign in (-1, 1):  # distant observers, at rest
+        for d in (430, 520):
+            out.append(line(cx + sign * d, 20, cx + sign * d, 380, 'fig-measure'))
+            out.append(circle(cx + sign * d, 320, 8, 'fig-fill-1'))
+    out.append(circle(cx, tip, 9, 'fig-fill-2'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'openai-55-papers-cosmic-censorship-langlands': visible_singularity,
     'fujitsu-300-billion-yen-quantum-investment': fujitsu_roadmap,
     'polyu-150-km-chip-based-quantum-network': chip_fibre_network,
     'us-agencies-name-algorithms-pqc-migration': staged_retirement,
