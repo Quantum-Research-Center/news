@@ -100,7 +100,7 @@ def document(source, title, description, canonical, head, body):
     up = '../' * source.count('/')
     f = frame.shell()
     fill = lambda text: text.replace('{root}', up)
-    mathjax = fill(f['mathjax']) if '\\(' in body or '\\[' in body else ''
+    mathjax = fill(f['mathjax']) if '\\(' in body or '\\[' in body or ' data-tex="' in body else ''
     bar = fill(f['bar']).replace('data-section="news"', 'data-section="news" aria-current="location"')
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(title)} | Quantum Research Center</title><meta name="description" content="{esc(description)}"><link rel="canonical" href="{esc(canonical)}">{head}{fill(f['head'])}{mathjax}<link rel="stylesheet" href="{up}news/front.css">{fill(f['refinements'])}</head>

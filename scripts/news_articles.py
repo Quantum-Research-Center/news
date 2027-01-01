@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import frame
-from tex import tex_traps
+from tex import bare, plain, tex_traps
 from news_page import by_month, concerns, document, esc, item, list_header, long_date, relative, stream, stream_nav
 from ai_problem_claims import render_claims_page
 from ai_claims import load_feed, render_feed_page
@@ -16,6 +16,8 @@ import news_front
 
 TOPICS = {'discoveries': 'Discoveries', 'companies': 'Companies',
           'government': 'Government & Policy', 'projects': 'Projects & Infrastructure'}
+# Fields no page shows as text: addresses, names, dates, and an alt text, which describes a figure in words.
+NOT_PROSE = ('url', 'slug', 'file', 'alt', 'author', 'published', 'updated', 'date', 'related_articles', 'related_papers')
 FORMATS = ('News', 'Explainer', 'Interview', 'Opinion')
 SLUG = r'[a-z0-9]+(?:-[a-z0-9]+)*'
 
@@ -43,6 +45,8 @@ def validate(articles, config, papers):
         seen.add(slug)
         traps = tex_traps(article)
         if traps: raise ValueError(f'TeX trap in article {slug}: ' + '; '.join(traps[:3]))
+        loose = bare(article, NOT_PROSE)
+        if loose: raise ValueError(f'Maths outside \\( \\) in article {slug}: ' + '; '.join(loose[:5]))
         if article.get('status') not in ('draft', 'published'):
             raise ValueError('Invalid article status: ' + slug)
         for key in ('title', 'summary', 'author'):
@@ -121,7 +125,10 @@ def figure_html(root, slug, figure):
     svg = re.sub(r'^\s*<\?xml[^>]*>\s*', '', svg)
     if not svg.startswith('<svg') or re.search(r'<script|\son\w+=|\sid=', svg):
         raise ValueError('Article figure must be a plain SVG without scripts, handlers or ids: ' + figure['file'])
-    svg = svg.replace('<svg', f'<svg role="img" aria-label="{esc(figure["alt"])}"', 1)
+    loose = bare([html.unescape(label) for label in re.findall(r'<text(?![^>]*\sdata-(?:tex|math)=)[^>]*>([^<]*)</text>', svg)])
+    if loose:
+        raise ValueError(f'Maths outside TeX in the labels of {slug}/{figure["file"]} (NEWS.md, "Mathematics"): ' + '; '.join(loose[:5]))
+    svg = svg.replace('<svg', f'<svg role="img" aria-label="{esc(plain(figure["alt"]))}"', 1)
     return f'<figure class="article-figure"><div class="figure-scroll">{svg}</div><figcaption>{esc(figure["caption"])}</figcaption></figure>'
 
 
@@ -194,6 +201,7 @@ def render_editorial(root, outputs, book, social_meta, json_ld):
     site_url = book['url']
 
     def shell(source, title, description, body, article=None):
+        title, description = plain(title), plain(description)  # a tab, a search result and a card hold no formula
         canonical = site_url + '/' + source.removesuffix('index.html')
         structured = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': canonical, 'description': description}
         if article:
@@ -252,7 +260,7 @@ def render_editorial(root, outputs, book, social_meta, json_ld):
                     closing = '</span>'
                 else:
                     closing = ''
-                paragraphs[-1] += '<sup class="cite">'+'<span aria-hidden="true">[</span>'+','.join(f'<a href="#source-{ref}" aria-label="Source {ref}: {esc(article["sources"][ref-1]["title"])}">{ref}</a>' for ref in section['source_refs'])+'<span aria-hidden="true">]</span></sup>'+closing
+                paragraphs[-1] += '<sup class="cite">'+'<span aria-hidden="true">[</span>'+','.join(f'<a href="#source-{ref}" aria-label="Source {ref}: {esc(plain(article["sources"][ref-1]["title"]))}">{ref}</a>' for ref in section['source_refs'])+'<span aria-hidden="true">]</span></sup>'+closing
             kicker = f'<p class="section-kicker">{esc(section["kicker"])}</p>' if section.get('kicker') else ''
             stats = ''
             if section.get('stats'):
@@ -267,7 +275,7 @@ def render_editorial(root, outputs, book, social_meta, json_ld):
                 head = ''.join(f'<th scope="col">{esc(c)}</th>' for c in table['columns'])
                 rows = ''.join('<tr>'+''.join((f'<th scope="row">{esc(c)}</th>' if k == 0 else f'<td>{esc(c)}</td>') for k, c in enumerate(r))+'</tr>' for r in table['rows'])
                 caption = f'<caption>{esc(table["caption"])}</caption>' if table.get('caption') else ''
-                body += f'<div class="article-table" role="region" aria-label="{esc(table.get("caption", section["heading"]))}" tabindex="0"><table>{caption}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+                body += f'<div class="article-table" role="region" aria-label="{esc(plain(table.get("caption", section["heading"])))}" tabindex="0"><table>{caption}<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
             if section.get('figure'):
                 body += figure_html(root, article['slug'], section['figure'])
             if section.get('asks'):
@@ -275,7 +283,7 @@ def render_editorial(root, outputs, book, social_meta, json_ld):
             body += '</section>'
         body += '<section class="article-sources"><h2>Sources &amp; further reading</h2><ol>'+''.join(f'<li id="source-{ref}"><a href="{esc(s["url"])}">{esc(s["title"])} ↗</a></li>' for ref, s in enumerate(article['sources'], 1))+'</ol></section>'
         if article.get('related_papers'):
-            body += '<section id="research-analysis"><h2>Read the research analysis</h2><ul>'+''.join(f'<li><a href="{relative(papers[pid]['path'], source)}">{esc(papers[pid]["title"])}</a></li>' for pid in article['related_papers'])+'</ul></section>'
+            body += '<section id="research-analysis"><h2>Read the research analysis</h2><ul>'+''.join(f'<li><a href="{relative(papers[pid]['path'], source)}">{esc(papers[pid].get("tex") or papers[pid]["title"])}</a></li>' for pid in article['related_papers'])+'</ul></section>'
         body += '</div></div></article>'
         if article.get('related_articles'):
             body += ('<section class="related-stories"><h2>Keep exploring</h2>'
@@ -293,6 +301,6 @@ def render_editorial(root, outputs, book, social_meta, json_ld):
     for article in published[:30]:
         url = site_url + '/' + article_path(article).removesuffix('index.html')
         stamp = date.fromisoformat(article['published'])
-        items += f'<item><title>{esc(article["title"])}</title><link>{url}</link><guid isPermaLink="true">{url}</guid><pubDate>{stamp:%a, %d %b %Y} 00:00:00 +0530</pubDate><category>{esc(TOPICS[article["topic"]])}</category><description>{esc(article["summary"])}</description></item>'
+        items += f'<item><title>{esc(plain(article["title"]))}</title><link>{url}</link><guid isPermaLink="true">{url}</guid><pubDate>{stamp:%a, %d %b %Y} 00:00:00 +0530</pubDate><category>{esc(TOPICS[article["topic"]])}</category><description>{esc(plain(article["summary"]))}</description></item>'
     outputs['news/articles/feed.xml'] = f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Quantum News | Quantum Research Center</title><link>{site_url}/news/articles/</link><description>Quantum news and explainers for curious readers.</description><language>en</language><atom:link href="{site_url}/news/articles/feed.xml" rel="self" type="application/rss+xml"/>{items}</channel></rss>\n'
     return {article_path(a): a.get('updated', a['published']) for a in published}

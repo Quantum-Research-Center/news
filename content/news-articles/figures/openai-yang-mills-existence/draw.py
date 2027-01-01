@@ -3,10 +3,13 @@
 Marks use classes from news/editorial.css (.fig-*) so the inlined SVG follows the site theme.
 """
 import math
+import sys
 from pathlib import Path
 from html import escape
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[3] / 'scripts'))
+from tex import plain  # noqa: E402
 
 
 def svg(width, height, body):
@@ -14,6 +17,8 @@ def svg(width, height, body):
 
 
 def text(x, y, s, cls='fig-text', anchor='start', extra=''):
+    if '\\(' in s:  # the page's MathJax sets the formulas (data-math); the plain text is the fallback
+        extra, s = f' data-math="{escape(s)}"' + extra, plain(s)
     return f'<text x="{x:.1f}" y="{y:.1f}" class="{cls}" text-anchor="{anchor}"{extra}>{escape(s)}</text>'
 
 
@@ -28,10 +33,10 @@ def ladder():
     W, H = 400, 404
     steps = [
         ('1  Lattice in a finite box', 'Wilson 1974: well defined, computable', 'known'),
-        ('2  Continuum limit, spacing → 0', 'short distances; asymptotic freedom', 'claimed'),
+        (r'2  Continuum limit, spacing \(\to0\)', 'short distances; asymptotic freedom', 'claimed'),
         ('3  Infinite volume, box → all space', 'long distances; no method was known', 'claimed'),
         ('4  Axioms of a quantum field theory', 'so a real-time quantum theory follows', 'unclear'),
-        ('5  Mass gap Δ > 0', 'every excitation costs energy', 'not'),
+        (r'5  Mass gap \(\Delta>0\)', 'every excitation costs energy', 'not'),
     ]
     style = {
         'known': ('fig-box', 'established before 2026'),
@@ -88,7 +93,7 @@ def running():
     mz = 91.19
     a_mz = alpha(mz)
     out.append(f'<circle cx="{X(math.log10(mz)):.1f}" cy="{Y(a_mz):.1f}" r="4.5" class="fig-fill-1"><title>About 0.118 at the Z boson mass, 91 GeV</title></circle>')
-    out.append(text(X(math.log10(mz)) - 6, Y(a_mz) + 24, f'≈ {a_mz:.3f} at 91 GeV', 'fig-label', 'end'))
+    out.append(text(X(math.log10(mz)) - 6, Y(a_mz) + 24, rf'\(\approx{a_mz:.3f}\) at 91 GeV', 'fig-label', 'end'))
     out.append(text(X(lo) + 10, Y(0.46), 'strong at long distances:', 'fig-label'))
     out.append(text(X(lo) + 10, Y(0.46) + 16, 'quarks bound into protons', 'fig-muted'))
     out.append(text(X(hi) - 4, Y(0.29), 'weak at short distances:', 'fig-label', 'end'))
@@ -116,10 +121,10 @@ def blocking():
                 out.append(f'<circle cx="{x + i * step:.1f}" cy="{y + j * step:.1f}" r="{r}" class="fig-node"/>')
         if n > 2:
             out.append(f'<rect x="{x}" y="{y}" width="{2 * step:.1f}" height="{2 * step:.1f}" class="fig-measure"><title>One block: its average becomes a single variable on the next lattice</title></rect>')
-        out.append(text(x + size / 2, y + size + 20, f'{n} × {n} cells', 'fig-muted', 'middle'))
+        out.append(text(x + size / 2, y + size + 20, rf'\({n}\times{n}\) cells', 'fig-muted', 'middle'))
         if p < 2:
             out.append(text(x + size + 18, y + size / 2 + 5, '→', 'fig-label', 'middle'))
-    out.append(text(20, 16, 'average 2 × 2 blocks, then repeat', 'fig-label'))
+    out.append(text(20, 16, r'average \(2\times2\) blocks, then repeat', 'fig-label'))
     return svg(W, H + 4, ''.join(out))
 
 

@@ -105,7 +105,8 @@ python3 -m unittest discover -s tests
 git status
 ```
 
-All must pass. `git status` must show changes only under `content/` (and in
+All must pass. The build stops at mathematics outside TeX and names the field: set
+it as TeX (NEWS.md, "Mathematics"). `git status` must show changes only under `content/` (and in
 `places.json` when a new page was given its places), because the pages are build
 output and git ignores them; an unexpected file means something went wrong. Then
 commit with the message `news: daily update TODAY` and push to `main` of this

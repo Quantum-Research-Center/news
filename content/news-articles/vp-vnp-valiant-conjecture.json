@@ -1,6 +1,6 @@
 {
   "slug": "vp-vnp-valiant-conjecture",
-  "title": "Two AI-written proofs claim VP ≠ VNP, the algebraic P versus NP",
+  "title": "Two AI-written proofs claim \\(\\mathsf{VP}\\ne\\mathsf{VNP}\\), the algebraic P versus NP",
   "summary": "On 23 November Anthropic and OpenAI each posted a proof, written by AI and formalized in Lean, that the permanent has no polynomial-size arithmetic circuit. If either is right, Valiant's 1979 conjecture is settled. What VP and VNP are, why the permanent is the test case, the strategy both proofs share, and what remains unchecked.",
   "banner": {
     "file": "banner.svg",
@@ -23,7 +23,7 @@
       "kicker": "The news",
       "heading": "Two proofs in one day",
       "paragraphs": [
-        "On 23 November 2026 Anthropic published a 70-page paper titled “VP ≠ VNP over every field”, with Claude listed as its only author, together with a Lean 4 formalization. Its README says the result “was discovered by an internal research Claude model”, that the paper and the Lean code “were written by AI models, and no human mathematician has checked the proof.” The same day OpenAI posted a 30-page preprint, “VP and VNP are different”, also with Lean code; its repository says its manuscripts were “produced by an unnamed internal OpenAI model”. On 24 November OpenAI followed with two longer preprints that it says subsume the first.",
+        "On 23 November 2026 Anthropic published a 70-page paper titled “\\(\\mathsf{VP}\\ne\\mathsf{VNP}\\) over every field”, with Claude listed as its only author, together with a Lean 4 formalization. Its README says the result “was discovered by an internal research Claude model”, that the paper and the Lean code “were written by AI models, and no human mathematician has checked the proof.” The same day OpenAI posted a 30-page preprint, “VP and VNP are different”, also with Lean code; its repository says its manuscripts were “produced by an unnamed internal OpenAI model”. On 24 November OpenAI followed with two longer preprints that it says subsume the first.",
         "Both claim to prove a conjecture Leslie Valiant made in 1979: the permanent of a matrix, unlike the determinant, cannot be computed by arithmetic circuits of polynomial size. This is the algebraic analogue of P versus NP. It is generally thought to be easier than P versus NP, but until now nobody could prove anything close to it.",
         "What are VP and VNP, why is the permanent the test case, and what exactly has Lean checked? The cards below take these one at a time. After them we compare the two claims."
       ],
@@ -300,7 +300,7 @@
   ],
   "sources": [
     {
-      "title": "Claude (Anthropic): VP ≠ VNP over every field (paper)",
+      "title": "Claude (Anthropic): \\(\\mathsf{VP}\\ne\\mathsf{VNP}\\) over every field (paper)",
       "url": "https://github.com/anthropics/formal-math/blob/main/vp-vnp/paper.pdf"
     },
     {
@@ -324,7 +324,7 @@
       "url": "https://github.com/openai/math/blob/main/lean/docs/379.md"
     },
     {
-      "title": "Anthropic: Statement.lean for VP ≠ VNP",
+      "title": "Anthropic: Statement.lean for \\(\\mathsf{VP}\\ne\\mathsf{VNP}\\)",
       "url": "https://github.com/anthropics/formal-math/blob/main/vp-vnp/Statement.lean"
     },
     {

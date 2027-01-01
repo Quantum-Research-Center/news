@@ -27,11 +27,11 @@
       ],
       "stats": [
         {
-          "value": "≤$200M",
+          "value": "\\(\\le\\)$200M",
           "label": "proposed Phase 2 contributions (CAD)"
         },
         {
-          "value": "≤$92M",
+          "value": "\\(\\le\\)$92M",
           "label": "Phase 1, four agreements (CAD)"
         },
         {

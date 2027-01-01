@@ -3,10 +3,13 @@
 Marks use classes from news/editorial.css (.fig-*) so the inlined SVG follows the site theme.
 Labels carrying data-tex are typeset by MathJax on the page; the plain text is the fallback.
 """
+import sys
 from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[3] / 'scripts'))
+from tex import plain  # noqa: E402
 
 
 def svg(width, height, body):
@@ -14,6 +17,8 @@ def svg(width, height, body):
 
 
 def text(x, y, s, cls='fig-text', anchor='start', extra=''):
+    if '\\(' in s:  # the page's MathJax sets the formulas (data-math); the plain text is the fallback
+        extra, s = f' data-math="{escape(s)}"' + extra, plain(s)
     return f'<text x="{x:.1f}" y="{y:.1f}" class="{cls}" text-anchor="{anchor}"{extra}>{escape(s)}</text>'
 
 
@@ -40,7 +45,7 @@ def circuit():
         for (x, y), lab in ((xs[i], f'x{i + 1}'), (ys[i], f'y{i + 1}')):
             out.append(f'<rect x="{x - 20}" y="{y - 14}" width="40" height="28" rx="4" class="fig-box"/>')
             out.append(tex(x, y + 5, lab, f'{lab[0]}_{lab[1]}', 'fig-label', 'middle'))
-    for (x, y), op, cls in [(p, '+', 'fig-box') for p in plus] + [(t1, '×', 'fig-box-claimed'), (t2, '×', 'fig-box-claimed')]:
+    for (x, y), op, cls in [(p, r'\(+\)', 'fig-box') for p in plus] + [(t1, r'\(\times\)', 'fig-box-claimed'), (t2, r'\(\times\)', 'fig-box-claimed')]:
         out.append(f'<circle cx="{x}" cy="{y}" r="18" class="{cls}"/>')
         out.append(text(x, y + 6, op, 'fig-label', 'middle', ' font-size="18"'))
     out.append(tex(320, 304, '(x1+y1)(x2+y2)(x3+y3)', r'(x_1+y_1)(x_2+y_2)(x_3+y_3)', 'fig-text', 'middle'))

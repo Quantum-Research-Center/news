@@ -6,31 +6,31 @@
 
   <!-- Hidden Oracle Box (Classical) -->
   <rect x="20" y="42" width="176" height="106" rx="6" class="fig-box"/>
-  <text x="108" y="64" class="fig-label" text-anchor="middle">Black-box input x</text>
-  <text x="108" y="82" class="fig-muted" text-anchor="middle">n hidden bits in {−1, +1}ⁿ</text>
+  <text x="108" y="64" class="fig-label" text-anchor="middle" data-math="Black-box input \(x\)">Black-box input x</text>
+  <text x="108" y="82" class="fig-muted" text-anchor="middle" data-math="\(n\) hidden bits in \(\{-1,+1\}^n\)">n hidden bits in {−1,+1}ⁿ</text>
   <rect x="34" y="96" width="26" height="24" rx="3" class="fig-node"/>
-  <text x="47" y="112" class="fig-text" text-anchor="middle">x₁</text>
+  <text x="47" y="112" class="fig-text" text-anchor="middle" data-math="\(x_1\)">x₁</text>
   <rect x="66" y="96" width="26" height="24" rx="3" class="fig-node"/>
-  <text x="79" y="112" class="fig-text" text-anchor="middle">x₂</text>
+  <text x="79" y="112" class="fig-text" text-anchor="middle" data-math="\(x_2\)">x₂</text>
   <rect x="98" y="96" width="28" height="24" rx="3" class="fig-box-claimed"/>
-  <text x="112" y="112" class="fig-label" text-anchor="middle">xᵢ</text>
+  <text x="112" y="112" class="fig-label" text-anchor="middle" data-math="\(x_i\)">xi</text>
   <text x="140" y="112" class="fig-muted" text-anchor="middle">⋯</text>
   <rect x="154" y="96" width="28" height="24" rx="3" class="fig-node"/>
-  <text x="168" y="112" class="fig-text" text-anchor="middle">xₙ</text>
+  <text x="168" y="112" class="fig-text" text-anchor="middle" data-math="\(x_n\)">xn</text>
   <text x="108" y="138" class="fig-muted" text-anchor="middle">1 query = reveal 1 box</text>
 
   <!-- Request / Response Arrows -->
   <line x1="196" y1="80" x2="278" y2="80" class="fig-line-1"/>
   <polygon points="204,76 196,80 204,84" class="fig-fill-1"/>
-  <text x="237" y="72" class="fig-muted" text-anchor="middle">ask index i</text>
+  <text x="237" y="72" class="fig-muted" text-anchor="middle" data-math="ask index \(i\)">ask index i</text>
 
   <line x1="196" y1="110" x2="278" y2="110" class="fig-line-2"/>
   <polygon points="270,106 278,110 270,114" class="fig-fill-2"/>
-  <text x="237" y="126" class="fig-muted" text-anchor="middle">return bit xᵢ</text>
+  <text x="237" y="126" class="fig-muted" text-anchor="middle" data-math="return bit \(x_i\)">return bit xi</text>
 
   <!-- Classical Decision Tree -->
   <rect x="282" y="42" width="338" height="106" rx="6" class="fig-box"/>
-  <text x="451" y="62" class="fig-label" text-anchor="middle">Adaptive decision tree (depth T queries)</text>
+  <text x="451" y="62" class="fig-label" text-anchor="middle" data-math="Adaptive decision tree (depth \(T\) queries)">Adaptive decision tree (depth T queries)</text>
   <line x1="335" y1="95" x2="405" y2="74" class="fig-link"/>
   <line x1="335" y1="95" x2="405" y2="118" class="fig-link"/>
   <line x1="405" y1="74" x2="475" y2="64" class="fig-link"/>
@@ -39,14 +39,14 @@
   <line x1="405" y1="118" x2="475" y2="130" class="fig-link"/>
 
   <circle cx="335" cy="95" r="14" class="fig-node"/>
-  <text x="335" y="99" class="fig-label" text-anchor="middle">xᵢ₁</text>
-  <text x="366" y="76" class="fig-muted" text-anchor="middle">+1</text>
-  <text x="366" y="124" class="fig-muted" text-anchor="middle">−1</text>
+  <text x="335" y="99" class="fig-label" text-anchor="middle" data-math="\(x_{i_1}\)">x_i_1</text>
+  <text x="366" y="76" class="fig-muted" text-anchor="middle" data-math="\(+1\)">+1</text>
+  <text x="366" y="124" class="fig-muted" text-anchor="middle" data-math="\(-1\)">−1</text>
 
   <circle cx="405" cy="74" r="13" class="fig-node"/>
-  <text x="405" y="78" class="fig-text" text-anchor="middle">xᵢ₂</text>
+  <text x="405" y="78" class="fig-text" text-anchor="middle" data-math="\(x_{i_2}\)">x_i_2</text>
   <circle cx="405" cy="118" r="13" class="fig-node"/>
-  <text x="405" y="122" class="fig-text" text-anchor="middle">xᵢ₃</text>
+  <text x="405" y="122" class="fig-text" text-anchor="middle" data-math="\(x_{i_3}\)">x_i_3</text>
 
   <rect x="475" y="55" width="32" height="18" rx="3" class="fig-box-claimed"/>
   <text x="491" y="68" class="fig-muted" text-anchor="middle">out</text>
@@ -59,18 +59,18 @@
 
   <text x="562" y="90" class="fig-muted" text-anchor="middle">Follows 1 path:</text>
   <text x="562" y="106" class="fig-muted" text-anchor="middle">learns at most</text>
-  <text x="562" y="122" class="fig-label" text-anchor="middle">T bits of x</text>
+  <text x="562" y="122" class="fig-label" text-anchor="middle" data-math="\(T\) bits of \(x\)">T bits of x</text>
 
   <!-- Divider -->
   <line x1="20" y1="166" x2="620" y2="166" class="fig-grid"/>
 
   <!-- Panel 2: Quantum Query Circuit -->
-  <text x="20" y="192" class="fig-label" text-anchor="start">2  Quantum query circuit: T oracle calls interleaved with unitary gates</text>
+  <text x="20" y="192" class="fig-label" text-anchor="start" data-math="2  Quantum query circuit: \(T\) oracle calls interleaved with unitary gates">2  Quantum query circuit: T oracle calls interleaved with unitary gates</text>
 
   <!-- Input state labels -->
-  <text x="36" y="232" class="fig-label" text-anchor="end">|i⟩</text>
-  <text x="36" y="264" class="fig-label" text-anchor="end">|b⟩</text>
-  <text x="36" y="296" class="fig-label" text-anchor="end">|w⟩</text>
+  <text x="36" y="232" class="fig-label" text-anchor="end" data-math="\(\ket{i}\)">|i⟩</text>
+  <text x="36" y="264" class="fig-label" text-anchor="end" data-math="\(\ket{b}\)">|b⟩</text>
+  <text x="36" y="296" class="fig-label" text-anchor="end" data-math="\(\ket{w}\)">|w⟩</text>
 
   <!-- Three horizontal circuit wires -->
   <line x1="44" y1="228" x2="430" y2="228" class="fig-link"/>
@@ -79,21 +79,21 @@
 
   <!-- U_0 Gate -->
   <rect x="58" y="212" width="42" height="96" rx="5" class="fig-box"/>
-  <text x="79" y="264" class="fig-label" text-anchor="middle">U₀</text>
+  <text x="79" y="264" class="fig-label" text-anchor="middle" data-math="\(U_0\)">U₀</text>
 
   <!-- O_x Gate 1 -->
   <rect x="116" y="212" width="48" height="64" rx="5" class="fig-box-claimed"/>
-  <text x="140" y="242" class="fig-label" text-anchor="middle">Oₓ</text>
-  <text x="140" y="258" class="fig-muted" text-anchor="middle">·xᵢ</text>
+  <text x="140" y="242" class="fig-label" text-anchor="middle" data-math="\(O_x\)">Ox</text>
+  <text x="140" y="258" class="fig-muted" text-anchor="middle" data-math="\(\cdot x_i\)">·xi</text>
 
   <!-- U_1 Gate -->
   <rect x="180" y="212" width="42" height="96" rx="5" class="fig-box"/>
-  <text x="201" y="264" class="fig-label" text-anchor="middle">U₁</text>
+  <text x="201" y="264" class="fig-label" text-anchor="middle" data-math="\(U_1\)">U₁</text>
 
   <!-- O_x Gate 2 -->
   <rect x="238" y="212" width="48" height="64" rx="5" class="fig-box-claimed"/>
-  <text x="262" y="242" class="fig-label" text-anchor="middle">Oₓ</text>
-  <text x="262" y="258" class="fig-muted" text-anchor="middle">·xᵢ</text>
+  <text x="262" y="242" class="fig-label" text-anchor="middle" data-math="\(O_x\)">Ox</text>
+  <text x="262" y="258" class="fig-muted" text-anchor="middle" data-math="\(\cdot x_i\)">·xi</text>
 
   <!-- Dots -->
   <rect x="296" y="210" width="28" height="100" class="fig-bg"/>
@@ -101,12 +101,12 @@
 
   <!-- O_x Gate T -->
   <rect x="332" y="212" width="48" height="64" rx="5" class="fig-box-claimed"/>
-  <text x="356" y="242" class="fig-label" text-anchor="middle">Oₓ</text>
-  <text x="356" y="258" class="fig-muted" text-anchor="middle">·xᵢ</text>
+  <text x="356" y="242" class="fig-label" text-anchor="middle" data-math="\(O_x\)">Ox</text>
+  <text x="356" y="258" class="fig-muted" text-anchor="middle" data-math="\(\cdot x_i\)">·xi</text>
 
   <!-- U_T Gate -->
   <rect x="394" y="212" width="42" height="96" rx="5" class="fig-box"/>
-  <text x="415" y="264" class="fig-label" text-anchor="middle">U_T</text>
+  <text x="415" y="264" class="fig-label" text-anchor="middle" data-math="\(U_T\)">UT</text>
 
   <!-- Measurement box -->
   <line x1="436" y1="228" x2="454" y2="228" class="fig-link"/>
@@ -119,19 +119,19 @@
   <polygon points="508,224 516,228 508,232" class="fig-fill-2"/>
 
   <rect x="518" y="206" width="102" height="104" rx="6" class="fig-box-claimed"/>
-  <text x="569" y="228" class="fig-label" text-anchor="middle">Output P(x)</text>
+  <text x="569" y="228" class="fig-label" text-anchor="middle" data-math="Output \(P(x)\)">Output P(x)</text>
   <text x="569" y="248" class="fig-text" text-anchor="middle">Polynomial</text>
-  <text x="569" y="266" class="fig-label" text-anchor="middle">deg(P) ≤ 2T</text>
-  <text x="569" y="286" class="fig-muted" text-anchor="middle">0 ≤ P(x) ≤ 1</text>
-  <text x="569" y="301" class="fig-muted" text-anchor="middle">for all x ∈ {±1}ⁿ</text>
+  <text x="569" y="266" class="fig-label" text-anchor="middle" data-math="\(\deg(P)\le2T\)">deg(P)≤2T</text>
+  <text x="569" y="286" class="fig-muted" text-anchor="middle" data-math="\(0\le P(x)\le1\)">0≤P(x)≤1</text>
+  <text x="569" y="301" class="fig-muted" text-anchor="middle" data-math="for all \(x\in\{\pm1\}^n\)">for all x∈{±1}ⁿ</text>
 
   <!-- Bottom annotation strip -->
   <text x="79" y="328" class="fig-muted" text-anchor="middle">superpose</text>
   <text x="140" y="328" class="fig-muted" text-anchor="middle">query 1</text>
   <text x="201" y="328" class="fig-muted" text-anchor="middle">interfere</text>
   <text x="262" y="328" class="fig-muted" text-anchor="middle">query 2</text>
-  <text x="356" y="328" class="fig-muted" text-anchor="middle">query T</text>
-  <text x="474" y="328" class="fig-muted" text-anchor="middle">|ψ_T|²</text>
-  <text x="320" y="348" class="fig-muted" text-anchor="middle">Beals et al. (1998): T oracle calls add degree ≤ T to amplitudes; squaring amplitudes at measurement yields degree d ≤ 2T</text>
+  <text x="356" y="328" class="fig-muted" text-anchor="middle" data-math="query \(T\)">query T</text>
+  <text x="474" y="328" class="fig-muted" text-anchor="middle" data-math="\(|\psi_T|^2\)">|ψT|²</text>
+  <text x="320" y="348" class="fig-muted" text-anchor="middle" data-math="Beals et al. (1998): \(T\) oracle calls add degree \(\le T\) to amplitudes; squaring amplitudes at measurement yields degree \(d\le2T\)" data-max-width="616">Beals et al. (1998): T oracle calls add degree ≤T to amplitudes; squaring amplitudes at measurement yields degree d≤2T</text>
 </svg>
 

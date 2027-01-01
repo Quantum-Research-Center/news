@@ -20,6 +20,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
+from tex import plain  # noqa: E402
 CONFIG = ROOT / 'scripts/editorial/config.json'
 WORK = ROOT / 'content/.production'
 
@@ -410,7 +411,7 @@ def youtube(folder, package, url):
         'grant_type': 'refresh_token'}).encode()
     with request('https://oauth2.googleapis.com/token', form, content_type='application/x-www-form-urlencoded') as r:
         token = json.load(r)['access_token']
-    description = package['article']['summary'] + '\n\nRead the article: ' + url + '\n\nAI-generated narration.\n\nSources:\n'
+    description = plain(package['article']['summary']) + '\n\nRead the article: ' + url + '\n\nAI-generated narration.\n\nSources:\n'
     description += '\n'.join(s['url'] for s in package['article']['sources'])
     if len(description) > 5000:
         raise ValueError('YouTube description exceeds 5000 characters.')

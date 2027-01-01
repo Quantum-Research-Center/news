@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT), str(ROOT / 'scripts')]
 import frame  # noqa: E402
 from news_page import TABS, document  # noqa: E402
+from tex import plain  # noqa: E402
 from news_articles import article_path, load_articles, render_editorial  # noqa: E402
 
 # Old addresses inside news of pages that now live elsewhere in it: site path -> site path. (The site forwards the
@@ -57,10 +58,9 @@ def json_ld(data):
 
 
 def social_meta(title, description, url, kind):
-    # Link previews (Open Graph / Twitter); TeX delimiters read badly in a preview card.
-    text = re.sub(r'\\[()\[\]]', '', description)
+    # Link previews (Open Graph / Twitter), which set no formula: the callers pass plain text.
     return (f'<meta property="og:type" content="{kind}"><meta property="og:site_name" content="Quantum Research Center">'
-            f'<meta property="og:title" content="{esc(title + " | Quantum Research Center")}"><meta property="og:description" content="{esc(text)}">'
+            f'<meta property="og:title" content="{esc(title + " | Quantum Research Center")}"><meta property="og:description" content="{esc(description)}">'
             f'<meta property="og:url" content="{esc(url)}"><meta name="twitter:card" content="summary">')
 
 
@@ -208,7 +208,9 @@ def manifest(outputs):
         entry = {'href': href, 'title': title, 'kind': 'list' if href == 'index.html' else 'page'}
         if name in articles:
             a = articles[name]
-            entry.update(kind='news', title=a['title'], date=a['published'], lastmod=a.get('updated', a['published']))
+            entry.update(kind='news', title=plain(a['title']), date=a['published'], lastmod=a.get('updated', a['published']))
+            if plain(a['title']) != a['title']:
+                entry['tex'] = a['title']  # the title as a page sets it
             if a.get('related_papers'):
                 entry['papers'] = a['related_papers']  # the paper's page links the article
         if walk.get(href):

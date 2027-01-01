@@ -32,7 +32,7 @@
           "label": "question posed by the Horodeckis"
         },
         {
-          "value": "8 × 8",
+          "value": "\\(8\\times8\\)",
           "label": "local dimensions of the new state"
         },
         {
@@ -127,7 +127,7 @@
         "rows": [
           [
             "\\(J+Q\\succeq0\\)",
-            "with the next condition, the real map exceeds the stand-in for all n",
+            "with the next condition, the real map exceeds the stand-in for all \\(n\\)",
             "smallest eigenvalue 12.49"
           ],
           [
@@ -146,7 +146,7 @@
             "zero to \\(3\\times10^{-14}\\)"
           ]
         ],
-        "caption": "The four conditions on the certificate matrix Q and our double-precision check of each. The 64-dimensional kernel of J − Q is exactly the one the fourth condition forces."
+        "caption": "The four conditions on the certificate matrix \\(Q\\) and our double-precision check of each. The 64-dimensional kernel of \\(J-Q\\) is exactly the one the fourth condition forces."
       },
       "source_refs": [
         1,
@@ -213,7 +213,7 @@
       "url": "https://doi.org/10.1103/PhysRevLett.77.1413"
     },
     {
-      "title": "M. Horodecki, P. Horodecki and R. Horodecki: Inseparable two spin-1/2 density matrices can be distilled to a singlet form (1997)",
+      "title": "M. Horodecki, P. Horodecki and R. Horodecki: Inseparable two spin-\\(1/2\\) density matrices can be distilled to a singlet form (1997)",
       "url": "https://doi.org/10.1103/PhysRevLett.78.574"
     },
     {

@@ -34,7 +34,7 @@
         },
         {
           "value": "7",
-          "label": "upper bound from counting, d + 1"
+          "label": "upper bound from counting, \\(d+1\\)"
         },
         {
           "value": "3",
@@ -73,7 +73,7 @@
     },
     {
       "card": true,
-      "heading": "Why can there be at most d + 1?",
+      "heading": "Why can there be at most \\(d+1\\)?",
       "paragraphs": [
         "Count parameters. A density matrix in dimension \\(d\\) has \\(d^2-1\\) real parameters, and measuring in one basis reveals \\(d-1\\) independent probabilities. Unbiased measurements reveal non-overlapping information, which can be made exact. Give each basis vector \\(b\\) the traceless matrix \\(bb^*-I/d\\). A short calculation gives \\[ \\operatorname{tr}\\bigl[(bb^*-\\tfrac Id)(cc^*-\\tfrac Id)\\bigr]=|\\langle b,c\\rangle|^2-\\tfrac1d, \\] so unbiased bases span mutually orthogonal \\((d-1)\\)-dimensional subspaces of the \\((d^2-1)\\)-dimensional space of traceless Hermitian matrices. At most \\((d^2-1)/(d-1)=d+1\\) of them fit. A complete set of \\(d+1\\) fills the space exactly, so its outcome statistics determine any state.",
         "In dimension six the bound is seven. In 2013 Michael Weiner proved that any \\(d\\) mutually unbiased bases can always be completed to \\(d+1\\). So before this autumn the possible answers in dimension six were 3, 4, 5 or 7."
@@ -232,7 +232,7 @@
       "url": "https://arxiv.org/abs/2611.06917"
     },
     {
-      "title": "Yang, Liu, Li and Deng: No complete set of mutually unbiased bases in C^6 without Fourier vanishing",
+      "title": "Yang, Liu, Li and Deng: No complete set of mutually unbiased bases in \\(\\mathbb{C}^6\\) without Fourier vanishing",
       "url": "https://arxiv.org/abs/2611.19809"
     },
     {

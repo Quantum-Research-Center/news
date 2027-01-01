@@ -3,10 +3,13 @@
 Marks use classes from news/editorial.css (.fig-*) so the inlined SVG follows the site theme.
 Labels carrying data-tex are typeset by MathJax on the page; the plain text is the fallback.
 """
+import sys
 from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[3] / 'scripts'))
+from tex import plain  # noqa: E402
 
 # Best published upper bounds on omega (year, bound). Values before 2026 from the standard literature;
 # 2026 values from OpenAI's September and October preprints.
@@ -20,6 +23,8 @@ def svg(width, height, body):
 
 
 def text(x, y, s, cls='fig-text', anchor='start', extra=''):
+    if '\\(' in s:  # the page's MathJax sets the formulas (data-math); the plain text is the fallback
+        extra, s = f' data-math="{escape(s)}"' + extra, plain(s)
     return f'<text x="{x:.1f}" y="{y:.1f}" class="{cls}" text-anchor="{anchor}"{extra}>{escape(s)}</text>'
 
 
@@ -59,7 +64,7 @@ def history():
     out.append(text(X(1971), Y(2.807) - 8, 'Strassen 1969: 2.807', 'fig-text'))
     out.append(text(X(1991), Y(2.3755) - 30, 'Coppersmith–Winograd 1990: 2.376', 'fig-text'))
     out.append(text(X(2024) - 4, Y(2.3713) + 20, '2024: 2.371', 'fig-text', 'end'))
-    out.append(text(X(2026.75) - 8, Y(2.25) + 18, 'OpenAI, Oct 2026: 9/4', 'fig-label', 'end'))
+    out.append(text(X(2026.75) - 8, Y(2.25) + 18, r'OpenAI, Oct 2026: \(9/4\)', 'fig-label', 'end'))
     out.append(tex(X(1972), Y(2.0) - 8, 'trivial lower bound: the n^2 outputs must be written', r'\text{trivial lower bound: the } n^2 \text{ outputs must be written}', 'fig-muted'))
     out.append(text(X(2026.9) - 8, Y(2.12), 'claimed', 'fig-muted', 'end'))
     out.append(text(X(2026.9) - 8, Y(2.12) + 14, 'Nov 2026', 'fig-muted', 'end'))
@@ -74,7 +79,7 @@ def wires():
 
     def site(x, y, name):
         out.append(f'<circle cx="{x}" cy="{y}" r="19" class="fig-node"/>')
-        out.append(text(x, y + 5, name, 'fig-label', 'middle'))
+        out.append(text(x, y + 5, rf'\({name}\)', 'fig-label', 'middle'))
 
     A, B, C = (90, 200), (250, 200), (170, 62)
     for (p, q, lab, dx, dy) in ((A, B, 'j', 0, 22), (B, C, 'k', 18, 0), (C, A, 'i', -18, 0)):
@@ -83,7 +88,7 @@ def wires():
         out.append(tex(mx, my + 4, lab, lab, 'fig-label', 'middle'))
     for p, n in ((A, 'A'), (B, 'B'), (C, 'C')):
         site(*p, n)
-    out.append(text(170, 246, 'three wires, n values each', 'fig-muted', 'middle'))
+    out.append(text(170, 246, r'three wires, \(n\) values each', 'fig-muted', 'middle'))
 
     hub = (470, 150)
     A2, B2, C2 = (390, 200), (550, 200), (470, 62)
@@ -93,8 +98,8 @@ def wires():
     out.append(tex(hub[0] + 14, hub[1] - 2, 'l', r'\ell', 'fig-label'))
     for p, n in ((A2, 'A'), (B2, 'B'), (C2, 'C')):
         site(*p, n)
-    out.append(text(470, 246, 'one shared label, r values', 'fig-muted', 'middle'))
-    out.append(text(320, 140, '≤', 'fig-label', 'middle', ' font-size="22"'))
+    out.append(text(470, 246, r'one shared label, \(r\) values', 'fig-muted', 'middle'))
+    out.append(text(320, 140, r'\(\le\)', 'fig-label', 'middle', ' font-size="22"'))
     return svg(W, H, ''.join(out))
 
 

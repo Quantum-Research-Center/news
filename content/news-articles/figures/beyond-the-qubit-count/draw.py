@@ -3,11 +3,13 @@
 Marks use the .fig-* classes in news/editorial.css so the inlined SVG follows the site theme.
 """
 import math
+import sys
 from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SUP = str.maketrans('-0123456789', '⁻⁰¹²³⁴⁵⁶⁷⁸⁹')
+sys.path.insert(0, str(HERE.parents[3] / 'scripts'))
+from tex import plain  # noqa: E402
 
 
 def svg(w, h, body):
@@ -15,6 +17,8 @@ def svg(w, h, body):
 
 
 def text(x, y, s, cls='fig-text', anchor='start', extra=''):
+    if '\\(' in s:  # the page's MathJax sets the formulas (data-math); the plain text is the fallback
+        extra, s = f' data-math="{escape(s)}"' + extra, plain(s)
     return f'<text x="{x:.1f}" y="{y:.1f}" class="{cls}" text-anchor="{anchor}"{extra}>{escape(s)}</text>'
 
 
@@ -36,9 +40,9 @@ def compounding():
         out.append(f'<line x1="{x0}" x2="{x1}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="fig-grid"/>')
         out.append(text(x0 - 8, Y(v) + 4, f'{v:g}', 'fig-muted', 'end'))
     for e in range(1, 11, 3):
-        out.append(text(X(e), y0 + 18, '10' + str(e).translate(SUP), 'fig-muted', 'middle'))
+        out.append(text(X(e), y0 + 18, rf'\(10^{{{e}}}\)', 'fig-muted', 'middle'))
     out.append(f'<path d="M{x0},{y1} V{y0} H{x1}" class="fig-axis"/>')
-    out.append(text((x0 + x1) / 2, H - 8, 'number of operations N (logarithmic scale)', 'fig-muted', 'middle'))
+    out.append(text((x0 + x1) / 2, H - 8, r'number of operations \(N\) (logarithmic scale)', 'fig-muted', 'middle'))
     out.append(text(14, (y0 + y1) / 2, 'chance no error occurs', 'fig-muted', 'middle', f' transform="rotate(-90 14 {(y0 + y1) / 2:.1f})"'))
     es = [lo + i * (hi - lo) / 300 for i in range(301)]
     # each label sits where its curve crosses a chosen height, staggered so labels do not collide
@@ -64,14 +68,14 @@ def suppression():
     out = []
     for e in (0, -3, -6, -9):
         out.append(f'<line x1="{x0}" x2="{x1}" y1="{Y(e):.1f}" y2="{Y(e):.1f}" class="fig-grid"/>')
-        out.append(text(x0 - 8, Y(e) + 4, '1' if e == 0 else '10' + str(e).translate(SUP), 'fig-muted', 'end'))
+        out.append(text(x0 - 8, Y(e) + 4, r'\(1\)' if e == 0 else rf'\(10^{{{e}}}\)', 'fig-muted', 'end'))
     for d in (3, 15, 27, 39, 51):
         out.append(text(X(d), y0 + 18, str(d), 'fig-muted', 'middle'))
     out.append(f'<path d="M{x0},{y1} V{y0} H{x1}" class="fig-axis"/>')
-    out.append(text((x0 + x1) / 2, H - 8, 'code distance d', 'fig-muted', 'middle'))
-    out.append(text(14, (y0 + y1) / 2, 'logical error, relative to d = 3', 'fig-muted', 'middle', f' transform="rotate(-90 14 {(y0 + y1) / 2:.1f})"'))
+    out.append(text((x0 + x1) / 2, H - 8, r'code distance \(d\)', 'fig-muted', 'middle'))
+    out.append(f'<g transform="rotate(-90 14 {(y0 + y1) / 2:.1f})">' + text(14, (y0 + y1) / 2, r'logical error, relative to \(d=3\)', 'fig-muted', 'middle') + '</g>')
     out.append(path([(x0, Y(-9)), (x1, Y(-9))], 'fig-ref', 'a billionfold reduction'))
-    for lam, cls, label in ((2.14, 'fig-line-1', 'Λ ≈ 2.1 per step'), (12, 'fig-line-2', 'Λ ≈ 12 per step')):
+    for lam, cls, label in ((2.14, 'fig-line-1', r'\(\Lambda\approx2.1\) per step'), (12, 'fig-line-2', r'\(\Lambda\approx12\) per step')):
         e = lambda d: -(d - 3) / 2 * math.log10(lam)
         dmax = min(dhi, 3 + 2 * 10 / math.log10(lam))
         measured = [(X(d), Y(e(d))) for d in (3, 5, 7)]
@@ -83,7 +87,7 @@ def suppression():
                         f'extrapolation at suppression factor {lam}, assuming the trend continues'))
         need = 3 + 2 * math.ceil(9 / math.log10(lam))
         out.append(f'<circle cx="{X(need):.1f}" cy="{Y(e(need)):.1f}" r="4.5" class="fig-hollow"><title>about d = {need} for a billionfold reduction</title></circle>')
-        out.append(text(X(need) + (10 if lam > 3 else -10), Y(-9) + (24 if lam > 3 else -12), f'{label}: d ≈ {need}', 'fig-label', 'start' if lam > 3 else 'end'))
+        out.append(text(X(need) + (10 if lam > 3 else -10), Y(-9) + (24 if lam > 3 else -12), rf'{label}: \(d\approx{need}\)', 'fig-label', 'start' if lam > 3 else 'end'))
     return svg(W, H, ''.join(out))
 
 

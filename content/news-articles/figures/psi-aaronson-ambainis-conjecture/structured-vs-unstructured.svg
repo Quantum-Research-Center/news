@@ -15,20 +15,20 @@
 
   <!-- Period arrow -->
   <line x1="78" y1="86" x2="208" y2="86" class="fig-measure"/>
-  <text x="143" y="83" class="fig-label" text-anchor="middle">hidden period r: xᵢ₊ᵣ = xᵢ</text>
+  <text x="143" y="83" class="fig-label" text-anchor="middle" data-math="hidden period \(r\): \(x_{i+r}=x_i\)">hidden period r: x_i+r=xi</text>
 
   <!-- Single bit flip escaping promise -->
   <line x1="168" y1="136" x2="168" y2="196" class="fig-line-2"/>
   <polygon points="164,188 168,196 172,188" class="fig-fill-2"/>
   <circle cx="168" cy="204" r="6" class="fig-hollow"/>
-  <text x="168" y="224" class="fig-label" text-anchor="middle">Flip 1 bit (xᵢ ↦ −xᵢ): forbidden!</text>
-  <text x="164" y="244" class="fig-muted" text-anchor="middle">Breaks global periodicity, so P(x) does not</text>
+  <text x="168" y="224" class="fig-label" text-anchor="middle" data-math="Flip 1 bit (\(x_i\mapsto-x_i\)): forbidden!">Flip 1 bit (xi↦−xi): forbidden!</text>
+  <text x="164" y="244" class="fig-muted" text-anchor="middle" data-math="Breaks global periodicity, so \(P(x)\) does not">Breaks global periodicity, so P(x) does not</text>
   <text x="164" y="260" class="fig-muted" text-anchor="middle">have to stay in [0, 1] outside the promise.</text>
   <text x="164" y="278" class="fig-label" text-anchor="middle">Exponential quantum speedup possible</text>
 
   <!-- Right Panel: Unstructured Hypercube {−1, +1}^n -->
   <rect x="330" y="18" width="292" height="274" rx="6" class="fig-box"/>
-  <text x="476" y="42" class="fig-label" text-anchor="middle">2  Unstructured inputs on all of {−1, +1}ⁿ</text>
+  <text x="476" y="42" class="fig-label" text-anchor="middle" data-math="2  Unstructured inputs on all of \(\{-1,+1\}^n\)">2  Unstructured inputs on all of {−1,+1}ⁿ</text>
   <text x="476" y="60" class="fig-muted" text-anchor="middle">Every bit-string is a valid input to the circuit</text>
 
   <!-- 3D Hypercube illustration -->
@@ -61,14 +61,14 @@
   <circle cx="428" cy="150" r="6" class="fig-fill-2"/>
   <circle cx="508" cy="150" r="6" class="fig-fill-1"/>
 
-  <text x="558" y="106" class="fig-label" text-anchor="middle">0 ≤ P(x) ≤ 1</text>
-  <text x="558" y="124" class="fig-muted" text-anchor="middle">at all 2ⁿ</text>
+  <text x="558" y="106" class="fig-label" text-anchor="middle" data-math="\(0\le P(x)\le1\)">0≤P(x)≤1</text>
+  <text x="558" y="124" class="fig-muted" text-anchor="middle" data-math="at all \(2^n\)">at all 2ⁿ</text>
   <text x="558" y="140" class="fig-muted" text-anchor="middle">corners</text>
 
   <text x="476" y="204" class="fig-label" text-anchor="middle">Flip any bit: still a valid input!</text>
-  <text x="476" y="224" class="fig-muted" text-anchor="middle">Capping a degree-2T polynomial at all 2ⁿ</text>
-  <text x="476" y="240" class="fig-muted" text-anchor="middle">corners forces some bit xᵢ to have large</text>
-  <text x="476" y="256" class="fig-muted" text-anchor="middle">influence Infᵢ[P] ≥ poly(Var(P)/T).</text>
-  <text x="476" y="278" class="fig-label" text-anchor="middle">Classical poly(T) simulation on most inputs</text>
+  <text x="476" y="224" class="fig-muted" text-anchor="middle" data-math="Capping a degree-\(2T\) polynomial at all \(2^n\)">Capping a degree-2T polynomial at all 2ⁿ</text>
+  <text x="476" y="240" class="fig-muted" text-anchor="middle" data-math="corners forces some bit \(x_i\) to have large">corners forces some bit xi to have large</text>
+  <text x="476" y="256" class="fig-muted" text-anchor="middle" data-math="influence \(\mathrm{Inf}_i[P]\ge\mathrm{poly}(\mathrm{Var}(P)/T)\).">influence Infi[P]gepoly(Var(P)/T).</text>
+  <text x="476" y="278" class="fig-label" text-anchor="middle" data-math="Classical \(\mathrm{poly}(T)\) simulation on most inputs">Classical poly(T) simulation on most inputs</text>
 </svg>
 

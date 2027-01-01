@@ -1,7 +1,7 @@
 {
   "slug": "matrix-multiplication-exponent-nine-fourths",
-  "title": "OpenAI claims the matrix multiplication exponent is exactly 9/4",
-  "summary": "OpenAI proved in October that matrices can be multiplied in about n^2.25 operations, and four independent groups have since reproved it. Now it claims the matching lower bound: no arithmetic circuit can do better. What the exponent measures, how each bound works, and what has been checked.",
+  "title": "OpenAI claims the matrix multiplication exponent is exactly \\(9/4\\)",
+  "summary": "OpenAI proved in October that matrices can be multiplied in about \\(n^{2.25}\\) operations, and four independent groups have since reproved it. Now it claims the matching lower bound: no arithmetic circuit can do better. What the exponent measures, how each bound works, and what has been checked.",
   "banner": {
     "file": "banner.svg",
     "alt": "Illustration: three grids of squares with a highlighted column, row and product cell, beside three circles joined to one central dot inside a dashed triangle."
@@ -11,7 +11,7 @@
     "OpenAI's October preprint proved \\(\\omega\\le 9/4\\). Four independent groups have since published proofs or extensions, including versions valid over every field.",
     "On 24 November OpenAI claimed the matching lower bound: every arithmetic circuit for the \\(n\\times n\\) product needs at least \\(n^{9/4}/2\\) multiplications or divisions. That would make \\(\\omega\\) exactly \\(9/4\\) and rule out the long-held hope that \\(\\omega=2\\).",
     "The lower bound has not been independently reviewed. Its Lean proof covers circuits without division, not the full theorem.",
-    "Neither bound changes practical computing. The 9/4 construction is asymptotic, and real libraries still use the schoolbook or Strassen methods."
+    "Neither bound changes practical computing. The \\(9/4\\) construction is asymptotic, and real libraries still use the schoolbook or Strassen methods."
   ],
   "author": "Quantum Research Center",
   "published": "2026-11-26",
@@ -37,7 +37,7 @@
           "label": "best upper bound before 2026"
         },
         {
-          "value": "9/4",
+          "value": "\\(9/4\\)",
           "label": "claimed exact exponent"
         },
         {
@@ -65,7 +65,7 @@
     },
     {
       "card": true,
-      "heading": "How can anything beat n³?",
+      "heading": "How can anything beat \\(n^3\\)?",
       "paragraphs": [
         "In 1969 Strassen found that two \\(2\\times2\\) matrices can be multiplied with 7 multiplications instead of 8, at the price of more additions. For example he forms \\(m_1=(a_{11}+a_{22})(b_{11}+b_{22})\\) and recovers all four entries from seven such products. The trick works for blocks too, since it never uses commutativity: split an \\(n\\times n\\) matrix into four blocks and recurse. Then the cost satisfies \\(T(n)=7\\,T(n/2)+O(n^2)\\), which gives \\(n^{\\log_2 7}\\approx n^{2.807}\\).",
         "The lesson is that only multiplications matter in the exponent, because additions of blocks are cheap. The least number of multiplications in such a scheme is the rank of the matrix multiplication tensor \\[ T_n=\\sum_{i,j,k=1}^{n} e_{ij}\\otimes e_{jk}\\otimes e_{ki}, \\] which has one term for each product \\(a_{ij}b_{jk}\\) contributing to \\(c_{ik}\\). Strassen showed that the rank of \\(T_2\\) is at most 7. Because \\(T_n\\otimes T_m=T_{nm}\\), a saving at one size can be reused at every larger size, and \\(\\omega=\\inf_n\\log_n R(T_n)\\). Every bound in the chart below is, at heart, a cleverer bound on this rank."
@@ -94,7 +94,7 @@
     },
     {
       "card": true,
-      "heading": "Where does 9/4 come from?",
+      "heading": "Where does \\(9/4\\) come from?",
       "paragraphs": [
         "OpenAI's October proof does not attack matrices head on. It studies multiplying polynomials, which is far better understood. Multiplying a polynomial with \\(a\\) coefficients by one with \\(b\\) coefficients gives \\(a+b-1\\) coefficients, and interpolation does it with only \\(a+b-1\\) multiplications.",
         "The bridge is Strassen's asymptotic spectrum: functions \\(\\lambda\\) on tensors that add over direct sums, multiply over tensor products, never increase under linear maps, and send the single product \\(xyz\\) to 1. Asymptotic rank is the largest value any such \\(\\lambda\\) can take. For each \\(\\lambda\\), \\(\\lambda(T_n)=n^{3t}\\) for some \\(t\\), so it suffices to show \\(t\\le\\tfrac34\\) for every \\(\\lambda\\). The paper measures polynomial multiplication with a profile \\(P(a,b)\\) built from \\(\\lambda\\). Interpolation gives \\(P(a,b)\\le(a+b-1)^{1/t}\\). A new construction that separates blocks sharing a tensor leg gives \\(P(a,3h+a-1)\\ge3P(a,h)\\), and with \\(P(1,b)=b\\) this forces \\(P(a,a)\\ge a^{4/3}\\). Hence \\(a^{4/3}\\le(2a-1)^{1/t}\\) for every \\(a\\), so \\(t\\le\\tfrac34\\) and \\(\\omega\\le 3t=\\tfrac94\\).",
@@ -206,7 +206,7 @@
       "url": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf"
     },
     {
-      "title": "OpenAI: An upper bound of 9/4 for the matrix multiplication exponent (2 October 2026)",
+      "title": "OpenAI: An upper bound of \\(9/4\\) for the matrix multiplication exponent (2 October 2026)",
       "url": "https://github.com/openai/math/blob/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf"
     },
     {
@@ -218,7 +218,7 @@
       "url": "https://arxiv.org/abs/2610.30054"
     },
     {
-      "title": "Doğan, Lysikov, Sakabe and Walter: Tensor value and the 9/4 bound for matrix multiplication",
+      "title": "Doğan, Lysikov, Sakabe and Walter: Tensor value and the \\(9/4\\) bound for matrix multiplication",
       "url": "https://arxiv.org/abs/2611.09716"
     },
     {

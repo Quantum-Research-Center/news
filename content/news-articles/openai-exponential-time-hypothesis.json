@@ -117,7 +117,7 @@
       }
     },
     {
-      "heading": "Step three: work back to T = 0 by interpolation",
+      "heading": "Step three: work back to \\(T=0\\) by interpolation",
       "paragraphs": [
         "Write \\(H(T)\\) for the result of the whole sum as a function of \\(T\\). It is a polynomial whose degree is at most \\(3nR\\), where \\(R\\) is the degree of the mixing weights, and \\(H(0)\\) is the number of solutions. A polynomial is determined by enough exact information about it, just as two points fix a line. The algorithm cannot evaluate \\(H\\) at \\(0\\) cheaply, so it gathers information at the easy points instead.",
         "\\(Q\\) values alone are not enough for a polynomial of degree \\(3nR\\), so at each point the algorithm also computes how \\(H\\) changes nearby: its first \\(q\\) Taylor coefficients, where \\(q\\) is about \\(3nR/Q\\). These derivatives are computed by fixing small sets of variables and combining the results by inclusion–exclusion. With values and derivatives at all \\(Q\\) points, Hermite interpolation, a standard generalization of fitting a curve through points, recovers \\(H(0)\\) exactly.",

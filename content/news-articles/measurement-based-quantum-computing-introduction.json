@@ -43,8 +43,8 @@
         "Here is an ideal, noiseless example, with its algebra worked out for this article. Put an unknown state \\( |\\psi\\rangle=a|0\\rangle+b|1\\rangle \\) on qubit A and prepare qubit B in \\( |+\\rangle=(|0\\rangle+|1\\rangle)/\\sqrt{2} \\). A controlled-Z operation produces",
         "\\[ a|0\\rangle_A|+\\rangle_B+b|1\\rangle_A|-\\rangle_B, \\]",
         "where \\( |-\\rangle=(|0\\rangle-|1\\rangle)/\\sqrt{2} \\). Measure A in the plus/minus basis. For the plus outcome, B becomes \\(a|+\\rangle+b|-\\rangle\\). For the minus outcome, it becomes \\(a|+\\rangle-b|-\\rangle\\). Each outcome has probability one half.",
-        "The first state is \\(H|\\psi\\rangle\\), where H is the Hadamard gate. The second is \\(XH|\\psi\\rangle\\), where X exchanges the zero and one basis states. Applying X in the second case gives the same intended output in both cases.",
-        "The measurement has transferred the input information to B while implementing a gate, with a correction determined by one classical bit. It has not revealed the unknown amplitudes a and b or left a second copy on A."
+        "The first state is \\(H|\\psi\\rangle\\), where \\(H\\) is the Hadamard gate. The second is \\(XH|\\psi\\rangle\\), where \\(X\\) exchanges the zero and one basis states. Applying \\(X\\) in the second case gives the same intended output in both cases.",
+        "The measurement has transferred the input information to B while implementing a gate, with a correction determined by one classical bit. It has not revealed the unknown amplitudes \\(a\\) and \\(b\\) or left a second copy on A."
       ]
     },
     {

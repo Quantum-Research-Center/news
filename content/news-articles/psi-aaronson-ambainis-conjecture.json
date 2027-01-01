@@ -8,8 +8,8 @@
   },
   "key_points": [
     "Physical Superintelligence and David Turturean have released a 13-page paper and a Lean 4 formalization claiming to prove the 2008 Aaronson–Ambainis conjecture.",
-    "In the black-box query model, any quantum circuit making T oracle queries has an acceptance probability that is a bounded real polynomial of degree at most 2T.",
-    "The proved bound shows that every such polynomial has at least one input bit whose influence is at least a fixed polynomial in Var(f)/d, allowing a classical decision tree of depth poly(T) to simulate the quantum circuit on most inputs.",
+    "In the black-box query model, any quantum circuit making \\(T\\) oracle queries has an acceptance probability that is a bounded real polynomial of degree at most \\(2T\\).",
+    "The proved bound shows that every such polynomial has at least one input bit whose influence is at least a fixed polynomial in \\(\\mathrm{Var}(f)/d\\), allowing a classical decision tree of depth poly(T) to simulate the quantum circuit on most inputs.",
     "The key breakthrough is a Sign-Preserving Butterfly Lemma that fixes a counterexample in an earlier fractional-certificate strategy by pairing two inputs via a nonvanishing determinant.",
     "The theorem explains why exponential quantum speedups like Shor's algorithm require rigid global promises on the input rather than working on arbitrary unstructured data."
   ],

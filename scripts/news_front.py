@@ -1,12 +1,12 @@
 """The front page of the news: one figure of the latest weeks, a row for each field of the quantum map and a column for
 each week, with a mark for every article and AI claim, and one panel that shows the selected mark (front.js)."""
 import json
-import re
 from datetime import date, timedelta
 
 import news_page
 from ai_claims import VERIFICATION
 from news_page import esc, long_date, relative
+from tex import plain
 
 SOURCE = 'news/index.html'
 WEEKS = 10       # columns of the figure; everything earlier is in the lists
@@ -41,11 +41,6 @@ def field_of(place_ids, fields):
 
 def claim_field(claim):
     return next((field for start, field in CLAIM_FIELDS if claim['field'].startswith(start)), 'other')
-
-
-def plain(text):
-    """Text for a tooltip, without TeX delimiters."""
-    return re.sub(r'\\[()\[\]]', '', text)
 
 
 def entries(root, articles, papers, claims, article_path, article_label):

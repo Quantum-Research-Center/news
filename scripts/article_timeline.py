@@ -3,6 +3,7 @@ import re
 from datetime import date
 
 from news_page import esc, long_date, relative
+from tex import plain
 
 REQUIRED_FROM = '2026-12-28'  # every article published from this day on carries a timeline
 DATE = r'\d{4}(?:-\d{2}(?:-\d{2})?)?'
@@ -92,7 +93,7 @@ def render(article, source):
             text += f' <a href="{relative("news/articles/" + e["article"] + "/index.html", source)}">Our article</a>'
         if e.get('source_refs'):
             text += ('<sup class="cite"><span aria-hidden="true">[</span>' + ','.join(
-                f'<a href="#source-{r}" aria-label="Source {r}: {esc(article["sources"][r - 1]["title"])}">{r}</a>' for r in e['source_refs'])
+                f'<a href="#source-{r}" aria-label="Source {r}: {esc(plain(article["sources"][r - 1]["title"]))}">{r}</a>' for r in e['source_refs'])
                 + '<span aria-hidden="true">]</span></sup>')
         rows += f'<li{kind}><span class="timeline-when">{when}</span>{text}</li>'
     return (f'<section class="context-timeline" aria-labelledby="timeline-heading"><h2 id="timeline-heading" class="eyebrow">Timeline</h2>'

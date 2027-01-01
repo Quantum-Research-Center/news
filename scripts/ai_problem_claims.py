@@ -6,12 +6,16 @@ from datetime import date
 from urllib.parse import urlsplit
 
 import news_page
+from tex import bare, plain, tex_traps
 
 PAGE = 'news/ai-problem-claims/index.html'  # moved from /ai-problem-claims/ with the news; the old address forwards
 
 
 def load_claims(root, articles):
     data = json.loads((root / 'content/ai-problem-claims.json').read_text())
+    faults = tex_traps(data) + bare({p.get('id', i): p for i, p in enumerate(data['problems'])}, ('source', 'id', 'article', 'announced', 'category'))
+    if faults:
+        raise ValueError('TeX trap, or maths outside \\( \\), in content/ai-problem-claims.json: ' + '; '.join(faults[:5]))
     reviewed = date.fromisoformat(data['reviewed_on'])
     public = {a['slug'] for a in articles if a['status'] == 'published'}
     seen = set()

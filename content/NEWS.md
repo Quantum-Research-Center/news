@@ -65,9 +65,18 @@ Optional fields:
   row as long as `columns`; the first cell of a row is its header); `asks` (a
   list of questions shown as "What to ask"). Order within a section:
   paragraphs (with stats after the first), table, figure, asks.
-- Mathematics: write TeX in paragraphs and captions, `\(...\)` inline and `\[...\]`
-  displayed. MathJax loads only on article pages that contain TeX. Keep titles and
-  summaries plain text, since cards and RSS readers do not typeset.
+- Mathematics: every formula, symbol, variable and mathematical number (`\(9/4\)`,
+  `\(n\)`, `\(\le\)`) is TeX, `\(...\)` inline and `\[...\]` displayed, wherever it
+  stands: titles, summaries, key points, stats, tables, captions, timelines,
+  source titles and the AI claims. MathJax sets it. Browser tabs, feeds,
+  search results and link previews get a plain-text form from `scripts/tex.py`.
+  In a figure a label that is one formula carries `data-tex="..."`, and a label
+  of words and formulas `data-math="words \(...\)"`; the label's own text is the
+  plain form, and a rotated label sits in a rotated `<g>`. `alt` texts
+  describe a figure in words. The build stops at mathematics outside TeX and
+  names the field. It cannot tell a lone capital variable from a letter in a
+  name (the \(T\) queries of a circuit, but a T gate, P versus NP, 2D), so look
+  for those yourself.
 
 The starter collection contains three source-linked background explainers,
 not a feed of breaking announcements. Keep announcement dates explicit in

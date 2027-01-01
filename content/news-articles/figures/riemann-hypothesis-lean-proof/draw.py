@@ -5,10 +5,13 @@ Labels carrying data-tex are typeset by MathJax on the page; the plain text is t
 The zero ordinates below are the first 100 zeros of zeta (mpmath.zetazero, rounded to 6 places).
 """
 import math
+import sys
 from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[3] / 'scripts'))
+from tex import plain  # noqa: E402
 
 ZEROS = [14.134725, 21.02204, 25.010858, 30.424876, 32.935062, 37.586178, 40.918719, 43.327073, 48.005151,
          49.773832, 52.970321, 56.446248, 59.347044, 60.831779, 65.112544, 67.079811, 69.546402, 72.067158,
@@ -29,6 +32,8 @@ def svg(width, height, body):
 
 
 def text(x, y, s, cls='fig-text', anchor='start', extra=''):
+    if '\\(' in s:  # the page's MathJax sets the formulas (data-math); the plain text is the fallback
+        extra, s = f' data-math="{escape(s)}"' + extra, plain(s)
     return f'<text x="{x:.1f}" y="{y:.1f}" class="{cls}" text-anchor="{anchor}"{extra}>{escape(s)}</text>'
 
 
@@ -69,7 +74,7 @@ def strip():
     out.append(tex(X(1) + 12, ym - 12, 'pole at s = 1', r'\text{pole at } s=1', 'fig-text'))
     out.append(tex(X(1) + 12, 40, 'sum of n^−s converges', r'\textstyle\sum n^{-s}\text{ converges}', 'fig-text'))
     out.append(text((X(0) + X(1)) / 2, H - 16, 'critical strip', 'fig-muted', 'middle'))
-    out.append(text(x1, ym + 18, 'Re s', 'fig-muted', 'end'))
+    out.append(text(x1, ym + 18, r'\(\operatorname{Re}s\)', 'fig-muted', 'end'))
     return svg(W, H, ''.join(out))
 
 
@@ -124,7 +129,7 @@ def staircase():
         y = y1 + 12 + i * 20
         out.append(f'<path d="M{lx},{y} h26" class="{cls}"/>')
         out.append(tex(lx + 34, y + 4, plain, latex, 'fig-text'))
-    out.append(text((x0 + x1) / 2, H - 6, 'x', 'fig-muted', 'middle'))
+    out.append(text((x0 + x1) / 2, H - 6, r'\(x\)', 'fig-muted', 'middle'))
     return svg(W, H, ''.join(out))
 
 

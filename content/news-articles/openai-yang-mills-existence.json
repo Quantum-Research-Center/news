@@ -149,7 +149,7 @@
       ],
       "figure": {
         "file": "blocking.svg",
-        "caption": "Coarse-graining by blocks, the idea behind Balaban’s method. Each 2 × 2 block (dashed) is replaced by one averaged variable on a coarser lattice; repeating the step removes fluctuations scale by scale. Controlling every step rigorously, with errors that do not accumulate, is the hard part. For Yang–Mills theory the averaged variables are matrices on the edges of a four-dimensional lattice.",
+        "caption": "Coarse-graining by blocks, the idea behind Balaban’s method. Each \\(2\\times2\\) block (dashed) is replaced by one averaged variable on a coarser lattice; repeating the step removes fluctuations scale by scale. Controlling every step rigorously, with errors that do not accumulate, is the hard part. For Yang–Mills theory the averaged variables are matrices on the edges of a four-dimensional lattice.",
         "alt": "Three square lattices, 8 by 8, 4 by 4 and 2 by 2, connected by arrows, with a dashed square marking one 2 by 2 block in the first two."
       }
     },
@@ -299,7 +299,7 @@
       "url": "https://www.techtimes.com/articles/329596/20261027/openai-claims-yang-mills-proof-nobel-laureate-whose-discovery-enables-it-now-reviews-it.htm"
     },
     {
-      "title": "M. Aizenman and H. Duminil-Copin, Marginal triviality of the scaling limits of critical 4D Ising and φ⁴₄ models, Annals of Mathematics 194, 163 (2021); arXiv:1912.07973",
+      "title": "M. Aizenman and H. Duminil-Copin, Marginal triviality of the scaling limits of critical 4D Ising and \\(\\varphi^4_4\\) models, Annals of Mathematics 194, 163 (2021); arXiv:1912.07973",
       "url": "https://arxiv.org/abs/1912.07973"
     }
   ],

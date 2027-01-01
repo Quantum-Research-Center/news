@@ -27,7 +27,7 @@ The selected arXiv papers moved to the [research](https://github.com/Quantum-Res
 | `places.json` | the places of the quantum map each page concerns |
 | `content/NEWS.md`, `content/DAILY-UPDATE.md`, `content/VIDEO.md` | the procedures: writing articles, the daily update (quantum news and AI claims), article videos |
 | `scripts/news_articles.py`, `scripts/ai_*.py` | the pages: articles and the front page, the AI claims |
-| `scripts/tex.py` | the check for TeX that would break a page |
+| `scripts/tex.py` | the checks for TeX that would break a page and for maths outside TeX, and the plain-text form of a formula (the research repository has the same file) |
 | `scripts/editorial_pipeline.py`, `scripts/editorial/` | the article pipeline, from a dossier to a published article |
 | `scripts/videos.py`, `scripts/templates/video/` | narrated article videos (output in `_video/`, never published) |
 | `scripts/news_page.py`, `front.css` | the one design of every page: the tabs, the heading, the month sections and the list items |

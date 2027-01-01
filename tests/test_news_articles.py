@@ -166,7 +166,7 @@ class NewsPublishingTests(unittest.TestCase):
         articles = copy.deepcopy(self.articles)
         story = articles[0]
         story['sections'][0].update(kicker='Question 1', stats=[{'value': '37%', 'label': 'STAT SENTINEL'}],
-                                    table={'columns': ['A', 'B'], 'rows': [['TABLE SENTINEL', 'x']], 'caption': 'Cap'},
+                                    table={'columns': ['A', 'B'], 'rows': [['TABLE SENTINEL', 'yes']], 'caption': 'Cap'},
                                     asks=['ASK SENTINEL'])
         with patch.object(news_articles, 'load_articles', return_value=articles):
             output = self.render()

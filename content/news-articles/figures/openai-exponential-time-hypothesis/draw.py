@@ -3,11 +3,13 @@
 Marks use classes from news/editorial.css (.fig-*) so the inlined SVG follows the site theme.
 """
 import math
+import sys
 from pathlib import Path
 from html import escape
 
 HERE = Path(__file__).resolve().parent
-SUP = str.maketrans('0123456789', '⁰¹²³⁴⁵⁶⁷⁸⁹')
+sys.path.insert(0, str(HERE.parents[3] / 'scripts'))
+from tex import plain  # noqa: E402
 
 
 def svg(width, height, body):
@@ -15,6 +17,8 @@ def svg(width, height, body):
 
 
 def text(x, y, s, cls='fig-text', anchor='start', extra=''):
+    if '\\(' in s:  # the page's MathJax sets the formulas (data-math); the plain text is the fallback
+        extra, s = f' data-math="{escape(s)}"' + extra, plain(s)
     return f'<text x="{x:.1f}" y="{y:.1f}" class="{cls}" text-anchor="{anchor}"{extra}>{escape(s)}</text>'
 
 
@@ -39,15 +43,15 @@ def growth():
         out.append(f'<line x1="{x0}" x2="{x1}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="fig-grid"/>')
         out.append(text(x0 - 8, Y(v) + 4, f'{v:g}', 'fig-muted', 'end'))
     for e in (20, 40, 60, 80, 100):
-        out.append(text(X(e), y0 + 18, '10' + str(e).translate(SUP), 'fig-muted', 'middle'))
+        out.append(text(X(e), y0 + 18, rf'\(10^{{{e}}}\)', 'fig-muted', 'middle'))
     out.append(f'<path d="M{x0},{y1} V{y0} H{x1}" class="fig-axis"/>')
-    out.append(text((x0 + x1) / 2, H - 6, 'number of variables n (logarithmic scale)', 'fig-muted', 'middle'))
+    out.append(text((x0 + x1) / 2, H - 6, r'number of variables \(n\) (logarithmic scale)', 'fig-muted', 'middle'))
     out.append(text(14, (y0 + y1) / 2, 'exponent per variable', 'fig-muted', 'middle', f' transform="rotate(-90 14 {(y0 + y1) / 2:.1f})"'))
     # Exponential references: flat lines.
     out.append(path([(X(lo), Y(1)), (X(hi), Y(1))], 'fig-ref', 'Exhaustive search 2^n: exponent per variable 1'))
-    out.append(text(X(lo) + 6, Y(1) - 7, 'exhaustive search, 2ⁿ', 'fig-text'))
+    out.append(text(X(lo) + 6, Y(1) - 7, r'exhaustive search, \(2^n\)', 'fig-text'))
     out.append(path([(X(lo), Y(best)), (X(hi), Y(best))], 'fig-ref', f'Best known 1.307^n: exponent per variable {best:.3f}'))
-    out.append(text(X(lo) + 6, Y(best) + 16, 'best known algorithm, 1.307ⁿ', 'fig-text'))
+    out.append(text(X(lo) + 6, Y(best) + 16, r'best known algorithm, \(1.307^n\)', 'fig-text'))
     # Subexponential bounds (hidden constant set to 1).
     es = [lo + i * (hi - lo) / 200 for i in range(201)]
     out.append(path([(X(e), Y(lean(e))) for e in es], 'fig-line-2', 'Lean-checked bound, hidden constant 1'))
@@ -56,7 +60,7 @@ def growth():
     out.append(text(X(30), Y(manuscript(30)) - 18, 'manuscript bound', 'fig-label', 'middle'))
     cross = next(e for e in es if manuscript(e) < best)
     out.append(f'<circle cx="{X(cross):.1f}" cy="{Y(best):.1f}" r="4.5" class="fig-fill-1"><title>Manuscript bound drops below the best known exponential near n = 10^{cross:.0f}</title></circle>')
-    out.append(text(X(cross), Y(best) + 34, 'crosses near 10' + f'{cross:.0f}'.translate(SUP), 'fig-muted', 'middle'))
+    out.append(text(X(cross), Y(best) + 34, rf'crosses near \(10^{{{cross:.0f}}}\)', 'fig-muted', 'middle'))
     return svg(W, H, ''.join(out)), cross
 
 
@@ -92,7 +96,7 @@ def split():
     out.append(f'<line x1="18" x2="382" y1="{bar_y - 8}" y2="{bar_y - 8}" class="fig-measure"/>')
     for x in xs:
         out.append(f'<line x1="{x + 54}" x2="{x + 54}" y1="{306}" y2="{bar_y - 8}" class="fig-measure"><title>Group summary, held fixed</title></line>')
-    out.append(text(200, bar_y + 8, 'shared summaries such as x₃ − x₇ + x₁₂, each held at a fixed value', 'fig-muted', 'middle'))
+    out.append(text(200, bar_y + 8, r'shared summaries such as \(x_3-x_7+x_{12}\), each held at a fixed value', 'fig-muted', 'middle'))
     return svg(W, H + 12, ''.join(out))
 
 
@@ -107,7 +111,7 @@ def interpolation():
     dh = lambda t: 1.2 - 2.2 * t + 0.75 * t * t
     out = [f'<path d="M{x0},{y0} H{x1}" class="fig-axis"/>']
     for t in range(5):
-        out.append(text(X(t), y0 + 18, f'T = {t}', 'fig-muted', 'middle'))
+        out.append(text(X(t), y0 + 18, rf'\(T={t}\)', 'fig-muted', 'middle'))
     ts = [tmin + i * (tmax - tmin) / 200 for i in range(201)]
     out.append(path([(X(t), Y(h(t))) for t in ts], 'fig-ref', 'The polynomial H(T), reconstructed'))
     for t in range(1, 5):
@@ -115,10 +119,10 @@ def interpolation():
         out.append(path([(X(t - d), Y(h(t) - d * dh(t))), (X(t + d), Y(h(t) + d * dh(t)))], 'fig-line-1', f'At T = {t}: value and slope are computed quickly'))
         out.append(f'<circle cx="{X(t):.1f}" cy="{Y(h(t)):.1f}" r="5" class="fig-fill-1"><title>H({t}) and its derivatives: computed group by group</title></circle>')
     out.append(f'<circle cx="{X(0):.1f}" cy="{Y(h(0)):.1f}" r="6.5" class="fig-hollow"><title>H(0) is the number of solutions: recovered by interpolation</title></circle>')
-    out.append(text(X(0) + 2, Y(h(0)) - 54, 'H(0) = number of solutions', 'fig-label'))
+    out.append(text(X(0) + 2, Y(h(0)) - 54, r'\(H(0)\) = number of solutions', 'fig-label'))
     out.append(text(X(0) + 2, Y(h(0)) - 37, 'too costly to compute directly,', 'fig-muted'))
     out.append(text(X(0) + 2, Y(h(0)) - 22, 'recovered from the other points', 'fig-muted'))
-    out.append(text(X(1.0), Y(7.7), 'easy points T = 1, …, 4:', 'fig-label'))
+    out.append(text(X(1.0), Y(7.7), r'easy points \(T=1,\dots,4\):', 'fig-label'))
     out.append(text(X(1.0), Y(7.7) + 16, 'value and slopes computed cheaply', 'fig-muted'))
     return svg(W, H, ''.join(out))
 

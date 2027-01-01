@@ -38,11 +38,11 @@
         },
         {
           "value": "0.0038",
-          "label": "OpenAI's proved bound, L ≥ 2304"
+          "label": "OpenAI's proved bound, \\(L\\ge2304\\)"
         },
         {
           "value": "0.0729",
-          "label": "Lu's sharpened bound, L ≥ 36"
+          "label": "Lu's sharpened bound, \\(L\\ge36\\)"
         }
       ],
       "source_refs": [
@@ -168,7 +168,7 @@
           [
             "OpenAI, open chain",
             "24 Sep (released 6 Oct)",
-            "Gap for odd open chains with end field 3/5; topological index −1"
+            "Gap for odd open chains with end field \\(3/5\\); topological index −1"
           ],
           [
             "Lu",
@@ -227,7 +227,7 @@
       "url": "https://arxiv.org/abs/2611.11049"
     },
     {
-      "title": "Hal Tasaki: On the uniqueness of translation-invariant ground states of the S=1 Heisenberg and J–D antiferromagnetic chains",
+      "title": "Hal Tasaki: On the uniqueness of translation-invariant ground states of the \\(S=1\\) Heisenberg and J–D antiferromagnetic chains",
       "url": "https://arxiv.org/abs/2610.34330"
     },
     {
@@ -243,7 +243,7 @@
       "url": "https://doi.org/10.1103/PhysRevLett.59.799"
     },
     {
-      "title": "Steven White and David Huse: Numerical renormalization-group study of low-lying eigenstates of the antiferromagnetic S=1 Heisenberg chain (1993)",
+      "title": "Steven White and David Huse: Numerical renormalization-group study of low-lying eigenstates of the antiferromagnetic \\(S=1\\) Heisenberg chain (1993)",
       "url": "https://doi.org/10.1103/PhysRevB.48.3844"
     },
     {

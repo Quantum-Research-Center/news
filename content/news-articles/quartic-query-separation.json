@@ -36,8 +36,8 @@
           "label": "best separation before, and the conjectured limit"
         },
         {
-          "value": "≈ 4",
-          "label": "new separation exponent, approached as k grows"
+          "value": "\\(\\approx4\\)",
+          "label": "new separation exponent, approached as \\(k\\) grows"
         },
         {
           "value": "19",
@@ -132,7 +132,7 @@
       ],
       "table": {
         "columns": [
-          "k",
+          "\\(k\\)",
           "Randomized",
           "Quantum",
           "Exponent"
@@ -163,7 +163,7 @@
             "3.98"
           ]
         ],
-        "caption": "Query costs of the new functions for several values of k, ignoring logarithmic factors, and the resulting exponent of the separation."
+        "caption": "Query costs of the new functions for several values of \\(k\\), ignoring logarithmic factors, and the resulting exponent of the separation."
       },
       "source_refs": [
         1

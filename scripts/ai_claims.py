@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 import news_page
 from news_page import esc, long_date, relative
-from tex import tex_traps
+from tex import bare, tex_traps
 
 PAGE = 'news/ai-claims/index.html'
 SLUG = r'[a-z0-9]+(?:-[a-z0-9]+)*'
@@ -21,6 +21,7 @@ VERIFICATION = {
     'confirmed': ('Independently confirmed', 'Peer review or independent experts have confirmed the result.'),
     'refuted': ('Refuted or withdrawn', 'An error was found, or the claimants withdrew the claim.'),
 }
+NOT_PROSE = ('url', 'id', 'date', 'paper', 'article', 'register', 'verification')  # fields no page shows as text
 REQUIRED = ('field', 'problem', 'known_since', 'claimant', 'ai', 'claim', 'summary')
 
 
@@ -32,6 +33,8 @@ def load_feed(root, articles, papers):
     data = json.loads(path.read_text())
     traps = tex_traps(data)
     if traps: raise ValueError('TeX trap in content/ai-claims.json: ' + '; '.join(traps[:3]))
+    loose = bare({c.get('id', i): c for i, c in enumerate(data['claims'])}, NOT_PROSE)
+    if loose: raise ValueError('Maths outside \\( \\) in content/ai-claims.json: ' + '; '.join(loose[:5]))
     reviewed = date.fromisoformat(data['reviewed_on'])
     public = {a['slug'] for a in articles if a['status'] == 'published'}
     register = json.loads((root / 'content/ai-problem-claims.json').read_text())['problems']

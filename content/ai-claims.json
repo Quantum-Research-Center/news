@@ -560,7 +560,7 @@
           "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
         },
         {
-          "label": "Paper: Unconditional Integer Factorization in Time L_N[1/3, O(1)] (PDF)",
+          "label": "Paper: Unconditional Integer Factorization in Time \\(L_N[1/3,O(1)]\\) (PDF)",
           "url": "https://github.com/google-research/google-research/blob/master/cogentic_research_papers/integer_factorization/paper.pdf"
         }
       ]
@@ -626,7 +626,7 @@
           "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
         },
         {
-          "label": "Paper: An Exact Polynomial-Time Algorithm for 1/5-Approximate Nash Equilibria in Bimatrix Games (PDF)",
+          "label": "Paper: An Exact Polynomial-Time Algorithm for \\(1/5\\)-Approximate Nash Equilibria in Bimatrix Games (PDF)",
           "url": "https://github.com/google-research/google-research/blob/master/cogentic_research_papers/bimatrix_nash_equilibrium/paper.pdf"
         }
       ]
@@ -835,7 +835,7 @@
       "ai": "GPT Astra 6 and 6.2 for the main result, GPT Astra 6.3 and Opus 5.5 for later improvements: the author developed the constructions and proofs in interaction with these systems",
       "claim": "Protocol and proof claimed: one-message publicly verifiable classical arguments for BQP and SampBQP, and NIZK arguments of quantum knowledge for QMA, in the quantum random oracle model",
       "verification": "unverified",
-      "summary": "The prover encodes copies of a history state and runs Yamakawa–Zhandry preimage sampling coherently, so the oracle values of its classical proof follow a measurement of the encoded state; a trine encoding estimates both X and Z, and soundness tracks the oracle's Fourier weight. The author states that the constructions and proofs were developed in interaction with GPT Astra models and Opus 5.5.",
+      "summary": "The prover encodes copies of a history state and runs Yamakawa–Zhandry preimage sampling coherently, so the oracle values of its classical proof follow a measurement of the encoded state; a trine encoding estimates both \\(X\\) and \\(Z\\), and soundness tracks the oracle's Fourier weight. The author states that the constructions and proofs were developed in interaction with GPT Astra models and Opus 5.5.",
       "sources": [
         {
           "label": "arXiv:2612.25138",
@@ -867,7 +867,7 @@
       "id": "openai-beal-conjecture",
       "date": "2026-12-14",
       "field": "Mathematics (number theory)",
-      "problem": "Beal's conjecture: if x^i + y^j = z^k in positive integers with i, j, k ≥ 3, then x, y, z share a prime factor",
+      "problem": "Beal's conjecture: if \\(x^i+y^j=z^k\\) in positive integers with \\(i,j,k\\ge3\\), then \\(x,y,z\\) share a prime factor",
       "known_since": "Posed by Andrew Beal in 1993 and backed by a $1 million AMS-held prize; it contains Fermat's Last Theorem as the case of equal exponents.",
       "claimant": "OpenAI",
       "ai": "An unnamed internal OpenAI model, which according to the repository produced the manuscripts and the accompanying Lean formalization",
@@ -953,9 +953,9 @@
       "known_since": "Approximate stabilizer rank sets the cost of stabilizer-rank simulators (Bravyi, Smith and Smolin 2016; Bravyi et al. 2019); fixed-error lower bounds were nearly quadratic (Mehraban and Tahmasbi 2024; Sinha and Lovitz 2026).",
       "claimant": "Farrokh Labib (Unitary Foundation) and Vincent Russo (IonQ)",
       "ai": "Codex (GPT-6) developed the reduction to crossing identity wires, the paired-product test and the projection argument, adapted Clifford averaging, checked the constants and drafted the manuscript; the authors proposed applying the tensor-geometry results",
-      "claim": "Proof claimed, conditional on an unrefereed OpenAI theorem: χ_δ ≥ (1−δ²)·2^{cm} with c = 0.003403 for T states and 0.013612 for CCZ states",
+      "claim": "Proof claimed, conditional on an unrefereed OpenAI theorem: \\(\\chi_\\delta\\ge(1-\\delta^2)\\cdot2^{cm}\\) with \\(c=0.003403\\) for T states and 0.013612 for CCZ states",
       "verification": "partly-formal",
-      "summary": "The paper proves that any vector of stabilizer rank R has squared fidelity at most R·2^{−cm} with m copies of a T or CCZ state, using the modular approximation theorem of OpenAI's preprint Arithmetic tensor geometry. The authors state that Codex developed the main reduction, test and projection argument. The bounds are formalised in Lean 4 with the geometric estimates as hypotheses.",
+      "summary": "The paper proves that any vector of stabilizer rank \\(R\\) has squared fidelity at most \\(R\\cdot2^{-cm}\\) with \\(m\\) copies of a T or CCZ state, using the modular approximation theorem of OpenAI's preprint Arithmetic tensor geometry. The authors state that Codex developed the main reduction, test and projection argument. The bounds are formalised in Lean 4 with the geometric estimates as hypotheses.",
       "sources": [
         {
           "label": "arXiv:2612.22763",
@@ -969,7 +969,7 @@
       "date": "2026-12-13",
       "field": "Quantum information",
       "problem": "Exact quantum capacity of the depolarizing channel at positive noise",
-      "known_since": "Open since the hashing bound (Bennett, DiVincenzo, Smolin and Wootters 1996) was shown not to be optimal by DiVincenzo, Shor and Smolin (1998); Leditzky, Leung and Smith (2018) showed the capacity is hashing plus O(p² log(1/p)) at low noise.",
+      "known_since": "Open since the hashing bound (Bennett, DiVincenzo, Smolin and Wootters 1996) was shown not to be optimal by DiVincenzo, Shor and Smolin (1998); Leditzky, Leung and Smith (2018) showed the capacity is hashing plus \\(O(p^2\\log(1/p))\\) at low noise.",
       "claimant": "Hongyu Mao and Kun Fang (CUHK-Shenzhen)",
       "ai": "OpenAI GPT-6.3 Astra played the primary role in developing the proofs of the main results and assisted in drafting the manuscript",
       "claim": "Proof claimed: the capacity equals the hashing rate for total error up to 0.05290318 for qubits and up to an explicit endpoint in every dimension",
@@ -993,7 +993,7 @@
       "ai": "ChatGPT-6.3 Astra explored channel constructions, developed proof strategies, wrote the verification programs and helped prepare the manuscript",
       "claim": "Counterexample claimed with a computer-assisted proof: a channel from 25 to 30 dimensions with a two-use Holevo gain above 0.00595714 bits",
       "verification": "unverified",
-      "summary": "The paper constructs a six-branch channel labelled by a conic over F_5 and certifies a two-use gain in Holevo information, minimum output entropy and entanglement of formation, using a maximally entangled two-use input and an exactly verified sum-of-squares certificate for one use. The author states that ChatGPT-6.3 Astra explored the constructions and developed proof strategies.",
+      "summary": "The paper constructs a six-branch channel labelled by a conic over \\(\\mathbb{F}_5\\) and certifies a two-use gain in Holevo information, minimum output entropy and entanglement of formation, using a maximally entangled two-use input and an exactly verified sum-of-squares certificate for one use. The author states that ChatGPT-6.3 Astra explored the constructions and developed proof strategies.",
       "sources": [
         {
           "label": "arXiv:2612.21033",
@@ -1336,12 +1336,12 @@
       "date": "2026-12-05",
       "field": "Computer science (circuit complexity)",
       "problem": "Superlinear Boolean-circuit lower bound for element distinctness",
-      "known_since": "No explicit problem in NP was known to need Boolean circuits of superlinear size; element distinctness, deciding whether n items are pairwise distinct, has been a standard target since the early 1970s.",
+      "known_since": "No explicit problem in NP was known to need Boolean circuits of superlinear size; element distinctness, deciding whether \\(n\\) items are pairwise distinct, has been a standard target since the early 1970s.",
       "claimant": "OpenAI (in its 24 November matrix-multiplication preprint); the consequence was identified by Or Zamir (Tel Aviv University) and Ryan Williams (MIT), as reported by New Scientist",
       "ai": "An unnamed internal OpenAI model, which OpenAI says wrote the preprint",
       "claim": "A lower bound of order \\(n(\\log n)^{\\sigma}\\), for a fixed \\(\\sigma>0\\), on circuits that test distinctness of many independent lists, which implies a superlinear Boolean-circuit lower bound for element distinctness",
       "verification": "unverified",
-      "summary": "The preprint \"The matrix multiplication exponent is nine fourths\" proves its lower bound by contradiction with Theorem 2.2, which says that any trivalent tensor network over a finite field testing \\(t\\) independent lists of \\(2^w\\) words must have volume greater than \\(t\\,n_w w^{\\sigma}\\). Boolean circuits convert to such networks with constant overhead, so the theorem would give the first superlinear Boolean-circuit lower bound for an explicit problem. OpenAI did not highlight this, and New Scientist reports that Zamir and Williams found it while reading the paper; Zamir called the paper poorly written and obfuscated. OpenAI's Lean scope note says the exponent 9/4 is formalized for division-free programs, but it does not list Theorem 2.2 or a Boolean-circuit statement among the formalized results, and we did not inspect the Lean proof; no independent check of the lower bound has been published.",
+      "summary": "The preprint \"The matrix multiplication exponent is nine fourths\" proves its lower bound by contradiction with Theorem 2.2, which says that any trivalent tensor network over a finite field testing \\(t\\) independent lists of \\(2^w\\) words must have volume greater than \\(t\\,n_w w^{\\sigma}\\). Boolean circuits convert to such networks with constant overhead, so the theorem would give the first superlinear Boolean-circuit lower bound for an explicit problem. OpenAI did not highlight this, and New Scientist reports that Zamir and Williams found it while reading the paper; Zamir called the paper poorly written and obfuscated. OpenAI's Lean scope note says the exponent \\(9/4\\) is formalized for division-free programs, but it does not list Theorem 2.2 or a Boolean-circuit statement among the formalized results, and we did not inspect the Lean proof; no independent check of the lower bound has been published.",
       "sources": [
         {
           "label": "OpenAI preprint (24 Nov), Section 2, Theorem 2.2",
@@ -1386,12 +1386,12 @@
       "date": "2026-12-04",
       "field": "Quantum information (SIC-POVMs) / number theory",
       "problem": "Khatirinejad's conjecture on argument Legendre SIC fiducials",
-      "known_since": "Khatirinejad (2008) conjectured that a two-phase Legendre-symbol fiducial for a Weyl–Heisenberg SIC exists in odd prime dimension only for p = 3, 7 and 19; his tests left a density-zero set of exceptions.",
+      "known_since": "Khatirinejad (2008) conjectured that a two-phase Legendre-symbol fiducial for a Weyl–Heisenberg SIC exists in odd prime dimension only for \\(p=3\\), \\(7\\) and \\(19\\); his tests left a density-zero set of exceptions.",
       "claimant": "Runze Yu and Zhiyuan Wang",
       "ai": "OpenAI Codex, which the authors say developed their key ideas into the detailed proof, checked the algebra, and wrote the verification scripts and the Lean supplement",
-      "claim": "Proof that argument Legendre fiducials exist in odd prime dimension exactly when p ∈ {3, 7, 19}",
+      "claim": "Proof that argument Legendre fiducials exist in odd prime dimension exactly when \\(p\\in\\{3,7,19\\}\\)",
       "verification": "partly-formal",
-      "summary": "The authors credit themselves with the two key ideas: deriving a shifted quartic character-sum identity from the SIC equations, and identifying those sums with traces of Legendre elliptic curves. Codex turned them into the full proof. The Lean 4 supplement on Zenodo checks selected algebraic steps and the signed calculation at p = 11, not the whole argument, and the last step uses a published trace-counting theorem. Our numerical checks of the identities, the p = 43 example and the trace-12 claim up to p = 20,000 agree with the paper.",
+      "summary": "The authors credit themselves with the two key ideas: deriving a shifted quartic character-sum identity from the SIC equations, and identifying those sums with traces of Legendre elliptic curves. Codex turned them into the full proof. The Lean 4 supplement on Zenodo checks selected algebraic steps and the signed calculation at \\(p=11\\), not the whole argument, and the last step uses a published trace-counting theorem. Our numerical checks of the identities, the \\(p=43\\) example and the trace-12 claim up to \\(p=20{,}000\\) agree with the paper.",
       "sources": [
         {
           "label": "Yu and Wang, arXiv:2612.07706 (author contributions and use of generative AI)",
@@ -1414,7 +1414,7 @@
       "ai": "ChatGPT 5.6, which the authors say identified the spin-flip oddness of the linear Hastings rule and first generated several proofs; Claude assisted with writing",
       "claim": "Spin-flip-odd classical rules are capped at exactly the QAOA value, which they attain; non-odd rules beat QAOA at every radius, the best by about \\(1/(4p^2)\\)",
       "verification": "unverified",
-      "summary": "The authors describe ChatGPT as supplying the oddness observation that underlies the matching theorem and the first versions of several proofs, which the lead author rewrote; the constructions were developed with ChatGPT's assistance. Our exact enumerations reproduce the four-symbol value 97/128, the top-three and top-two formulas for p = 2, 3, 4, and the QAOA value for the largest-magnitude rule; the full proofs have not been independently reviewed.",
+      "summary": "The authors describe ChatGPT as supplying the oddness observation that underlies the matching theorem and the first versions of several proofs, which the lead author rewrote; the constructions were developed with ChatGPT's assistance. Our exact enumerations reproduce the four-symbol value \\(97/128\\), the top-three and top-two formulas for \\(p=2,3,4\\), and the QAOA value for the largest-magnitude rule; the full proofs have not been independently reviewed.",
       "sources": [
         {
           "label": "Vijendran, Koh and Assad, arXiv:2612.06404 (author contributions)",
@@ -1708,7 +1708,7 @@
       "known_since": "Posed in the mid-twentieth century and open since; Enflo and Read built counterexamples on Banach spaces in the 1970s and 1980s, but whether every bounded operator on a separable infinite-dimensional complex Hilbert space has a nontrivial closed invariant subspace was open.",
       "claimant": "Anthropic",
       "ai": "An internal Claude research model, which according to the repository discovered the result and wrote both the paper and its Lean 4 formalization; Anthropic researchers read and confirmed the argument and worked with Claude on the presentation",
-      "claim": "Counterexample claimed: a bounded operator (a contraction) on ℓ² whose only closed invariant subspaces are {0} and ℓ², so the invariant subspace problem has a negative answer",
+      "claim": "Counterexample claimed: a bounded operator (a contraction) on \\(\\ell^2\\) whose only closed invariant subspaces are {0} and \\(\\ell^2\\), so the invariant subspace problem has a negative answer",
       "verification": "formal",
       "summary": "Anthropic posted a five-page paper credited to “Claude (Anthropic)” and a Lean 4 proof in its formal-math repository on 2 December. The operator is a norm limit of nilpotent operators with cyclic vectors on nested finite-dimensional spaces, each a small perturbation of the previous one acting in every copy. The repository says Lean and the independent nanoda kernel check that Mathlib-only statements of the theorem, and of the negation of the problem as usually posed, are proved, and lists every deviation between the Lean route and the paper; we read the statement file, which matches the problem, but did not build the proof, and no operator theorist has yet published an assessment.",
       "sources": [
@@ -1717,7 +1717,7 @@
           "url": "https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces"
         },
         {
-          "label": "Paper: A counterexample to the invariant subspace problem on ℓ² (PDF)",
+          "label": "Paper: A counterexample to the invariant subspace problem on \\(\\ell^2\\) (PDF)",
           "url": "https://raw.githubusercontent.com/anthropics/formal-math/main/isp-hilbert-spaces/paper.pdf"
         },
         {
@@ -1737,11 +1737,11 @@
       "id": "stabilizer-rank-exponential-liu-zhou",
       "date": "2026-12-01",
       "field": "Quantum computing",
-      "problem": "Exponential lower bound on the exact stabilizer rank of |T⟩^⊗n",
-      "known_since": "Conjectured by Bravyi, Smith and Smolin (2016); proven lower bounds had been polynomial, most recently Ω(n²/log n) (Sinha and Lovitz, 2026).",
+      "problem": "Exponential lower bound on the exact stabilizer rank of \\(\\ket{T}^{\\otimes n}\\)",
+      "known_since": "Conjectured by Bravyi, Smith and Smolin (2016); proven lower bounds had been polynomial, most recently \\(\\Omega(n^2/\\log n)\\) (Sinha and Lovitz, 2026).",
       "claimant": "Yinchen Liu and Huanyi Zhou (Tsinghua University)",
       "ai": "ChatGPT Astra 6.2 obtained the exponential bound of Theorem 1 by applying OpenAI's 24 November preprint on spectral points of tensors; ChatGPT and Gemini 4 Neon assisted with the appendix bound, simplification, literature review and writing",
-      "claim": "Proof claimed, conditional on an unrefereed theorem in an OpenAI preprint: the exact stabilizer rank of |T⟩^⊗n is at least 2^(n/384), and of any product of n non-stabilizer states at least 2^(0.0656n)",
+      "claim": "Proof claimed, conditional on an unrefereed theorem in an OpenAI preprint: the exact stabilizer rank of \\(\\ket{T}^{\\otimes n}\\) is at least \\(2^{n/384}\\), and of any product of \\(n\\) non-stabilizer states at least \\(2^{0.0656n}\\)",
       "verification": "unverified",
       "summary": "The proof bounds stabilizer states with a spectral point from Strassen's asymptotic spectrum and builds a controlled-SWAP witness from T states whose value beats that bound, using OpenAI's planar Euclidean spectral points. The authors say they had considered spectral points before and that the model found the exponential bound; they verified all arguments. A concurrent paper by Ryan reaches an exponential bound by the same route and formalizes the implication in Lean with OpenAI's theorem as an input.",
       "sources": [
@@ -1760,9 +1760,9 @@
       "known_since": "Conjectured by Veitch, Ferrie, Gross and Emerson (2012); Prakash and Gupta had shown only code-length-dependent counterexamples.",
       "claimant": "Nadish de Silva (Simon Fraser University) and Michael Zurel (University of Waterloo)",
       "ai": "A commercially available LLM, under the authors' direction, adapted the invariant-family argument of Kitzinger, Eisert and Kunjwal to this problem and developed substantial parts of the proofs; an LLM also helped draft the manuscript",
-      "claim": "Disproof claimed: for every odd dimension and number of qudits there is a Wigner-negative state from which no pure non-stabilizer state can be distilled, even with postselection; for the qutrit Strange state the fidelity ceiling is 3/5",
+      "claim": "Disproof claimed: for every odd dimension and number of qudits there is a Wigner-negative state from which no pure non-stabilizer state can be distilled, even with postselection; for the qutrit Strange state the fidelity ceiling is \\(3/5\\)",
       "verification": "unverified",
-      "summary": "The counterexample ρ=(2D·I−3A₀)/(2D²−3) passes a two-copy test whose convex hull contains all stabilizer states and is closed under stabilizer protocols, while keeping fidelity with every pure magic state below one. Our numerical checks of the test for small dimensions agree with the paper's lemmas; the paper is unrefereed.",
+      "summary": "The counterexample \\(\\rho=(2D\\cdot I-3A_0)/(2D^2-3)\\) passes a two-copy test whose convex hull contains all stabilizer states and is closed under stabilizer protocols, while keeping fidelity with every pure magic state below one. Our numerical checks of the test for small dimensions agree with the paper's lemmas; the paper is unrefereed.",
       "sources": [
         {
           "label": "arXiv:2612.01428",
@@ -1814,7 +1814,7 @@
       "known_since": "Conjectured by He and Vidal (2015) for pure states of three parties in any dimension; proved for three qubits by Ou and Fan (2007) and in a few small cases, while the squared concurrence is known not to be monogamous beyond qubits.",
       "claimant": "Liuke Lyu (University of Toronto)",
       "ai": "Gemini (Google) and Claude Opus 5.5 (Anthropic): the author states that the copositive reformulation was found by Gemini and the row-dominance lemma was found with Claude, and that the theorem and proof were developed in collaboration with both",
-      "claim": "Proof claimed: the squared negativity satisfies N_AB^2 + N_AC^2 <= N_A|BC^2 for every pure tripartite state of any finite dimensions",
+      "claim": "Proof claimed: the squared negativity satisfies \\(N_{AB}^2+N_{AC}^2\\le N_{A|BC}^2\\) for every pure tripartite state of any finite dimensions",
       "verification": "unverified",
       "summary": "The two-page preprint fixes the optimal negativity witnesses, rewrites the inequality as copositivity of a matrix built from the Schmidt coefficients of \\(A\\), and shows every row of that matrix is dominated by its diagonal using only \\(P-P^2\\succeq0\\). Our line-by-line reading found no gap, and numerical tests on 3,200 random states and with local searches found no violation. No independent review has been reported.",
       "sources": [
@@ -1830,7 +1830,7 @@
       "date": "2026-11-27",
       "field": "Quantum cryptography",
       "problem": "Bound secrecy in six-state quantum key distribution",
-      "known_since": "The bound-secrecy conjecture for the six-state protocol: classical two-way postprocessing extracts key up to a bit-error rate of (5-sqrt5)/10 (Chau 2002), and Bae and Acín (2007) and Khatri and Lütkenhaus (2017) gave evidence that no classical postprocessing can go further, although the state stays entangled up to 1/3.",
+      "known_since": "The bound-secrecy conjecture for the six-state protocol: classical two-way postprocessing extracts key up to a bit-error rate of (5-sqrt5)/10 (Chau 2002), and Bae and Acín (2007) and Khatri and Lütkenhaus (2017) gave evidence that no classical postprocessing can go further, although the state stays entangled up to \\(1/3\\).",
       "claimant": "Shin Sun, Daniel Bhatti and David Elkouss",
       "ai": "ChatGPT 6.1 (OpenAI): the authors state that the main argument in the proof of Theorem 1 was obtained with its help, and that they checked and rewrote all arguments",
       "claim": "Proof claimed: no classical postprocessing yields key at or above the bit-error rate (5-sqrt5)/10, so this is the exact classical threshold",
@@ -1883,10 +1883,10 @@
       "date": "2026-11-26",
       "field": "Quantum foundations",
       "problem": "Minimum size of a Kochen–Specker set in three dimensions",
-      "known_since": "The smallest known Kochen–Specker set in R^3 has 31 vectors (Conway and Kochen); computer searches raised the lower bound to 18 (2011), 22 (2016) and 24 (2023–24).",
+      "known_since": "The smallest known Kochen–Specker set in \\(\\mathbb{R}^3\\) has 31 vectors (Conway and Kochen); computer searches raised the lower bound to 18 (2011), 22 (2016) and 24 (2023–24).",
       "claimant": "Zhengyu Li and Vijay Ganesh (Georgia Institute of Technology)",
       "ai": "Claude Code (Claude Opus 5.5) as the coding agent, steered by a second Claude instance: the agent devised and implemented the search techniques, including the structure-first reformulation, and the certificate checkers; the authors set the problem and the protocol",
-      "claim": "Computer-assisted proof claimed: every Kochen–Specker set in R^3 has at least 25 vectors",
+      "claim": "Computer-assisted proof claimed: every Kochen–Specker set in \\(\\mathbb{R}^3\\) has at least 25 vectors",
       "verification": "partly-formal",
       "summary": "An AI coding agent built a search that reproduces the published candidate counts for orders 17 to 23, runs \\(2.5\\times10^4\\) times faster at order 23, and closes order 24 on a laptop. The certificates for orders 1 to 24 are accepted by checkers whose soundness is proved in Lean 4, but the result is not a single kernel-checked proof term: it trusts compiled checker runs and the assembly of their logs. We did not rerun the certification.",
       "sources": [
@@ -2061,7 +2061,7 @@
       "date": "2026-11-23",
       "field": "Quantum cryptography",
       "problem": "Entanglement needed for f-routing (attacks on routing-based quantum position verification)",
-      "known_since": "Studied since Buhrman, Fehr, Schaffner and Speelman (2013); the best general upper bound was a shared state of 2^O(sqrt(n log n)) qubits (Allerstorfer et al. 2024), while lower bounds counting the shared state were at most linear.",
+      "known_since": "Studied since Buhrman, Fehr, Schaffner and Speelman (2013); the best general upper bound was a shared state of \\(2^{O(\\sqrt{n\\log n})}\\) qubits (Allerstorfer et al. 2024), while lower bounds counting the shared state were at most linear.",
       "claimant": "Kevin Bogner",
       "ai": "GPT-6.2 Sol (OpenAI) found the strategy and wrote the Lean formalization; Claude Fable 5.2 (Anthropic) checked it by independent derivation and simulation and drafted the text",
       "claim": "Proof claimed: every Boolean function can be routed perfectly with 2n+2 shared EPR pairs, at the cost of an exponentially long quantum message",
@@ -2836,7 +2836,7 @@
       "date": "2026-10-06",
       "field": "Quantum many-body physics",
       "problem": "Spectral gap of the Laughlin state",
-      "known_since": "A uniform gap above the Laughlin state at filling 1/3 has been expected since the 1980s, but not proved.",
+      "known_since": "A uniform gap above the Laughlin state at filling \\(1/3\\) has been expected since the 1980s, but not proved.",
       "claimant": "OpenAI",
       "ai": "An unnamed internal OpenAI model",
       "claim": "Proof claimed, with stability under weak disorder",
@@ -3084,7 +3084,7 @@
           "url": "https://hexagonmath.org/2611.00175v1"
         },
         {
-          "label": "Aharony et al., The Hagedorn/deconfinement phase transition in weakly coupled large N gauge theories (arXiv hep-th/0310285)",
+          "label": "Aharony et al., The Hagedorn/deconfinement phase transition in weakly coupled large \\(N\\) gauge theories (arXiv hep-th/0310285)",
           "url": "https://arxiv.org/abs/hep-th/0310285"
         }
       ]
@@ -3142,7 +3142,7 @@
       "date": "2026-12-24",
       "field": "Physics (quantum foundations)",
       "problem": "Whether general measurements (POVMs) can reveal Bell nonlocality in two-qubit Werner states that are local for all projective measurements",
-      "known_since": "Barrett gave a POVM local model for Werner states up to visibility 5/12 in 2002, later raised to 1/2; Acín, Gisin and Toner fixed the projective threshold at \\(1/K_G(3)\\) in 2006, and whether POVMs lower it has been open since.",
+      "known_since": "Barrett gave a POVM local model for Werner states up to visibility \\(5/12\\) in 2002, later raised to \\(1/2\\); Acín, Gisin and Toner fixed the projective threshold at \\(1/K_G(3)\\) in 2006, and whether POVMs lower it has been open since.",
       "claimant": "Yujie Zhang (Waterloo and Perimeter Institute), Allen Zang, Xinyi Bai, Yixiong Chen",
       "ai": "ChatGPT 6 Astra, 6.2 Astra and 6.3 Astra: the authors write that AI “played a substantial role in developing the proof, particularly the analytic geometric criterion (Lemma 3) and the computer-assisted verification (Lemma 4)”; Claude Opus 5.5 was used to check the proofs and the code",
       "claim": "Proof that a two-qubit Werner state admits a local hidden-variable model for arbitrary POVMs on both sides exactly when \\(v\\le1/K_G(3)\\), the projective threshold",

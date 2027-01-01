@@ -8,8 +8,8 @@
   },
   "key_points": [
     "Google Quantum AI published four contextuality experiments in Science on 19 November 2026; the work first appeared as an arXiv preprint in December 2025.",
-    "Two players sharing four qubits won the Mermin–Peres magic square game 98.3% of the time, against a classical maximum of 8/9 (88.9%).",
-    "Google's announcement gives a contextuality score of 5.590 ± 0.008 against a classical limit of 4 and a quantum maximum of 6; the preprint, and Quantum Computing Report, give 5.618 ± 0.005.",
+    "Two players sharing four qubits won the Mermin–Peres magic square game 98.3% of the time, against a classical maximum of \\(8/9\\) (88.9%).",
+    "Google's announcement gives a contextuality score of \\(5.590\\pm0.008\\) against a classical limit of 4 and a quantum maximum of 6; the preprint, and Quantum Computing Report, give \\(5.618\\pm0.005\\).",
     "Up to 71 qubits beat the classical bound of a many-player GHZ game, and constant-depth circuits solved hidden linear function problems on up to 105 qubits.",
     "All players sit on one chip, so these are not loophole-free tests, and the 105-qubit task is compared with a conjectured classical bound, not a proven one."
   ],
@@ -36,7 +36,7 @@
       "heading": "What contextuality means",
       "paragraphs": [
         "A measurement outcome is non-contextual if it could have been fixed in advance, independently of which other compatible measurements are made alongside it. Quantum mechanics rules this out. The preprint's own example uses three qubits in the state \\((\\ket{000}-\\ket{111})/\\sqrt2\\): the products \\(X_1Y_2Y_3\\), \\(Y_1X_2Y_3\\) and \\(Y_1Y_2X_3\\) always come out \\(+1\\), while \\(X_1X_2X_3\\) always comes out \\(-1\\). If each \\(X_i\\) and \\(Y_i\\) had a predetermined value \\(\\pm1\\), multiplying the first three products would give \\(x_1x_2x_3=+1\\), because every \\(y_i\\) appears twice. No assignment of values fits all four results.",
-        "The magic square game turns this into a task. Alice is given a row and Bob a column of a three-by-three table; each must fill their line with \\(\\pm1\\) entries, Alice's row multiplying to \\(+1\\) and Bob's column to \\(-1\\), and they win if they agree on the shared cell. A fixed table would need an even number of \\(-1\\) entries in total, counted by rows, and an odd number, counted by columns, so at least one of the nine row–column pairs must fail and the best classical strategy wins 8/9 of the time. Players who share two Bell pairs and measure the Pauli operators of the Mermin–Peres table win every time in an ideal device."
+        "The magic square game turns this into a task. Alice is given a row and Bob a column of a three-by-three table; each must fill their line with \\(\\pm1\\) entries, Alice's row multiplying to \\(+1\\) and Bob's column to \\(-1\\), and they win if they agree on the shared cell. A fixed table would need an even number of \\(-1\\) entries in total, counted by rows, and an odd number, counted by columns, so at least one of the nine row–column pairs must fail and the best classical strategy wins \\(8/9\\) of the time. Players who share two Bell pairs and measure the Pauli operators of the Mermin–Peres table win every time in an ideal device."
       ],
       "source_refs": [
         3,
@@ -92,7 +92,7 @@
       "heading": "What the results do and do not show",
       "paragraphs": [
         "These are careful, large-scale demonstrations of contextual correlations, and the supplementary material gives error budgets that match the measured shortfalls from the ideal values. They are not loophole-free tests of the kind done with separated photons or atoms. All players are qubits on one chip, and the rule that they cannot communicate is enforced by the circuit design, not by distance, so the experiments assume the device does what its circuits say. Read that way, they test the processor's quantum behaviour rather than nature's.",
-        "The 105-qubit task does not show a quantum computational advantage. Bravyi, Gosset and König's separation applies to circuits that succeed with probability at least 7/8 and becomes meaningful only around a million qubits, as the preprint notes; at these sizes Google compares against a conjectured classical depth of \\(\\log_2 s\\) layers, for a function of \\(s\\) inputs. The circuits are Clifford circuits, which an ordinary computer simulates easily; that is how the outputs were checked. For many players the GHZ bound is almost exactly one half, so beating it amounts to a positive GHZ stabilizer fidelity, \\(P_w=(1+F^X)/2\\). The lasting value is the proposal itself: tasks whose ideal score is known exactly, and whose shortfall exposes coherent errors that random-circuit benchmarks average away."
+        "The 105-qubit task does not show a quantum computational advantage. Bravyi, Gosset and König's separation applies to circuits that succeed with probability at least \\(7/8\\) and becomes meaningful only around a million qubits, as the preprint notes; at these sizes Google compares against a conjectured classical depth of \\(\\log_2 s\\) layers, for a function of \\(s\\) inputs. The circuits are Clifford circuits, which an ordinary computer simulates easily; that is how the outputs were checked. For many players the GHZ bound is almost exactly one half, so beating it amounts to a positive GHZ stabilizer fidelity, \\(P_w=(1+F^X)/2\\). The lasting value is the proposal itself: tasks whose ideal score is known exactly, and whose shortfall exposes coherent errors that random-circuit benchmarks average away."
       ],
       "source_refs": [
         3,

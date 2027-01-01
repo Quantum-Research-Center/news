@@ -248,7 +248,7 @@
             "Any way of telling such noise from uniform implies the short dual vector that the known dual attack uses; LWE-based encryption rests on worst-case search CVP"
           ],
           [
-            "4. Public-key encryption from GapSVP within Õ(n), classically",
+            "4. Public-key encryption from GapSVP within \\(\\tilde O(n)\\), classically",
             "Classical reduction from GapSVP within factors near \\(n\\) to decision LWE with exponential modulus",
             "Classical security of Regev-style encryption from smaller factors than the previous \\(\\tilde O(n^2)\\)"
           ]
@@ -327,7 +327,7 @@
       "url": "https://raw.githubusercontent.com/anthropics/formal-math/main/lattices/papers/03-converse-of-the-dual-attack.pdf"
     },
     {
-      "title": "Anthropic: Public-key encryption from GapSVP within Õ(n), classically (paper 4, PDF)",
+      "title": "Anthropic: Public-key encryption from GapSVP within \\(\\tilde O(n)\\), classically (paper 4, PDF)",
       "url": "https://raw.githubusercontent.com/anthropics/formal-math/main/lattices/papers/04-pke-from-gapsvp-classical.pdf"
     },
     {
