@@ -1574,7 +1574,66 @@ def staged_retirement():
     return svg(''.join(out))
 
 
+def fujitsu_roadmap():
+    """256, 1,024 and 10,000 qubits as dot arrays at one scale (one dot for 16 qubits), placed by year
+    on a time axis; filled dots are built,
+    hollow ones planned. The strip on the axis marks the five fiscal years of spending."""
+    out = [grid(0, 0, W, H, 40)]
+    axis, year0, step = 372, 120, 138
+    x = lambda year: year0 + step * (year - 2025)
+    out.append(rect(x(2027) + 38, axis - 9, 5 * step, 18, 'fig-wash-2', 4))
+    for k in range(5):
+        out.append(line(x(2027) + 38 + step * k, axis - 9, x(2027) + 38 + step * k, axis + 9, 'fig-line-2'))
+    out.append(line(40, axis, 1160, axis, 'fig-axis'))
+    pitch = 13.4
+    for year, n, cls in ((2025, 4, 'fig-fill-1'), (2026.6, 8, 'fig-hollow'), (2030.5, 25, 'fig-hollow')):
+        side = n * pitch
+        left, top = x(year) - side / 2, axis - 22 - side
+        out.append(rect(left - 4, top - 4, side + 8, side + 8, 'fig-wash-1', 5))
+        for i in range(n):
+            for j in range(n):
+                out.append(circle(left + pitch * (i + .5), top + pitch * (j + .5), 3.9, cls))
+        out.append(line(x(year), axis - 16, x(year), axis + 12, 'fig-axis'))
+    return svg(''.join(out))
+
+
+def chip_fibre_network():
+    """A photonic chip feeding a fibre through five sites: pulses of light on one line, two plain lines beside it."""
+    out = [grid(0, 0, W, H, 40)]
+    hills = [(430, 400), (500, 300), (560, 330), (650, 210), (730, 300), (800, 262), (880, 330), (960, 232), (1060, 318), (1130, 280), (1200, 330), (1200, 400)]
+    out.append(path(hills, 'fig-wash-2', True))
+    out.append(rect(70, 95, 270, 190, 'fig-wash-1', 10))
+    out.append(rect(70, 95, 270, 190, 'fig-box', 10))
+    for k in range(7):  # contact pads
+        out.append(rect(92 + 34 * k, 78, 16, 17, 'fig-wash-2', 2))
+        out.append(rect(92 + 34 * k, 285, 16, 17, 'fig-wash-2', 2))
+    for dy in (-45, 45):  # two interferometers, then a combiner
+        y = 190 + dy
+        out.append(line(70, 190, 100, 190, 'fig-line-1'))
+        out.append(path([(100, 190), (124, y), (142, y), (158, y - 20), (222, y - 20), (238, y), (256, y), (282, 190)], 'fig-line-1'))
+        out.append(path([(142, y), (158, y + 20), (222, y + 20), (238, y)], 'fig-line-1'))
+        out.append(rect(172, y - 27, 36, 14, 'fig-wash-2', 3))
+    sites = [(470, 190), (620, 110), (790, 170), (950, 95), (1110, 165)]
+    route = [(282, 190)] + sites
+    for (x1, y1), (x2, y2) in zip(route, route[1:]):
+        for d in (12, 20):
+            out.append(line(x1, y1 + d, x2, y2 + d, 'fig-ref'))
+        out.append(line(x1, y1, x2, y2, 'fig-line-1'))
+        n = int(math.hypot(x2 - x1, y2 - y1) // 24)
+        for k in range(1, n):
+            t = k / n
+            out.append(circle(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, 3.4, 'fig-fill-2'))
+    for sx, sy in sites:
+        out.append(rect(sx - 24, sy - 22, 48, 52, 'fig-box', 5))
+        for r in range(3):
+            out.append(rect(sx - 16, sy - 13 + 14 * r, 32, 8, 'fig-wash-1', 2))
+            out.append(circle(sx + 11, sy - 9 + 14 * r, 2, 'fig-fill-1'))
+    return svg(''.join(out))
+
+
 BANNERS = {
+    'fujitsu-300-billion-yen-quantum-investment': fujitsu_roadmap,
+    'polyu-150-km-chip-based-quantum-network': chip_fibre_network,
     'us-agencies-name-algorithms-pqc-migration': staged_retirement,
     'rigetti-108-qubit-cdac-bengaluru': tiled_chiplets,
     'israel-second-national-quantum-center-jerusalem': jerusalem_five_machines,

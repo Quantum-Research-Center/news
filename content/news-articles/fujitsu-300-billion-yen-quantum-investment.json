@@ -1,0 +1,214 @@
+{
+  "slug": "fujitsu-300-billion-yen-quantum-investment",
+  "title": "Fujitsu plans to spend ¥300 billion on quantum computing over five years",
+  "summary": "Fujitsu’s president told Nikkei on 31 December that the company will invest about $1.85 billion in quantum computing from fiscal 2027, to build machines and a supply chain that do not depend on other countries. The company expects profits only after 2030. The sum comes from an interview, and no breakdown has been published.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: three square arrays of dots on a time axis, drawn to one scale. The first is small, with filled dots; the second has four times as many, and the third, five years after the first, fills the height of the picture, both with hollow dots. A shaded strip along the axis marks five years of spending."
+  },
+  "key_points": [
+    "President Takahito Tokita gave the figure of ¥300 billion, for the five fiscal years from April 2027, in an interview with Nikkei.",
+    "It is to pay for research, equipment and specialist staff, and for a supply chain inside Japan.",
+    "Fujitsu aims for more than 1,000 physical qubits by March 2027 and more than 10,000 by fiscal 2030. Its largest announced machine has 256.",
+    "It targets quantum sales of ¥50 billion in fiscal 2030 and ¥300 billion in fiscal 2035.",
+    "These are plans and targets. We found no report that the 1,024-qubit machine promised for December 2026 has been shown."
+  ],
+  "timeline": [
+    {
+      "date": "2023",
+      "text": "Fujitsu and the research institute RIKEN start their first quantum computer.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "date": "2025",
+      "text": "The partners unveil a superconducting machine with 256 qubits.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "date": "2025-08-01",
+      "text": "Fujitsu starts developing a machine with more than 10,000 physical and 250 logical qubits, to be completed in fiscal 2030.",
+      "source_refs": [
+        4
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "text": "At a technology briefing Fujitsu says it will show a 1,024-qubit machine in December, and sets sales targets for 2030 and 2035.",
+      "source_refs": [
+        5,
+        6
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "text": "Japan’s cabinet approves a five-year investment plan for 17 fields, one of them quantum technology.",
+      "source_refs": [
+        7
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "now": true,
+      "text": "Nikkei publishes the interview in which Fujitsu’s president gives the ¥300 billion figure.",
+      "source_refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "date": "2027-03",
+      "text": "Planned: a Fujitsu machine with more than 1,000 qubits by the end of fiscal 2026.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "date": "2030",
+      "text": "Planned: more than 10,000 physical qubits in fiscal 2030.",
+      "source_refs": [
+        3,
+        4
+      ]
+    },
+    {
+      "open": true,
+      "text": "A published budget by year, and measured error rates for the 1,024-qubit machine."
+    }
+  ],
+  "author": "Quantum Research Center",
+  "published": "2027-01-01",
+  "status": "published",
+  "topic": "companies",
+  "format": "News",
+  "sections": [
+    {
+      "heading": "What Fujitsu said",
+      "paragraphs": [
+        "Fujitsu will put ¥300 billion, about $1.85 billion, into quantum computing over the five fiscal years that begin in April 2027. President Takahito Tokita gave the figure in an interview that Nikkei published on 31 December 2026. According to BusinessKorea’s account of the interview, the money covers software as well as machines, and is meant for research, equipment and specialist staff.",
+        "Tokita’s argument is about control. “From an economic security perspective, it is not desirable for other countries to control core technologies,” Tokita said, as quoted by BusinessKorea. Nikkei reports that the company wants a technological base that does not rely on suppliers abroad, and that the president called for “collective strength”, including supply chains.",
+        "Fujitsu does not expect the business to pay for itself soon. Nikkei puts the goal of turning a profit after 2030. We found no separate company statement with a yearly budget, and the full interview is behind a paywall, so what is given here rests on its public part and on other outlets’ reports of it."
+      ],
+      "source_refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "heading": "From 256 qubits to 10,000",
+      "paragraphs": [
+        "Fujitsu builds its main machines from superconducting circuits, together with the research institute RIKEN. They started the first in 2023 and unveiled one with 256 qubits in 2025. The next step is 1,024 qubits, and the step after it is more than 10,000 in fiscal 2030.",
+        "The first of these dates is close. At a briefing on 9 December Fujitsu said that it would show the 1,024-qubit machine before the end of that month. The reports of the interview give the end of the fiscal year, March 2027. We found no report by 1 January that the machine has been presented.",
+        "Most of the qubits in the 2030 machine would serve to correct errors. When Fujitsu announced it in August 2025, the company spoke of more than 10,000 physical qubits working as 250 logical ones, which is about 40 physical qubits for each. It named 1,000 logical qubits as the goal for fiscal 2035, and plans to join superconducting qubits with others made from spins in diamond to get there."
+      ],
+      "table": {
+        "columns": [
+          "When",
+          "Physical qubits",
+          "Logical qubits",
+          "Status"
+        ],
+        "rows": [
+          [
+            "2025",
+            "256",
+            "None announced",
+            "Built"
+          ],
+          [
+            "December 2026 to March 2027",
+            "1,024",
+            "None announced",
+            "Planned"
+          ],
+          [
+            "Fiscal 2030",
+            "More than 10,000",
+            "250",
+            "Planned"
+          ],
+          [
+            "Fiscal 2035",
+            "Not stated",
+            "1,000",
+            "Planned"
+          ]
+        ],
+        "caption": "Fujitsu’s roadmap, from its announcements of August 2025 and December 2026. A Japanese fiscal year starts in April."
+      },
+      "source_refs": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "heading": "How large the sum is",
+      "paragraphs": [
+        "Spread evenly, ¥300 billion is ¥60 billion a year. That is more than the ¥50 billion a year that Fujitsu hopes to earn from quantum computing in fiscal 2030, which fits its statement that profits come later. The sales target for fiscal 2035, ¥300 billion, equals the whole five-year investment.",
+        "IBM announced in June that it would spend $10 billion on quantum computing over five years, more than five times Fujitsu’s sum for a period of the same length. The two figures may not count the same things.",
+        "The Japanese state is also planning on a larger scale. CASRAI, a research-policy publisher, reports that the plan the cabinet approved on 25 December foresees ¥2.2 trillion of public and private investment in quantum technology over five years, with at least ¥0.55 trillion of it from the state. The reports do not say whether Fujitsu’s money is counted in that total."
+      ],
+      "source_refs": [
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "heading": "What remains open",
+      "paragraphs": [
+        "An investment figure does not show that the machines will work as planned. A count of physical qubits says little without their error rates, and Fujitsu’s target of about 40 physical qubits per logical one depends on both the error rates and the correction scheme. The company’s own design, called STAR, is meant for early machines that correct only part of their errors.",
+        "The market is uncertain too. BusinessKorea reports that Fujitsu wants the government to go beyond research subsidies and buy early machines itself, because few applications are proven and companies hesitate to commit. Competition at home has thinned: NEC, which made one of the first superconducting qubits in 1999, is reported to have stopped building its own quantum computers in March 2026, though it has not formally confirmed this."
+      ],
+      "source_refs": [
+        3,
+        4,
+        8
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nikkei Asia: Fujitsu plans $1.8bn quantum computing build-up in Japan, 31 December 2026",
+      "url": "https://asia.nikkei.com/business/technology/fujitsu-plans-1.8bn-quantum-computing-build-up-in-japan"
+    },
+    {
+      "title": "Nikkei: interview with President Takahito Tokita, 31 December 2026 (in Japanese, partly paywalled)",
+      "url": "https://www.nikkei.com/article/DGXZQOUC04BCK0U6A201C2000000/"
+    },
+    {
+      "title": "BusinessKorea: Fujitsu bets 300 billion yen on quantum computing",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=285073"
+    },
+    {
+      "title": "Fujitsu press release of 1 August 2025 on the 10,000-qubit machine, as carried by The Quantum Insider",
+      "url": "https://thequantuminsider.com/2025/08/01/fujitsu-starts-development-of-10000-plus-qubit-superconducting-quantum-computer-completion-expected-in-2030/"
+    },
+    {
+      "title": "Mynavi TECH+: report on Fujitsu’s technology briefing, 9 December 2026 (in Japanese)",
+      "url": "https://news.mynavi.jp/techplus/article/20261209-5520303/"
+    },
+    {
+      "title": "Cloud Watch: report on the same briefing, with the quantum roadmap (in Japanese)",
+      "url": "https://cloud.watch.impress.co.jp/docs/news/2163511.html"
+    },
+    {
+      "title": "CASRAI: Japan’s cabinet approves ¥160 trillion plan, 25 December 2026",
+      "url": "https://casrai.org/news/japan-160-trillion-yen-growth-plan-2026"
+    },
+    {
+      "title": "Cloud News: NEC reported to end its own quantum hardware, 9 September 2026",
+      "url": "https://cloudnews.tech/nec-exits-quantum-hardware-after-27-years-fujitsu-picks-up-the-baton/"
+    }
+  ],
+  "related_articles": [
+    "ibm-quantum-investor-day-30-billion-projection",
+    "beyond-the-qubit-count"
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "slug": "polyu-150-km-chip-based-quantum-network",
+  "title": "Hong Kong university tests a chip-based quantum key network over 150 km of commercial fibre",
+  "summary": "Hong Kong Polytechnic University has joined five sites across the city with a network that distributes encryption keys by quantum light, using its own photonic chips and two operators’ existing fibre. The university calls it the first chip-based network tested over such a distance in commercial fibre. It has not published the key rate, the error rate or the length of each link.",
+  "banner": {
+    "file": "banner.svg",
+    "alt": "Illustration: on the left a photonic chip with branching light paths; from it a fibre runs through five sites above a line of hills, carrying pulses of light beside two plain lines."
+  },
+  "key_points": [
+    "The network has five sites, among them the university’s campus and data centres in Tseung Kwan O and Tuen Mun.",
+    "It combines quantum key distribution with post-quantum cryptography and AES encryption on the same fibre.",
+    "The chips run at 6.7 GHz. A trial over 55 km in 2025 used a chip at 1.25 GHz.",
+    "The claim to be first is the university’s own, and has not been checked independently.",
+    "The network is being deployed and tested. It is not yet a service."
+  ],
+  "timeline": [
+    {
+      "date": "2025-11-12",
+      "text": "The university reports Hong Kong’s first chip-based quantum network test, over about 55 km of fibre with four nodes.",
+      "source_refs": [
+        2
+      ]
+    },
+    {
+      "date": "2026-02",
+      "text": "It publishes figures for that trial: an average of 45.73 kilobits of secret key per second, with an error rate below 5%.",
+      "source_refs": [
+        3
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "text": "At the SC26 conference in Chicago a demonstration uses quantum keys on short links and post-quantum cryptography on long ones.",
+      "article": "qkd-pqc-8000-km-sc26-demo"
+    },
+    {
+      "date": "2026-12-29",
+      "now": true,
+      "text": "The university announces the network of more than 150 km, built with two telecom operators.",
+      "source_refs": [
+        1
+      ]
+    },
+    {
+      "open": true,
+      "text": "The conference paper, with key rates, error rates and the length of each link."
+    }
+  ],
+  "author": "Quantum Research Center",
+  "published": "2027-01-01",
+  "status": "published",
+  "topic": "projects",
+  "format": "News",
+  "sections": [
+    {
+      "heading": "What was built",
+      "paragraphs": [
+        "Hong Kong Polytechnic University (PolyU) announced on 29 December 2026 that it has set up a quantum key network of more than 150 km, running from the east to the west of Hong Kong. China Mobile Hong Kong and Hong Kong Broadband Network took part, and the signals travel through commercial fibre. The group of Liu Ai-Qun, who directs the university’s quantum institute, developed the system.",
+        "The network has five central ports. The university names its campus in Hung Hom, two data centres in Tseung Kwan O and one in Tuen Mun, and does not identify the fifth. It says that the work has been accepted at an international conference, without naming it. The network has now entered “deployment and testing”."
+      ],
+      "source_refs": [
+        1,
+        4
+      ]
+    },
+    {
+      "heading": "What the chips do",
+      "paragraphs": [
+        "Quantum key distribution (QKD) lets two sites agree on a secret key by sending very weak pulses of light. An eavesdropper who measures the pulses disturbs them, and the two sites see this as a higher error rate. The key then protects the data with an ordinary cipher, here AES. QKD handles only the key, not the message.",
+        "Most QKD transmitters are assembled from separate optical parts. PolyU puts them on a semiconductor chip. The one in the 2025 trial measured 12 mm by 4 mm and sent pulses at a rate of 1.25 GHz. The new chips run at 6.7 GHz, about five times that rate. More pulses a second can give more key, but the university does not say how much.",
+        "The network also runs post-quantum cryptography, which relies on mathematical problems believed to be hard for quantum computers, over the same fibre. An attacker would then have to defeat both methods, if they are combined correctly."
+      ],
+      "source_refs": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "heading": "What 150 km means",
+      "paragraphs": [
+        "The distance needs care, because loss in fibre grows exponentially with length. In the 2025 trial one quantum signal went round a loop of 55.4 km and lost 27.7 dB on the way, so that about one photon in 600 arrived. That is 0.5 dB for each kilometre, more than in new fibre, because installed lines have old sections, connectors and splices.",
+        "By our estimate, a single link of 150 km with the same loss would lose 75 dB and pass about one photon in 30 million. A network of that total length, divided into shorter links between five sites, is much easier. Each site in between must then be trusted, because it holds the key for a moment unless extra steps are taken. The announcement does not say which of the two was tested, and Yahoo Tech raised the same question."
+      ],
+      "table": {
+        "columns": [
+          "Quantity",
+          "Trial of 2025",
+          "Network of 2026"
+        ],
+        "rows": [
+          [
+            "Fibre",
+            "55.4 km loop",
+            "More than 150 km"
+          ],
+          [
+            "Sites",
+            "4",
+            "5"
+          ],
+          [
+            "Chip rate",
+            "1.25 GHz",
+            "6.7 GHz"
+          ],
+          [
+            "Total loss",
+            "27.7 dB",
+            "Not published"
+          ],
+          [
+            "Secret key rate",
+            "45.73 kilobits per second on average over two hours",
+            "Not published"
+          ],
+          [
+            "Error rate",
+            "Below 5%",
+            "Not published"
+          ]
+        ],
+        "caption": "What the university has published about its two networks."
+      },
+      "source_refs": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "heading": "How to read the claim",
+      "paragraphs": [
+        "PolyU calls this the world’s first chip-based QKD network to reach a tested distance of more than 150 km in a real commercial fibre environment. Each condition in that sentence narrows it. QKD without chips has been run over longer commercial fibre: Toshiba reported a link of 254 km in Germany. We found no independent confirmation of the claim, and no published measurements.",
+        "The university presents the network as preparation for banks and critical infrastructure, and cites the recent warnings of the US National Security Agency about current cryptography. Those warnings ask organizations to adopt post-quantum cryptography, which needs no new optical hardware. What QKD adds to it, at what cost, is the question that the tests in Hong Kong would have to answer with published figures."
+      ],
+      "source_refs": [
+        1,
+        4,
+        5
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "PolyU: media release on the 150 km quantum chip network, 29 December 2026",
+      "url": "https://www.polyu.edu.hk/en/media/media-releases/2026/1229_polyu-establishes-150km-high-speed-quantum-chip-network/"
+    },
+    {
+      "title": "PolyU: media release on the first chip-based network test, 12 November 2025",
+      "url": "https://www.polyu.edu.hk/en/media/media-releases/2025/1112_polyu-successfully-completes-hong-kongs-first-chip-based-quantum-network-and-test/"
+    },
+    {
+      "title": "PolyU Innovation Digest, February 2026: results of the 55 km trial",
+      "url": "https://www.polyu.edu.hk/publications/innovationdigest/issue/202602/highlight/hong-kong-s-first-chip-based-quantum-network"
+    },
+    {
+      "title": "Yahoo Tech: Hong Kong tests quantum encryption across 93 miles of existing fiber",
+      "url": "https://tech.yahoo.com/cybersecurity/articles/hong-kong-tests-quantum-encryption-154513329.html"
+    },
+    {
+      "title": "Tech Monitor: Toshiba’s long-distance quantum key distribution over commercial fibre",
+      "url": "https://www.techmonitor.ai/hardware/quantum/toshiba-quantum-key-distribution-commercial-fibre"
+    },
+    {
+      "title": "The Quantum Insider: PolyU establishes 150-kilometer quantum encryption network, 31 December 2026",
+      "url": "https://thequantuminsider.com/2026/12/31/hong-kong-polyu-establishes-150-kilometer-quantum-encryption-network/"
+    }
+  ],
+  "related_articles": [
+    "qkd-pqc-8000-km-sc26-demo",
+    "us-agencies-name-algorithms-pqc-migration",
+    "quantum-safe-security"
+  ]
+}

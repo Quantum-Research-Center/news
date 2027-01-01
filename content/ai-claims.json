@@ -1,6 +1,302 @@
 {
-  "reviewed_on": "2026-12-31",
+  "reviewed_on": "2027-01-01",
   "claims": [
+    {
+      "id": "diqkd-bound-entanglement-vertesi",
+      "date": "2026-12-31",
+      "field": "Quantum information",
+      "problem": "Whether a bound entangled state can yield a device-independent secret key (the revised Peres conjecture)",
+      "known_since": "Peres conjectured in 1999 that bound entanglement never violates a Bell inequality, and Vértesi and Brunner refuted this in 2014. Arnon-Friedman and Leditzky then proposed a revised conjecture: such states give no secret key when the devices are not trusted.",
+      "claimant": "Tamás Vértesi (HUN-REN Institute for Nuclear Research, Debrecen)",
+      "ai": "The author identified the problem and guided the research. The paper says that ChatGPT 6.3 Astra “devised the protocol and developed the proof refuting the operational form” of the conjecture, wrote the verification routines and drafted the manuscript.",
+      "claim": "Counterexample claimed: a bound entangled state of two qutrits gives a positive key rate with untrusted devices",
+      "verification": "unverified",
+      "summary": "The state has rank four and a positive partial transpose, so no pure entanglement can be distilled from it. The paper claims a secret key all the same, against an eavesdropper limited only by quantum mechanics. Two versions of the question, which allow other ways of choosing and measuring the inputs, remain open. We found no independent check.",
+      "sources": [
+        {
+          "label": "arXiv:2612.50674, abstract and AI-use statement",
+          "url": "https://arxiv.org/abs/2612.50674"
+        }
+      ]
+    },
+    {
+      "id": "quantum-soundness-low-degree-ji-li-vidick-xie",
+      "date": "2026-12-31",
+      "field": "Quantum complexity",
+      "problem": "Soundness of the low-degree test against entangled provers, without dependence on their dimension",
+      "known_since": "Low-degree tests are a basic tool of proof checking in classical complexity theory. The authors call a bound for total-degree tests that holds for entangled provers of any dimension “a longstanding challenge”.",
+      "claimant": "Zhengfeng Ji, Xingjian Li, Thomas Vidick and Ziyi Xie",
+      "ai": "The authors write that the main results “were developed with ChatGPT-5.6 Sol and ChatGPT 6-Astra through several rounds of interaction”, and that they digested the proof and improved its exposition with GPT and Claude models.",
+      "claim": "Proof claimed that the two-player plane-versus-point test is sound against entangled strategies, with an error that grows only linearly and does not depend on the dimension",
+      "verification": "unverified",
+      "summary": "The test checks whether two provers answer from one global polynomial. The paper claims that provers who pass with high probability must do so even if they share entanglement, once the field is larger than a constant times the degree. It follows that approximating the value of two-player entangled games is NP-hard. We found no independent check.",
+      "sources": [
+        {
+          "label": "arXiv:2612.50159, abstract and AI-use statement",
+          "url": "https://arxiv.org/abs/2612.50159"
+        }
+      ]
+    },
+    {
+      "id": "unitary-synthesis-optimal-t-count-berry-et-al",
+      "date": "2026-12-31",
+      "field": "Quantum computing",
+      "problem": "Number of \\(T\\) gates needed to implement an arbitrary unitary",
+      "known_since": "Gosset, Kothari and Wu proved that a unitary of dimension \\(N\\) needs at least of order \\(N\\) such gates. The best construction, by Liu and co-authors, used about \\(N^{8/7}\\).",
+      "claimant": "Dominic W. Berry, Abhishek S. Rawat, Sophia Simon and Guang Hao Low",
+      "ai": "The authors write that they used GPT-6, GPT-6.2 and GPT-6.3 Astra to develop the proofs, and Claude Opus 5.5 and 5.6 to write and check the Lean code.",
+      "claim": "Construction claimed with \\(O(N)\\) \\(T\\) gates at fixed accuracy, which matches the lower bound",
+      "verification": "formal",
+      "summary": "The circuits also keep the total number of gates at the optimal order \\(N^2/\\log N\\) and use \\(O(N)\\) qubits. The authors report that the principal results are verified in Lean; we have not rebuilt the code and found no independent check. They note that the constants make a direct implementation impractical.",
+      "sources": [
+        {
+          "label": "arXiv:2612.50206, abstract and AI-use statement",
+          "url": "https://arxiv.org/abs/2612.50206"
+        }
+      ]
+    },
+    {
+      "id": "noisy-hidden-shift-superpolynomial-shang",
+      "date": "2026-12-31",
+      "field": "Quantum algorithms",
+      "problem": "Superpolynomial quantum speedup for the noisy hidden shift problem at constant noise",
+      "known_since": "Ashley Montanaro left the constant-noise case open in 2017, with a quantum algorithm that works only when the noise is very small.",
+      "claimant": "Zhong-Xia Shang",
+      "ai": "The author writes that the two encodings at the start of the work come from the author’s own earlier papers, and that GPT-6.3 Astra “helped to discover that they can be used to obtain a quantum speedup for noisy hidden shift”.",
+      "claim": "Algorithm claimed that finds the shift with \\(2^{O(\\sqrt n)}\\) quantum queries and \\(2^{O(n/\\log n)}\\) time, where classical algorithms need at least of order \\(2^{n/2}\\)",
+      "verification": "unverified",
+      "summary": "The task is to find by how much one random string has been shifted to give another, when a constant fraction of the bits is wrong. The best quantum algorithms so far needed about as long as the classical bound. The author checked the results and simplified the proofs. We found no independent check.",
+      "sources": [
+        {
+          "label": "arXiv:2612.49354, abstract and AI-use statement",
+          "url": "https://arxiv.org/abs/2612.49354"
+        }
+      ]
+    },
+    {
+      "id": "unitary-transposition-query-complexity-grinko-et-al",
+      "date": "2026-12-31",
+      "field": "Quantum algorithms",
+      "problem": "Number of uses of an unknown unitary needed to implement its transpose",
+      "known_since": "Odake, Yoshida and Murao proved that at least \\(d+3\\) uses are needed in dimension \\(d\\ge3\\), and gave a method with a number of order \\(d^2\\). The exact growth was unknown.",
+      "claimant": "Dmitry Grinko, Seiseki Akibue, Michał Studziński, Satoshi Yoshida, Mio Murao and Maris Ozols",
+      "ai": "The authors write that the approach builds on their work on unitary inversion and that they “obtained our results on unitary transposition with the help of successive OpenAI models, from GPT-6 Astra through GPT-6.3 Astra”.",
+      "claim": "Proof claimed that exact transposition needs \\((1/4+o(1))\\,d\\ln d\\) uses, one after another",
+      "verification": "unverified",
+      "summary": "Accepting an approximate transpose of any fixed quality saves nothing at leading order, according to the paper, while resetting the memory afterwards doubles the cost. We found no independent check.",
+      "sources": [
+        {
+          "label": "arXiv:2612.51182, abstract and AI-use statement",
+          "url": "https://arxiv.org/abs/2612.51182"
+        }
+      ]
+    },
+    {
+      "id": "weighted-tsp-polynomial-space-meng",
+      "date": "2026-12-30",
+      "field": "Algorithms",
+      "problem": "Travelling salesman problem in polynomial space faster than \\(4^k\\)",
+      "known_since": "Recursion that splits the tour in halves dates from 1987 and takes time about \\(4^k\\) for \\(k\\) cities. A recent paper calls it “a well-known open question” whether this can be improved even to \\(3.99^k\\).",
+      "claimant": "Lingfa Meng",
+      "ai": "The author writes that the idea of the method is the author’s, and that under the author’s direction “OpenAI language models generated the proofs and wrote the code and Lean proofs”. Claude reviewed the proof sections.",
+      "claim": "Algorithms claimed with time about \\(3.9746^k\\) on a classical computer and \\(1.9937^k\\) on a quantum computer, both in polynomial space",
+      "verification": "partly-formal",
+      "summary": "The gain is less than half a percent of the exponent and has no practical use, but it would break a bound that had stood for weighted tours. The Lean code covers part of the argument: that the algorithm obeys the verified cost recurrence is proved only in the paper. A companion paper with Quinten Tupker uses the same idea for Steiner trees and set cover.",
+      "sources": [
+        {
+          "label": "arXiv:2612.49398, abstract and AI-use statement",
+          "url": "https://arxiv.org/abs/2612.49398"
+        },
+        {
+          "label": "Companion paper on Steiner tree and set cover, arXiv:2612.49395",
+          "url": "https://arxiv.org/abs/2612.49395"
+        }
+      ]
+    },
+    {
+      "id": "openai-grand-riemann-langlands-gln",
+      "date": "2026-12-31",
+      "field": "Mathematics (number theory)",
+      "problem": "Grand Riemann hypothesis, generalized Ramanujan conjecture and Langlands correspondence for \\(\\mathrm{GL}_n\\) over number fields",
+      "known_since": "Langlands set out his program in 1967. These statements were known only in special cases until late December, when an anonymous author posted Lean proofs of related results.",
+      "claimant": "OpenAI",
+      "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
+      "claim": "Proofs claimed that every zero of the completed \\(L\\)-function of a cuspidal representation of \\(\\mathrm{GL}_n\\) lies on the critical line, and that these representations correspond to those of a global Langlands group",
+      "verification": "formal",
+      "summary": "The claims are part of a series of 39 papers, which also derives the strong Artin conjecture. OpenAI lists Lean proofs of the main statements. It notes that some results “have also been established elsewhere” and makes no claim of priority for those. The Lean proofs are OpenAI’s own, and we found no independent check of them or expert review by 1 January.",
+      "sources": [
+        {
+          "label": "OpenAI: summary of the series",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/README.md"
+        },
+        {
+          "label": "Paper VII: grand Riemann hypothesis and Ramanujan conjecture",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/README.md"
+        },
+        {
+          "label": "Paper VIII: Langlands reciprocity and functoriality",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/README.md"
+        },
+        {
+          "label": "OpenAI’s guide to the formal statements",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/389.md"
+        },
+        {
+          "label": "Interesting Engineering on the release, 1 January 2027",
+          "url": "https://interestingengineering.com/ai-robotics/openai-55-papers-cosmic-censorship-navier-stokes-mathematics"
+        }
+      ],
+      "register": [
+        "riemann"
+      ]
+    },
+    {
+      "id": "openai-hasse-weil-smooth-proper",
+      "date": "2026-12-31",
+      "field": "Mathematics (arithmetic geometry)",
+      "problem": "Hasse–Weil conjecture for smooth proper varieties over number fields",
+      "known_since": "Hasse and Weil asked in the mid-twentieth century whether the \\(L\\)-function of a variety extends to the whole plane with a functional equation. It was known for elliptic curves over the rationals and other special cases.",
+      "claimant": "OpenAI",
+      "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
+      "claim": "Proof claimed of meromorphic continuation and the functional equation in every cohomological degree, with all zeros of the completed function on the expected line",
+      "verification": "formal",
+      "summary": "The result belongs to the same series of papers as the claimed Langlands correspondence, which identifies the factors of these functions. OpenAI lists a Lean proof. The Lean proofs are OpenAI’s own, and we found no independent check of them or expert review by 1 January.",
+      "sources": [
+        {
+          "label": "Paper VI: geometric Galois representations",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/VI/README.md"
+        },
+        {
+          "label": "OpenAI’s guide to the formal statements",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/389.md"
+        }
+      ]
+    },
+    {
+      "id": "openai-bloch-kato-order-vanishing",
+      "date": "2026-12-31",
+      "field": "Mathematics (arithmetic geometry)",
+      "problem": "Bloch–Kato conjecture on orders of vanishing",
+      "known_since": "Bloch and Kato stated the conjecture in 1990. It extends the rank part of the Birch and Swinnerton-Dyer conjecture to all geometric Galois representations.",
+      "claimant": "OpenAI",
+      "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
+      "claim": "Proof claimed that the order of vanishing of the \\(L\\)-function equals the dimension of a Selmer group, minus that of the invariants, for every geometric representation over a number field",
+      "verification": "partly-formal",
+      "summary": "OpenAI’s Lean proof covers representations of weight \\(-1\\), the case that contains the rank conjecture for abelian varieties; the paper claims all weights. The same series claims the Fontaine–Mazur conjecture for Hodge–Tate weights zero and one. The Lean proofs are OpenAI’s own, and we found no independent check of them or expert review by 1 January.",
+      "sources": [
+        {
+          "label": "Paper XIII: mixed reciprocity and the Bloch–Kato conjecture",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/README.md"
+        },
+        {
+          "label": "OpenAI’s guide to the formal statements",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/389.md"
+        }
+      ]
+    },
+    {
+      "id": "openai-navier-stokes-stable-unforced",
+      "date": "2026-12-31",
+      "field": "Mathematics (partial differential equations)",
+      "problem": "Blow-up of the unforced three-dimensional Navier–Stokes equations (Millennium Prize Problem)",
+      "known_since": "The Clay Mathematics Institute listed the problem in 2000. OpenAI claimed blow-up with an external force in September, and Alpöge and Buckmaster claimed it without a force in November.",
+      "claimant": "OpenAI",
+      "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
+      "claim": "Proof claimed that smooth flows with no external force break down in finite time at every positive viscosity, and that nearby flows do so too",
+      "verification": "formal",
+      "summary": "Five papers describe a cascade that drives the flow towards a single point. The new part is stability: breakdown persists for all initial flows close enough to the constructed one. OpenAI lists Lean proofs of the stable blow-up and of alternatives (A) and (B) of the prize problem being false. The Lean proofs are OpenAI’s own, and we found no independent check of them or expert review by 1 January.",
+      "sources": [
+        {
+          "label": "Paper IV: stability of a self-sustaining cascade",
+          "url": "https://github.com/openai/math/blob/main/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-IV-Stability-of-a-self-sustaining-cascade-December-28-2026/README.md"
+        },
+        {
+          "label": "OpenAI’s guide to the formal statements",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/388.md"
+        },
+        {
+          "label": "Interesting Engineering on the release, 1 January 2027",
+          "url": "https://interestingengineering.com/ai-robotics/openai-55-papers-cosmic-censorship-navier-stokes-mathematics"
+        }
+      ],
+      "register": [
+        "navier-stokes"
+      ]
+    },
+    {
+      "id": "openai-cosmic-censorship-vacuum",
+      "date": "2026-12-31",
+      "field": "Mathematical physics (general relativity)",
+      "problem": "Weak and strong cosmic censorship in vacuum",
+      "known_since": "Roger Penrose proposed in 1969 that singularities formed in gravitational collapse stay hidden behind event horizons. The strong form says that the initial state determines all of spacetime.",
+      "claimant": "OpenAI",
+      "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
+      "claim": "Counterexample claimed: an open set of smooth initial data for Einstein’s equations without matter on which both forms fail",
+      "verification": "formal",
+      "summary": "In the claimed solutions no black hole forms, and light from regions of arbitrarily large curvature reaches distant observers. Because the set is open, small changes to the initial data do not restore censorship. The result concerns classical general relativity and says nothing about quantum effects. The Lean proofs are OpenAI’s own, and we found no independent check of them or expert review by 1 January.",
+      "sources": [
+        {
+          "label": "Paper I: failure of weak and strong cosmic censorship",
+          "url": "https://github.com/openai/math/blob/main/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/README.md"
+        },
+        {
+          "label": "OpenAI’s guide to the formal statements",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/390.md"
+        },
+        {
+          "label": "Interesting Engineering on the release, 1 January 2027",
+          "url": "https://interestingengineering.com/ai-robotics/openai-55-papers-cosmic-censorship-navier-stokes-mathematics"
+        }
+      ]
+    },
+    {
+      "id": "openai-newtonian-n-body-global-existence",
+      "date": "2026-12-31",
+      "field": "Mathematical physics (celestial mechanics)",
+      "problem": "Whether Newtonian gravity gives a motion for all time from almost every starting state (Simon’s conjecture)",
+      "known_since": "Barry Simon listed it in a collection of open problems in mathematical physics. The question is whether starting states whose motion breaks down in finite time have zero volume.",
+      "claimant": "OpenAI",
+      "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
+      "claim": "Refutation claimed for six or more bodies of any masses, and proof claimed for up to five",
+      "verification": "formal",
+      "summary": "With six bodies, some can escape to infinity in finite time from a set of starting states with positive volume. A further paper treats the corresponding quantum system: for six equal masses it claims that the entanglement between any two groups of bodies grows without bound as Planck’s constant tends to zero. The Lean proofs are OpenAI’s own, and we found no independent check of them or expert review by 1 January.",
+      "sources": [
+        {
+          "label": "Paper I: thresholds for explosion and escape",
+          "url": "https://github.com/openai/math/blob/main/preprints/Sharp-phase-volume-thresholds-for-Newtonian-explosion-and-superhyperbolic-escape-December-29-2026/README.md"
+        },
+        {
+          "label": "Paper V: the semiclassical limit and entanglement",
+          "url": "https://github.com/openai/math/blob/main/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/README.md"
+        },
+        {
+          "label": "OpenAI’s guide to the formal statements",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/391.md"
+        }
+      ]
+    },
+    {
+      "id": "openai-hadwiger-nelson-seven",
+      "date": "2026-12-31",
+      "field": "Mathematics (combinatorial geometry)",
+      "problem": "Hadwiger–Nelson problem: the chromatic number of the plane",
+      "known_since": "Edward Nelson asked in 1950 how many colours the plane needs so that no two points at distance one share a colour. Aubrey de Grey excluded four colours in 2018, and OpenAI claimed in October to exclude five.",
+      "claimant": "OpenAI",
+      "ai": "OpenAI’s repository credits an unnamed internal model with the papers and formal proofs.",
+      "claim": "Proof claimed that six colours do not suffice, so that the answer is seven",
+      "verification": "formal",
+      "summary": "A tiling by hexagons has long shown that seven colours are enough. The new proof uses a computer-assisted classification, and OpenAI’s Lean proof checks the certificates. The paper is dated 9 December and was posted on 31 December. The Lean proofs are OpenAI’s own, and we found no independent check of them or expert review by 1 January.",
+      "sources": [
+        {
+          "label": "OpenAI manuscript (PDF)",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-chromatic-number-of-the-Euclidean-plane-is-seven-December-9-2026/paper.pdf"
+        },
+        {
+          "label": "OpenAI’s guide to the formal statements",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/158.md"
+        }
+      ]
+    },
     {
       "id": "langlands-gln-anonymous-lean",
       "date": "2026-12-29",

@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-31",
+  "reviewed_on": "2027-01-01",
   "problems": [
     {
       "id": "birch-swinnerton-dyer",
@@ -81,9 +81,9 @@
       "field": "Mathematics",
       "problem": "Navier–Stokes existence and smoothness",
       "question": "Do smooth solutions of the three-dimensional incompressible Navier–Stokes equations exist for all time, or can they break down?",
-      "claimant": "OpenAI (forced, 8 Sep); Levent Alpöge and Tristan Buckmaster with Claude (unforced, 20 Nov)",
+      "claimant": "OpenAI (forced, 8 Sep; unforced, 31 Dec); Levent Alpöge and Tristan Buckmaster with Claude (unforced, 20 Nov)",
       "status": "Blow-up claimed; Lean proofs posted",
-      "scope": "OpenAI claims breakdown alternatives (C) and (D), which allow a smooth external force; its Lean proof is reported not to match its written proof (arXiv:2610.08144). Alpöge and Buckmaster claim blow-up with no force; their Lean package leaves the numerical certificate outside the formalization. No expert assessment of either proof has been published.",
+      "scope": "OpenAI claims breakdown alternatives (C) and (D), which allow a smooth external force; its Lean proof is reported not to match its written proof (arXiv:2610.08144). Alpöge and Buckmaster claim blow-up with no force; their Lean package leaves the numerical certificate outside the formalization. On 31 December OpenAI posted five papers and Lean proofs that claim stable blow-up with no force. We found no published expert assessment of any of these proofs.",
       "source": "https://openai.com/index/navier-stokes-solution/",
       "announced": "2026-09-08",
       "category": "claimed"
@@ -171,7 +171,7 @@
       "field": "Mathematics",
       "problem": "Riemann hypothesis",
       "question": "Do all nontrivial zeros of the Riemann zeta function lie on the critical line?",
-      "scope": "The Lean FRO and Mathlib Initiative certified on 21 November that a 17-million-line Lean library proves Mathlib’s statement of the hypothesis; independent checks also confirm the generalized hypothesis for Dirichlet L-functions, but not for other L-functions. A 76,000-line Lean proof followed on 25 November; Alpöge has released no human-readable proof. On 12 December OpenAI posted a different proof, with a manuscript, of the extended hypothesis for every Dedekind zeta function; independent rebuilds by Sutherland and Rubinstein passed every check the same day.",
+      "scope": "The Lean FRO and Mathlib Initiative certified on 21 November that a 17-million-line Lean library proves Mathlib’s statement of the hypothesis; independent checks also confirm the generalized hypothesis for Dirichlet L-functions, but not for other L-functions. A 76,000-line Lean proof followed on 25 November; Alpöge has released no human-readable proof. On 12 December OpenAI posted a different proof, with a manuscript, of the extended hypothesis for every Dedekind zeta function; independent rebuilds by Sutherland and Rubinstein passed every check the same day. On 31 December it posted papers and Lean proofs that claim the hypothesis for the standard L-functions of \\(\\mathrm{GL}_n\\) over number fields; we found no independent check of these yet.",
       "category": "claimed",
       "status": "Proof claimed; Lean proof certified",
       "article": [
